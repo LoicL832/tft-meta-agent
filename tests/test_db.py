@@ -1,4 +1,4 @@
-from src.db import connect, insert_match, load_raw, parse_patch
+from src.db import assign_patches, connect, insert_match, load_raw, parse_patch
 
 FAKE = {
     "metadata": {"match_id": "EUW1_1"},
@@ -42,3 +42,13 @@ def test_insert_is_idempotent(tmp_path):
     assert conn.execute("SELECT patch FROM matches").fetchone()[0] == "16.3"
     assert conn.execute("SELECT status FROM match_queue").fetchone()[0] == "done"
     assert load_raw(conn, "EUW1_1") == FAKE
+
+
+def test_assign_patches(tmp_path):
+    import json
+    conn = connect(tmp_path / "t.db")
+    insert_match(conn, FAKE)  # 2023-11-14
+    f = tmp_path / "patches.json"
+    f.write_text(json.dumps({"x.1": "2023-11-01", "x.2": "2023-11-20"}))
+    assert assign_patches(conn, f) == 1
+    assert conn.execute("SELECT patch FROM matches").fetchone()[0] == "x.1"

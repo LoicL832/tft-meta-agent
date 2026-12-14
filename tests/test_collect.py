@@ -2,16 +2,16 @@ import copy
 
 from tqdm import tqdm
 
-from src.collect import download_pending, enqueue_ids
+from src.collect import Target, download_pending, enqueue_ids
 from src.db import connect
 from tests.test_db import FAKE
 
 
-def make(mid, queue=1100, patch="16.3"):
+def make(mid, queue=1100, set_number=19):
     d = copy.deepcopy(FAKE)
     d["metadata"]["match_id"] = mid
     d["info"]["queue_id"] = queue
-    d["info"]["game_version"] = f"Version {patch}.1 <Releases/{patch}>"
+    d["info"]["tft_set_number"] = set_number
     return d
 
 
@@ -32,21 +32,22 @@ class FakeClient:
 def test_collect_filters_stops_and_resumes(tmp_path):
     conn = connect(tmp_path / "t.db")
     conn.execute("INSERT INTO players(puuid) VALUES ('p')")
-    ms = {"A": make("A"), "B": make("B", queue=1090), "C": make("C", patch="16.2"),
+    ms = {"A": make("A"), "B": make("B", queue=1090), "C": make("C", set_number=18),
           "D": make("D"), "E": make("E"), "F": None}
     client = FakeClient(ms)
     assert enqueue_ids(client, conn, "p", 20) == 6
 
     bar = tqdm(total=2, disable=True)
-    patch = download_pending(client, conn, bar, "auto")
-    assert patch == "16.3" and bar.n == 2          # s'arrête dès 2 parties du patch
+    target = Target()
+    download_pending(client, conn, bar, target)
+    assert target.set_number == 19 and bar.n == 2  # s'arrête dès 2 parties du set
     status = dict(conn.execute("SELECT match_id, status FROM match_queue"))
     assert status["B"] == "skipped"                 # pas classé
-    assert status["C"] == "done"                    # ancien patch gardé mais non compté
+    assert status["C"] == "done"                    # ancien set gardé mais non compté
 
     # reprise : seules les parties encore 'pending' sont demandées
     before = list(client.calls)
     bar2 = tqdm(total=10, disable=True)
-    download_pending(client, conn, bar2, "auto")
+    download_pending(client, conn, bar2, target)
     assert set(client.calls[len(before):]) == {m for m, s in status.items() if s == "pending"}
     assert dict(conn.execute("SELECT match_id, status FROM match_queue"))["F"] == "skipped"

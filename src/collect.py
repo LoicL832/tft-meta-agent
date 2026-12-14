@@ -1,9 +1,14 @@
-"""Collecte de parties classées TFT (Challenger / Grandmaster) dans SQLite.
+"""Collecte de parties classées TFT (Challenger / Grandmaster / Master) dans SQLite.
 
 Reprise automatique : relancer la commande continue là où elle s'était arrêtée
 (joueurs déjà lus, parties déjà en base et file d'attente sont conservés).
 
     python -m src.collect --max-matches 1000
+    python -m src.collect --max-matches 1000 --since 2026-12-10   # patch courant
+
+Cible : parties classées du set le plus récent (``tft_set_number``), jouées
+après ``--since`` si fourni. L'API ne donne plus le numéro de patch depuis le
+Set 19 : il est déduit ensuite des dates (voir ``db.assign_patches``).
 """
 
 from __future__ import annotations
@@ -12,37 +17,49 @@ import argparse
 import logging
 import sqlite3
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 
 from tqdm import tqdm
 
-from src.db import DEFAULT_DB, ROOT, connect, insert_match, parse_patch
+from src.db import DEFAULT_DB, ROOT, assign_patches, connect, insert_match
 from src.riot_client import InvalidKeyError, RiotAPIError, RiotClient
 
 RANKED_QUEUE_ID = 1100
 log = logging.getLogger("collect")
 
 
-def _patch_key(p: str) -> tuple[int, ...]:
-    return tuple(int(x) for x in p.split("."))
+class Target:
+    """Ce qui compte pour l'objectif : set (auto = le plus récent vu) et date minimale."""
+
+    def __init__(self, set_number: int | None = None, since_ms: int = 0, auto: bool = True):
+        self.set_number = set_number
+        self.since_ms = since_ms
+        self.auto = auto
+
+    def observe(self, info: dict) -> bool:
+        """Met à jour le set auto ; renvoie True si le set cible a changé."""
+        s = info.get("tft_set_number")
+        if self.auto and s is not None and (self.set_number is None or s > self.set_number):
+            self.set_number = s
+            return True
+        return False
+
+    def count(self, conn: sqlite3.Connection) -> int:
+        if self.set_number is None:
+            return 0
+        return conn.execute(
+            "SELECT COUNT(*) FROM matches WHERE queue_id=? AND set_number=? AND game_datetime>=?",
+            (RANKED_QUEUE_ID, self.set_number, self.since_ms),
+        ).fetchone()[0]
+
+    def label(self) -> str:
+        return f"set {self.set_number if self.set_number is not None else '?'}"
 
 
-def current_patch(conn: sqlite3.Connection) -> str | None:
-    patches = [
-        r[0]
-        for r in conn.execute(
-            "SELECT DISTINCT patch FROM matches WHERE queue_id=? AND patch IS NOT NULL",
-            (RANKED_QUEUE_ID,),
-        )
-    ]
-    return max(patches, key=_patch_key) if patches else None
-
-
-def count_target(conn: sqlite3.Connection, patch: str | None) -> int:
-    if patch is None:
-        return 0
+def latest_set(conn: sqlite3.Connection) -> int | None:
     return conn.execute(
-        "SELECT COUNT(*) FROM matches WHERE patch=? AND queue_id=?", (patch, RANKED_QUEUE_ID)
+        "SELECT MAX(set_number) FROM matches WHERE queue_id=?", (RANKED_QUEUE_ID,)
     ).fetchone()[0]
 
 
@@ -79,11 +96,12 @@ def enqueue_ids(client: RiotClient, conn: sqlite3.Connection, puuid: str, count:
     return cur.rowcount
 
 
-def download_pending(client: RiotClient, conn: sqlite3.Connection, bar: tqdm, patch_arg: str) -> str | None:
-    """Télécharge toute la file 'pending'. Renvoie le patch cible (déduit si 'auto')."""
+def download_pending(client, conn: sqlite3.Connection, bar: tqdm, target: Target) -> None:
+    """Télécharge la file 'pending' jusqu'à atteindre l'objectif."""
     pending = [r[0] for r in conn.execute("SELECT match_id FROM match_queue WHERE status='pending'")]
-    patch = patch_arg if patch_arg != "auto" else current_patch(conn)
     for match_id in pending:
+        if bar.n >= bar.total:
+            return
         if conn.execute("SELECT 1 FROM matches WHERE match_id=?", (match_id,)).fetchone():
             _set_status(conn, match_id, "done")
             continue
@@ -102,20 +120,14 @@ def download_pending(client: RiotClient, conn: sqlite3.Connection, bar: tqdm, pa
         if info.get("queue_id") != RANKED_QUEUE_ID:
             _set_status(conn, match_id, "skipped", f"queue {info.get('queue_id')}")
             continue
-        # on garde aussi les parties classées des patchs précédents (utile pour les
-        # « anciennes compos ») ; seule la cible compte pour l'arrêt
+        # on garde aussi les parties classées hors cible (anciens patchs) :
+        # utiles pour les « anciennes compos » ; seule la cible compte pour l'arrêt
         insert_match(conn, data)
-        if patch_arg == "auto":
-            p = parse_patch(info.get("game_version"))
-            if p and (patch is None or _patch_key(p) > _patch_key(patch)):
-                patch = p
-                bar.set_description(f"patch {patch}")
-        bar.n = count_target(conn, patch)
+        if target.observe(info):
+            bar.set_description(target.label())
+        bar.n = target.count(conn)
         bar.set_postfix(req=client.n_requests, r429=client.n_429)
         bar.refresh()
-        if bar.n >= bar.total:
-            break
-    return patch
 
 
 def _set_status(conn: sqlite3.Connection, match_id: str, status: str, reason: str | None = None):
@@ -128,48 +140,52 @@ def _set_status(conn: sqlite3.Connection, match_id: str, status: str, reason: st
 
 def run(args: argparse.Namespace) -> int:
     conn = connect(args.db)
+    since_ms = 0
+    if args.since:
+        since_ms = int(datetime.fromisoformat(args.since).replace(tzinfo=timezone.utc).timestamp() * 1000)
+    auto = args.set == "auto"
+    target = Target(latest_set(conn) if auto else int(args.set), since_ms, auto)
+
     with RiotClient(platform=args.platform, region=args.region) as client:
         n_players = conn.execute("SELECT COUNT(*) FROM players").fetchone()[0]
         if n_players == 0 or args.refresh_players:
             n_players = fetch_players(client, conn, args.tiers)
         log.info("%d joueurs en base", n_players)
 
-        patch = args.patch if args.patch != "auto" else current_patch(conn)
-        bar = tqdm(total=args.max_matches, initial=count_target(conn, patch),
-                   desc=f"patch {patch or '?'}", unit="partie")
-        # on finit d'abord la file existante (reprise après interruption)
-        patch = download_pending(client, conn, bar, args.patch)
+        bar = tqdm(total=args.max_matches, initial=target.count(conn), desc=target.label(), unit="partie")
+        download_pending(client, conn, bar, target)  # d'abord la file existante (reprise)
 
         players = [
             r[0]
             for r in conn.execute(
-                "SELECT puuid FROM players WHERE ids_fetched_at IS NULL "
-                "ORDER BY league_points DESC"
+                "SELECT puuid FROM players WHERE ids_fetched_at IS NULL ORDER BY league_points DESC"
             )
         ]
         for puuid in players:
             if bar.n >= args.max_matches:
                 break
             enqueue_ids(client, conn, puuid, args.per_player)
-            patch = download_pending(client, conn, bar, args.patch)
+            download_pending(client, conn, bar, target)
         bar.close()
 
-        total = count_target(conn, patch)
+        n_patch = assign_patches(conn)
+        total = target.count(conn)
         log.info(
-            "Terminé : %d parties classées du patch %s | %d requêtes, %d erreurs 429",
-            total, patch, client.n_requests, client.n_429,
+            "Terminé : %d parties classées (%s) | %d requêtes, %d erreurs 429 | %d patchs attribués",
+            total, target.label(), client.n_requests, client.n_429, n_patch,
         )
         if total < args.max_matches:
-            log.info("Objectif non atteint : relance avec --refresh-players ou plus de --per-player")
+            log.info("Objectif non atteint : relance avec --refresh-players ou un --per-player plus grand")
     return 0
 
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--max-matches", type=int, default=1000, help="parties du patch cible à atteindre")
+    ap.add_argument("--max-matches", type=int, default=1000, help="parties cibles à atteindre")
     ap.add_argument("--per-player", type=int, default=20, help="IDs de parties lus par joueur")
-    ap.add_argument("--patch", default="auto", help="ex. 16.3 ; 'auto' = le plus récent observé")
-    ap.add_argument("--tiers", nargs="+", default=["challenger", "grandmaster"])
+    ap.add_argument("--set", default="auto", help="numéro de set ; 'auto' = le plus récent observé")
+    ap.add_argument("--since", help="ne compter que les parties après cette date (AAAA-MM-JJ, UTC)")
+    ap.add_argument("--tiers", nargs="+", default=["challenger", "grandmaster", "master"])
     ap.add_argument("--platform", default="euw1")
     ap.add_argument("--region", default="europe")
     ap.add_argument("--db", type=Path, default=DEFAULT_DB)

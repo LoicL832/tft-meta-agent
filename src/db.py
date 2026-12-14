@@ -172,6 +172,35 @@ def insert_match(conn: sqlite3.Connection, data: dict) -> str:
     return match_id
 
 
+def assign_patches(conn: sqlite3.Connection, patches_file: Path | str = ROOT / "data" / "patches.json") -> int:
+    """Remplit matches.patch à partir des dates de sortie des patchs.
+
+    Depuis le Set 19, ``game_version`` ne contient plus le numéro de patch
+    (« TFT Unreal Version ?.?.?.? ») : on le déduit de ``game_datetime``.
+    Format du fichier : {"19.1": "2026-12-03", "19.2": "2026-12-17", ...}
+    (date de mise en ligne sur EUW, heure ignorée).
+    """
+    patches_file = Path(patches_file)
+    if not patches_file.exists():
+        return 0
+    from datetime import datetime, timezone
+
+    starts = sorted(
+        (int(datetime.fromisoformat(d).replace(tzinfo=timezone.utc).timestamp() * 1000), p)
+        for p, d in json.loads(patches_file.read_text()).items()
+    )
+    n = 0
+    with conn:
+        for i, (start, patch) in enumerate(starts):
+            end = starts[i + 1][0] if i + 1 < len(starts) else 2**62
+            n += conn.execute(
+                "UPDATE matches SET patch=? WHERE game_datetime>=? AND game_datetime<? "
+                "AND (patch IS NULL OR patch<>?)",
+                (patch, start, end, patch),
+            ).rowcount
+    return n
+
+
 def load_raw(conn: sqlite3.Connection, match_id: str) -> dict | None:
     row = conn.execute("SELECT raw_json FROM matches WHERE match_id=?", (match_id,)).fetchone()
     return json.loads(zlib.decompress(row[0])) if row else None
