@@ -16,3 +16,6 @@ __pycache__/
 # os
 .DS_Store
 *.egg-info/
+
+# brief personnel
+PROJET_TFT_AGENT.md
