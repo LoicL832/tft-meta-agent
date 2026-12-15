@@ -93,3 +93,19 @@ def test_call_tool_handles_json_and_errors():
     assert "erreur" in tools.call_tool("infos_unite", {"name": "Vi"})
     assert "erreur" in tools.call_tool("inconnu", {})
     assert {s["function"]["name"] for s in tools.TOOL_SPECS} == set(tools.TOOLS)
+
+
+def test_compos_meta_proches_filters_force_a_new_style():
+    profil = tools.style_compo(["Annie*3", "Zac", "Taric"])["profil"]
+    out = tools.compos_meta_proches(profil, k=3, tier_min="D", strategie="fast9", degats="AD")
+    assert out["filtres"] == {"strategie": "fast9", "degats": "AD"}
+    assert out["compos"]
+    assert all(c["strategie"] == "fast9" and c["carry_degats"] == "AD" for c in out["compos"])
+    assert all(c["unites_du_noyau_deja_jouees"] == 0 for c in out["compos"])
+
+
+def test_compos_meta_proches_filters_without_profile_and_bad_values():
+    out = tools.compos_meta_proches(strategie="reroll", tier_min="D")
+    assert out["compos"] and all(c["strategie"] == "reroll" for c in out["compos"])
+    assert "erreur" in tools.compos_meta_proches(strategie="fast7")
+    assert "erreur" in tools.compos_meta_proches(degats="magique")
