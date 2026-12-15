@@ -31,7 +31,7 @@ from src.static_data import load_items, load_traits, load_units
 NOTES_DIR = ROOT / "data" / "patch_notes"
 INDEX_PATH = ROOT / "data" / "rag_index.npz"     # régénérable, non versionné
 CHUNKS_PATH = ROOT / "data" / "rag_chunks.json"
-EMBED_MODEL = "nomic-embed-text"
+EMBED_MODEL = "bge-m3"  # multilingue : question en français, notes en anglais (voir eval/rag_embeddings.md)
 # préfixes attendus par certains modèles pour distinguer documents et questions
 PREFIXES = {"nomic-embed-text": ("search_document: ", "search_query: ")}
 DOC_PREFIX, QUERY_PREFIX = PREFIXES.get(EMBED_MODEL, ("", ""))
