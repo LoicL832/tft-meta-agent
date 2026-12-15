@@ -5,13 +5,13 @@
  "n_boards": 23991,
  "period": "06/12 au 14/12/2026",
  "metrics": {
-  "n_labels": 49,
-  "n_archetypes": 40,
-  "coverage": 0.972,
-  "placement_r2_oos": 0.0669,
-  "carry_purity": 0.405,
+  "n_labels": 53,
+  "n_archetypes": 43,
+  "coverage": 0.968,
+  "placement_r2_oos": 0.0716,
+  "carry_purity": 0.391,
   "splits": 0,
-  "avg_placement_spread": 0.68,
+  "avg_placement_spread": 0.66,
   "stability_seeds": null,
   "stability_halves": null
  },
@@ -20,7 +20,7 @@
    "id": "kmeans_top4_merged-68",
    "name": "Rakan — Swiftstriker / Jazz",
    "carry": "DA_Rakan19",
-   "carry_share": 0.266,
+   "carry_share": 0.323,
    "main_traits": [
     "DA_Swiftstriker19",
     "DA_Jazz19"
@@ -53,19 +53,19 @@
     "vector": {
      "reroll": 0.008,
      "fast9": 0.766,
-     "carry_ap": 0.677,
-     "carry_cost": 0.911,
-     "frontline_share": 0.42,
-     "avg_cost": 0.714,
+     "carry_ap": 0.774,
+     "carry_cost": 0.81,
+     "frontline_share": 0.489,
+     "avg_cost": 0.559,
      "level": 0.939
     }
    }
   },
   {
    "id": "kmeans_top4_merged-4",
-   "name": "Vladimir — Virtuosos / Jazz",
+   "name": "Vladimir — Classical / Jazz",
    "carry": "DA_Vladimir19",
-   "carry_share": 0.644,
+   "carry_share": 0.408,
    "main_traits": [
     "DA_Virtuosos19",
     "DA_Jazz19"
@@ -98,10 +98,10 @@
     "vector": {
      "reroll": 0.009,
      "fast9": 0.989,
-     "carry_ap": 0.845,
-     "carry_cost": 0.944,
-     "frontline_share": 0.43,
-     "avg_cost": 0.715,
+     "carry_ap": 0.614,
+     "carry_cost": 0.765,
+     "frontline_share": 0.544,
+     "avg_cost": 0.544,
      "level": 0.923
     }
    }
@@ -110,7 +110,7 @@
    "id": "kmeans_top4_merged-57",
    "name": "Vi — Juggernaut / Trickshot",
    "carry": "DA_Vi19",
-   "carry_share": 0.291,
+   "carry_share": 0.276,
    "main_traits": [
     "DA_Juggernaut19",
     "DA_Trickshot19"
@@ -142,19 +142,19 @@
     "vector": {
      "reroll": 0.094,
      "fast9": 0.898,
-     "carry_ap": 0.409,
-     "carry_cost": 0.915,
-     "frontline_share": 0.401,
-     "avg_cost": 0.69,
+     "carry_ap": 0.433,
+     "carry_cost": 0.669,
+     "frontline_share": 0.551,
+     "avg_cost": 0.496,
      "level": 0.939
     }
    }
   },
   {
    "id": "kmeans_top4_merged-8",
-   "name": "Rell — Swiftstriker / Rn B",
+   "name": "Rell — Swiftstriker / R&B",
    "carry": "DA_Rell19",
-   "carry_share": 0.339,
+   "carry_share": 0.312,
    "main_traits": [
     "DA_Swiftstriker19",
     "DA_RnB19"
@@ -187,17 +187,17 @@
     "vector": {
      "reroll": 0.0,
      "fast9": 0.732,
-     "carry_ap": 0.759,
-     "carry_cost": 0.918,
-     "frontline_share": 0.526,
-     "avg_cost": 0.708,
+     "carry_ap": 0.741,
+     "carry_cost": 0.717,
+     "frontline_share": 0.574,
+     "avg_cost": 0.518,
      "level": 0.943
     }
    }
   },
   {
    "id": "kmeans_top4_merged-12",
-   "name": "Annie — Juggernaut / Ocean Song",
+   "name": "Annie — Juggernaut / Beach Pop",
    "carry": "DA_Annie19",
    "carry_share": 0.496,
    "main_traits": [
@@ -231,9 +231,9 @@
      "reroll": 1.0,
      "fast9": 0.0,
      "carry_ap": 0.615,
-     "carry_cost": 0.403,
-     "frontline_share": 0.456,
-     "avg_cost": 0.49,
+     "carry_cost": 0.288,
+     "frontline_share": 0.483,
+     "avg_cost": 0.351,
      "level": 0.825
     }
    }
@@ -242,7 +242,7 @@
    "id": "kmeans_top4_merged-9",
    "name": "Pyke — Juggernaut / Trickshot",
    "carry": "DA_Pyke19",
-   "carry_share": 0.345,
+   "carry_share": 0.337,
    "main_traits": [
     "DA_Juggernaut19",
     "DA_Trickshot19"
@@ -275,10 +275,10 @@
     "vector": {
      "reroll": 0.004,
      "fast9": 0.972,
-     "carry_ap": 0.285,
-     "carry_cost": 0.901,
-     "frontline_share": 0.439,
-     "avg_cost": 0.664,
+     "carry_ap": 0.296,
+     "carry_cost": 0.652,
+     "frontline_share": 0.662,
+     "avg_cost": 0.477,
      "level": 0.922
     }
    }
@@ -287,7 +287,7 @@
    "id": "kmeans_top4_merged-3",
    "name": "Nidalee — Choreographer / Heartsteel",
    "carry": "DA_Nidalee19",
-   "carry_share": 0.292,
+   "carry_share": 0.278,
    "main_traits": [
     "DA_Choreographer19",
     "DA_Heartsteel19"
@@ -318,22 +318,22 @@
     "vector": {
      "reroll": 0.011,
      "fast9": 0.749,
-     "carry_ap": 0.865,
-     "carry_cost": 0.891,
-     "frontline_share": 0.412,
-     "avg_cost": 0.779,
+     "carry_ap": 0.966,
+     "carry_cost": 0.649,
+     "frontline_share": 0.52,
+     "avg_cost": 0.561,
      "level": 0.9
     }
    }
   },
   {
    "id": "kmeans_top4_merged-2",
-   "name": "Jax — Bodyguard / Seraphine Superstar Trait",
+   "name": "Jax — Bodyguard / EDM",
    "carry": "DA_Jax19",
    "carry_share": 0.69,
    "main_traits": [
     "DA_Bodyguard19",
-    "DA_Seraphine19_SuperstarTrait"
+    "DA_EDM19"
    ],
    "core_units": [
     "DA_Jax19",
@@ -358,59 +358,146 @@
    "style": {
     "strategy": "reroll",
     "strategy_share": 0.998,
-    "carry_damage": "AD",
+    "carry_damage": "hybride",
     "vector": {
      "reroll": 0.998,
      "fast9": 0.001,
-     "carry_ap": 0.31,
-     "carry_cost": 0.409,
-     "frontline_share": 0.584,
-     "avg_cost": 0.535,
+     "carry_ap": 0.655,
+     "carry_cost": 0.292,
+     "frontline_share": 0.794,
+     "avg_cost": 0.383,
      "level": 0.851
     }
    }
   },
   {
-   "id": "kmeans_top4_merged-53",
-   "name": "Dr Mundo — Manager / Choreographer",
-   "carry": "DA_DrMundo19",
-   "carry_share": 0.245,
+   "id": "kmeans_top4_merged-45",
+   "name": "Janna — Gu Feng / Prodigy",
+   "carry": "DA_Janna19",
+   "carry_share": 0.262,
    "main_traits": [
-    "DA_Manager19",
-    "DA_Choreographer19"
+    "DA_Heavenscale19",
+    "DA_Prodigy19"
    ],
    "core_units": [
-    "DA_Leona19",
-    "DA_Alune19",
-    "DA_DrMundo19",
-    "DA_Garen19",
-    "DA_KSante19",
-    "DA_19_Ahri",
-    "DA_Malzahar19",
-    "DA_Yone19"
+    "DA_Janna19",
+    "DA_Wukong19",
+    "DA_Xayah19",
+    "DA_LeeSin19",
+    "DA_Rell19"
    ],
-   "n": 506,
-   "share": 0.0211,
-   "avg_placement": 4.21,
-   "top4_rate": 0.542,
+   "n": 120,
+   "share": 0.005,
+   "avg_placement": 4.15,
+   "top4_rate": 0.508,
    "top4_ci95": [
-    0.498,
-    0.584
+    0.42,
+    0.596
    ],
-   "win_rate": 0.19,
+   "win_rate": 0.15,
    "tier": "A",
    "style": {
     "strategy": "fast9",
-    "strategy_share": 0.624,
-    "carry_damage": "AP",
+    "strategy_share": 0.918,
+    "carry_damage": "AD",
     "vector": {
-     "reroll": 0.011,
-     "fast9": 0.624,
-     "carry_ap": 0.803,
-     "carry_cost": 0.889,
-     "frontline_share": 0.447,
-     "avg_cost": 0.78,
-     "level": 0.911
+     "reroll": 0.082,
+     "fast9": 0.918,
+     "carry_ap": 0.475,
+     "carry_cost": 0.686,
+     "frontline_share": 0.506,
+     "avg_cost": 0.604,
+     "level": 0.941
+    }
+   }
+  },
+  {
+   "id": "kmeans_top4_merged-17",
+   "name": "Lee Sin — Gu Feng / Manager",
+   "carry": "DA_LeeSin19",
+   "carry_share": 0.336,
+   "main_traits": [
+    "DA_Heavenscale19",
+    "DA_Manager19"
+   ],
+   "core_units": [
+    "DA_Wukong19",
+    "DA_Xayah19",
+    "DA_Janna19",
+    "DA_Leona19",
+    "DA_LeeSin19",
+    "DA_KSante19",
+    "DA_Alune19",
+    "DA_DrMundo19",
+    "DA_MissFortune19"
+   ],
+   "n": 226,
+   "share": 0.0094,
+   "avg_placement": 4.19,
+   "top4_rate": 0.54,
+   "top4_ci95": [
+    0.475,
+    0.604
+   ],
+   "win_rate": 0.204,
+   "tier": "A",
+   "style": {
+    "strategy": "fast9",
+    "strategy_share": 0.992,
+    "carry_damage": "AD",
+    "vector": {
+     "reroll": 0.0,
+     "fast9": 0.992,
+     "carry_ap": 0.402,
+     "carry_cost": 0.71,
+     "frontline_share": 0.553,
+     "avg_cost": 0.624,
+     "level": 0.92
+    }
+   }
+  },
+  {
+   "id": "kmeans_top4_merged-58",
+   "name": "Zeri — EDM / Swiftstriker",
+   "carry": "DA_Zeri19",
+   "carry_share": 0.282,
+   "main_traits": [
+    "DA_EDM19",
+    "DA_Swiftstriker19"
+   ],
+   "core_units": [
+    "DA_Rell19",
+    "DA_Zeri19",
+    "DA_Vi19",
+    "DA_Galio19",
+    "DA_Jax19",
+    "DA_Nunu19",
+    "DA_Leona19",
+    "DA_Bard19",
+    "DA_DrMundo19"
+   ],
+   "n": 224,
+   "share": 0.0093,
+   "avg_placement": 4.28,
+   "top4_rate": 0.554,
+   "top4_ci95": [
+    0.488,
+    0.617
+   ],
+   "win_rate": 0.214,
+   "tier": "A",
+   "style": {
+    "strategy": "fast9",
+    "strategy_share": 0.976,
+    "carry_damage": "AD",
+    "vector": {
+     "reroll": 0.024,
+     "fast9": 0.976,
+     "carry_ap": 0.319,
+     "carry_cost": 0.801,
+     "frontline_share": 0.663,
+     "avg_cost": 0.61,
+     "level": 0.952
     }
    }
   },
@@ -418,7 +505,7 @@
    "id": "kmeans_top4_merged-20",
    "name": "Mordekaiser — Pentakill / Swiftstriker",
    "carry": "DA_Mordekaiser19",
-   "carry_share": 0.516,
+   "carry_share": 0.428,
    "main_traits": [
     "DA_Pentakill19",
     "DA_Swiftstriker19"
@@ -445,63 +532,23 @@
    "style": {
     "strategy": "fast9",
     "strategy_share": 0.732,
-    "carry_damage": "AD",
+    "carry_damage": "AP",
     "vector": {
      "reroll": 0.052,
      "fast9": 0.732,
-     "carry_ap": 0.386,
-     "carry_cost": 0.901,
-     "frontline_share": 0.362,
-     "avg_cost": 0.687,
+     "carry_ap": 0.504,
+     "carry_cost": 0.679,
+     "frontline_share": 0.575,
+     "avg_cost": 0.499,
      "level": 0.908
     }
    }
   },
   {
-   "id": "kmeans_top4_merged-28",
-   "name": "Lee Sin — Heavenscale / Manager",
-   "carry": "DA_LeeSin19",
-   "carry_share": 0.325,
-   "main_traits": [
-    "DA_Heavenscale19",
-    "DA_Manager19"
-   ],
-   "core_units": [
-    "DA_Wukong19",
-    "DA_Xayah19",
-    "DA_Janna19",
-    "DA_LeeSin19"
-   ],
-   "n": 520,
-   "share": 0.0217,
-   "avg_placement": 4.34,
-   "top4_rate": 0.515,
-   "top4_ci95": [
-    0.472,
-    0.558
-   ],
-   "win_rate": 0.169,
-   "tier": "B",
-   "style": {
-    "strategy": "fast9",
-    "strategy_share": 0.929,
-    "carry_damage": "AD",
-    "vector": {
-     "reroll": 0.034,
-     "fast9": 0.929,
-     "carry_ap": 0.366,
-     "carry_cost": 0.943,
-     "frontline_share": 0.412,
-     "avg_cost": 0.819,
-     "level": 0.926
-    }
-   }
-  },
-  {
    "id": "kmeans_top4_merged-33",
-   "name": "Vladimir — Jazz / Rn B",
-   "carry": "DA_Vladimir19",
-   "carry_share": 0.494,
+   "name": "Smeech — Jazz / R&B",
+   "carry": "DA_Smeech19",
+   "carry_share": 0.554,
    "main_traits": [
     "DA_Jazz19",
     "DA_RnB19"
@@ -530,21 +577,21 @@
    "style": {
     "strategy": "fast9",
     "strategy_share": 0.94,
-    "carry_damage": "AP",
+    "carry_damage": "AD",
     "vector": {
      "reroll": 0.06,
      "fast9": 0.94,
-     "carry_ap": 0.687,
-     "carry_cost": 0.959,
-     "frontline_share": 0.457,
-     "avg_cost": 0.766,
+     "carry_ap": 0.331,
+     "carry_cost": 0.85,
+     "frontline_share": 0.603,
+     "avg_cost": 0.582,
      "level": 0.942
     }
    }
   },
   {
    "id": "kmeans_top4_merged-38",
-   "name": "Alistar — Renegade / Rn B",
+   "name": "Alistar — Renegade / R&B",
    "carry": "DA_Alistar19",
    "carry_share": 0.392,
    "main_traits": [
@@ -578,55 +625,11 @@
     "vector": {
      "reroll": 0.007,
      "fast9": 0.547,
-     "carry_ap": 0.708,
-     "carry_cost": 0.856,
-     "frontline_share": 0.37,
-     "avg_cost": 0.76,
+     "carry_ap": 0.76,
+     "carry_cost": 0.615,
+     "frontline_share": 0.501,
+     "avg_cost": 0.545,
      "level": 0.883
-    }
-   }
-  },
-  {
-   "id": "kmeans_top4_merged-15",
-   "name": "Zeri — EDM / Swiftstriker",
-   "carry": "DA_Zeri19",
-   "carry_share": 0.417,
-   "main_traits": [
-    "DA_EDM19",
-    "DA_Swiftstriker19"
-   ],
-   "core_units": [
-    "DA_Zeri19",
-    "DA_Vi19",
-    "DA_Jax19",
-    "DA_Galio19",
-    "DA_Leona19",
-    "DA_Nunu19",
-    "DA_DrMundo19",
-    "DA_Bard19"
-   ],
-   "n": 521,
-   "share": 0.0217,
-   "avg_placement": 4.41,
-   "top4_rate": 0.511,
-   "top4_ci95": [
-    0.468,
-    0.553
-   ],
-   "win_rate": 0.209,
-   "tier": "B",
-   "style": {
-    "strategy": "fast9",
-    "strategy_share": 0.977,
-    "carry_damage": "AD",
-    "vector": {
-     "reroll": 0.023,
-     "fast9": 0.977,
-     "carry_ap": 0.346,
-     "carry_cost": 0.985,
-     "frontline_share": 0.381,
-     "avg_cost": 0.82,
-     "level": 0.945
     }
    }
   },
@@ -666,17 +669,17 @@
     "vector": {
      "reroll": 0.005,
      "fast9": 0.314,
-     "carry_ap": 0.691,
-     "carry_cost": 0.855,
-     "frontline_share": 0.453,
-     "avg_cost": 0.679,
+     "carry_ap": 0.722,
+     "carry_cost": 0.673,
+     "frontline_share": 0.532,
+     "avg_cost": 0.504,
      "level": 0.894
     }
    }
   },
   {
    "id": "kmeans_top4_merged-23",
-   "name": "Evelynn — True Damage / KDA",
+   "name": "Evelynn — True Damage / K/DA",
    "carry": "DA_Evelynn19",
    "carry_share": 0.299,
    "main_traits": [
@@ -706,10 +709,10 @@
     "vector": {
      "reroll": 0.806,
      "fast9": 0.179,
-     "carry_ap": 0.731,
-     "carry_cost": 0.624,
-     "frontline_share": 0.471,
-     "avg_cost": 0.632,
+     "carry_ap": 0.716,
+     "carry_cost": 0.45,
+     "frontline_share": 0.706,
+     "avg_cost": 0.454,
      "level": 0.863
     }
    }
@@ -718,7 +721,7 @@
    "id": "kmeans_top4_merged-22",
    "name": "Gwen — Ionic Spark / Frontman",
    "carry": "DA_Gwen19",
-   "carry_share": 0.378,
+   "carry_share": 0.345,
    "main_traits": [
     "DA_IonicSpark19",
     "DA_Frontman19"
@@ -750,17 +753,62 @@
     "vector": {
      "reroll": 0.141,
      "fast9": 0.795,
-     "carry_ap": 0.679,
-     "carry_cost": 0.861,
-     "frontline_share": 0.453,
-     "avg_cost": 0.729,
+     "carry_ap": 0.671,
+     "carry_cost": 0.629,
+     "frontline_share": 0.509,
+     "avg_cost": 0.527,
      "level": 0.914
     }
    }
   },
   {
+   "id": "kmeans_top4_merged-15",
+   "name": "Smeech — EDM / Swiftstriker",
+   "carry": "DA_Smeech19",
+   "carry_share": 0.415,
+   "main_traits": [
+    "DA_EDM19",
+    "DA_Swiftstriker19"
+   ],
+   "core_units": [
+    "DA_Jax19",
+    "DA_Vi19",
+    "DA_Zeri19",
+    "DA_DrMundo19",
+    "DA_Leona19",
+    "DA_Galio19",
+    "DA_Nunu19",
+    "DA_Bard19",
+    "DA_Smeech19"
+   ],
+   "n": 297,
+   "share": 0.0124,
+   "avg_placement": 4.52,
+   "top4_rate": 0.478,
+   "top4_ci95": [
+    0.422,
+    0.535
+   ],
+   "win_rate": 0.205,
+   "tier": "B",
+   "style": {
+    "strategy": "fast9",
+    "strategy_share": 0.979,
+    "carry_damage": "AD",
+    "vector": {
+     "reroll": 0.021,
+     "fast9": 0.979,
+     "carry_ap": 0.215,
+     "carry_cost": 0.838,
+     "frontline_share": 0.65,
+     "avg_cost": 0.618,
+     "level": 0.939
+    }
+   }
+  },
+  {
    "id": "kmeans_top4_merged-16",
-   "name": "Viego — Mosher / Heartsteel",
+   "name": "Viego — Slayer / Heartsteel",
    "carry": "DA_Viego19",
    "carry_share": 0.505,
    "main_traits": [
@@ -794,9 +842,9 @@
      "reroll": 0.853,
      "fast9": 0.049,
      "carry_ap": 0.158,
-     "carry_cost": 0.629,
-     "frontline_share": 0.237,
-     "avg_cost": 0.625,
+     "carry_cost": 0.45,
+     "frontline_share": 0.724,
+     "avg_cost": 0.447,
      "level": 0.807
     }
    }
@@ -836,10 +884,10 @@
     "vector": {
      "reroll": 0.927,
      "fast9": 0.049,
-     "carry_ap": 0.957,
-     "carry_cost": 0.624,
-     "frontline_share": 0.495,
-     "avg_cost": 0.614,
+     "carry_ap": 0.963,
+     "carry_cost": 0.446,
+     "frontline_share": 0.635,
+     "avg_cost": 0.439,
      "level": 0.812
     }
    }
@@ -881,22 +929,22 @@
     "vector": {
      "reroll": 0.019,
      "fast9": 0.323,
-     "carry_ap": 0.35,
-     "carry_cost": 0.848,
-     "frontline_share": 0.449,
-     "avg_cost": 0.685,
+     "carry_ap": 0.349,
+     "carry_cost": 0.678,
+     "frontline_share": 0.54,
+     "avg_cost": 0.516,
      "level": 0.903
     }
    }
   },
   {
    "id": "kmeans_top4_merged-10",
-   "name": "Seraphine Indie — Glitter Bomb / Seraphine Superstar Trait",
+   "name": "Seraphine Indie — Hyperpop / Choreographer",
    "carry": "DA_Seraphine19_Indie",
    "carry_share": 0.657,
    "main_traits": [
     "DA_GlitterBomb19",
-    "DA_Seraphine19_SuperstarTrait"
+    "DA_Choreographer19"
    ],
    "core_units": [
     "DA_Kobuko19",
@@ -925,10 +973,10 @@
     "vector": {
      "reroll": 1.0,
      "fast9": 0.0,
-     "carry_ap": 0.964,
-     "carry_cost": 0.401,
-     "frontline_share": 0.349,
-     "avg_cost": 0.551,
+     "carry_ap": 0.971,
+     "carry_cost": 0.286,
+     "frontline_share": 0.352,
+     "avg_cost": 0.394,
      "level": 0.881
     }
    }
@@ -937,7 +985,7 @@
    "id": "kmeans_top4_merged-7",
    "name": "Pyke — Renegade / Juggernaut",
    "carry": "DA_Pyke19",
-   "carry_share": 0.218,
+   "carry_share": 0.2,
    "main_traits": [
     "DA_Renegade19",
     "DA_Juggernaut19"
@@ -964,19 +1012,19 @@
     "vector": {
      "reroll": 0.291,
      "fast9": 0.509,
-     "carry_ap": 0.436,
-     "carry_cost": 0.778,
-     "frontline_share": 0.339,
-     "avg_cost": 0.748,
+     "carry_ap": 0.455,
+     "carry_cost": 0.566,
+     "frontline_share": 0.728,
+     "avg_cost": 0.539,
      "level": 0.9
     }
    }
   },
   {
    "id": "kmeans_top4_merged-51",
-   "name": "Smeech — Choreographer / KDA",
+   "name": "Smeech — Choreographer / K/DA",
    "carry": "DA_Smeech19",
-   "carry_share": 0.186,
+   "carry_share": 0.227,
    "main_traits": [
     "DA_Choreographer19",
     "DA_KDA19"
@@ -1007,17 +1055,17 @@
     "vector": {
      "reroll": 0.01,
      "fast9": 0.856,
-     "carry_ap": 0.784,
-     "carry_cost": 0.93,
-     "frontline_share": 0.555,
-     "avg_cost": 0.771,
+     "carry_ap": 0.763,
+     "carry_cost": 0.77,
+     "frontline_share": 0.639,
+     "avg_cost": 0.581,
      "level": 0.929
     }
    }
   },
   {
    "id": "kmeans_top4_merged-11",
-   "name": "Evelynn — Renegade / KDA",
+   "name": "Evelynn — Renegade / K/DA",
    "carry": "DA_Evelynn19",
    "carry_share": 0.748,
    "main_traits": [
@@ -1052,9 +1100,9 @@
      "reroll": 1.0,
      "fast9": 0.0,
      "carry_ap": 0.874,
-     "carry_cost": 0.573,
-     "frontline_share": 0.47,
-     "avg_cost": 0.566,
+     "carry_cost": 0.409,
+     "frontline_share": 0.716,
+     "avg_cost": 0.405,
      "level": 0.82
     }
    }
@@ -1092,17 +1140,17 @@
     "vector": {
      "reroll": 0.968,
      "fast9": 0.032,
-     "carry_ap": 1.0,
-     "carry_cost": 0.606,
-     "frontline_share": 0.476,
-     "avg_cost": 0.641,
+     "carry_ap": 0.992,
+     "carry_cost": 0.438,
+     "frontline_share": 0.485,
+     "avg_cost": 0.474,
      "level": 0.824
     }
    }
   },
   {
    "id": "kmeans_top4_merged-25",
-   "name": "Senna — True Damage / Heavenscale",
+   "name": "Senna — True Damage / Gu Feng",
    "carry": "DA_Senna19",
    "carry_share": 0.643,
    "main_traits": [
@@ -1136,9 +1184,9 @@
      "reroll": 0.915,
      "fast9": 0.067,
      "carry_ap": 0.308,
-     "carry_cost": 0.626,
-     "frontline_share": 0.386,
-     "avg_cost": 0.706,
+     "carry_cost": 0.447,
+     "frontline_share": 0.629,
+     "avg_cost": 0.505,
      "level": 0.856
     }
    }
@@ -1178,21 +1226,110 @@
      "reroll": 0.969,
      "fast9": 0.022,
      "carry_ap": 0.286,
-     "carry_cost": 0.61,
-     "frontline_share": 0.47,
-     "avg_cost": 0.606,
+     "carry_cost": 0.436,
+     "frontline_share": 0.481,
+     "avg_cost": 0.433,
      "level": 0.839
     }
    }
   },
   {
+   "id": "kmeans_top4_merged-59",
+   "name": "Dr Mundo — Manager / Heartsteel",
+   "carry": "DA_DrMundo19",
+   "carry_share": 0.203,
+   "main_traits": [
+    "DA_Manager19",
+    "DA_Heartsteel19"
+   ],
+   "core_units": [
+    "DA_DrMundo19",
+    "DA_Leona19",
+    "DA_Alune19",
+    "DA_Garen19",
+    "DA_KSante19",
+    "DA_19_Ahri",
+    "DA_Yone19",
+    "DA_Malzahar19",
+    "DA_Viego19"
+   ],
+   "n": 424,
+   "share": 0.0177,
+   "avg_placement": 4.66,
+   "top4_rate": 0.465,
+   "top4_ci95": [
+    0.418,
+    0.512
+   ],
+   "win_rate": 0.12,
+   "tier": "C",
+   "style": {
+    "strategy": "fast8",
+    "strategy_share": 0.497,
+    "carry_damage": "AP",
+    "vector": {
+     "reroll": 0.015,
+     "fast9": 0.487,
+     "carry_ap": 0.924,
+     "carry_cost": 0.631,
+     "frontline_share": 0.641,
+     "avg_cost": 0.55,
+     "level": 0.905
+    }
+   }
+  },
+  {
+   "id": "kmeans_top4_merged-28",
+   "name": "Lee Sin — Gu Feng / Jazz",
+   "carry": "DA_LeeSin19",
+   "carry_share": 0.235,
+   "main_traits": [
+    "DA_Heavenscale19",
+    "DA_Jazz19"
+   ],
+   "core_units": [
+    "DA_Lucian19",
+    "DA_Galio19",
+    "DA_Xayah19",
+    "DA_Wukong19",
+    "DA_Yuumi19",
+    "DA_Illaoi19",
+    "DA_Janna19",
+    "DA_LeeSin19"
+   ],
+   "n": 174,
+   "share": 0.0073,
+   "avg_placement": 4.67,
+   "top4_rate": 0.489,
+   "top4_ci95": [
+    0.415,
+    0.562
+   ],
+   "win_rate": 0.138,
+   "tier": "C",
+   "style": {
+    "strategy": "fast9",
+    "strategy_share": 0.847,
+    "carry_damage": "AD",
+    "vector": {
+     "reroll": 0.047,
+     "fast9": 0.847,
+     "carry_ap": 0.353,
+     "carry_cost": 0.723,
+     "frontline_share": 0.545,
+     "avg_cost": 0.545,
+     "level": 0.922
+    }
+   }
+  },
+  {
    "id": "kmeans_top4_merged-14",
-   "name": "Evelynn — KDA / Seraphine Superstar Trait",
+   "name": "Evelynn — K/DA / Prodigy",
    "carry": "DA_Evelynn19",
    "carry_share": 0.634,
    "main_traits": [
     "DA_KDA19",
-    "DA_Seraphine19_SuperstarTrait"
+    "DA_Prodigy19"
    ],
    "core_units": [
     "DA_Gragas19",
@@ -1222,18 +1359,18 @@
      "reroll": 0.998,
      "fast9": 0.0,
      "carry_ap": 0.995,
-     "carry_cost": 0.529,
-     "frontline_share": 0.488,
-     "avg_cost": 0.53,
+     "carry_cost": 0.378,
+     "frontline_share": 0.586,
+     "avg_cost": 0.379,
      "level": 0.825
     }
    }
   },
   {
    "id": "kmeans_top4_merged-27",
-   "name": "Taliyah — Ocean Song / Illbeats",
+   "name": "Taliyah — Beach Pop / Illbeats",
    "carry": "DA_Taliyah19",
-   "carry_share": 0.382,
+   "carry_share": 0.369,
    "main_traits": [
     "DA_OceanSong19",
     "DA_Illbeats19"
@@ -1264,19 +1401,19 @@
     "vector": {
      "reroll": 0.124,
      "fast9": 0.747,
-     "carry_ap": 0.76,
-     "carry_cost": 0.862,
-     "frontline_share": 0.45,
-     "avg_cost": 0.656,
+     "carry_ap": 0.77,
+     "carry_cost": 0.627,
+     "frontline_share": 0.614,
+     "avg_cost": 0.472,
      "level": 0.899
     }
    }
   },
   {
    "id": "kmeans_top4_merged-71",
-   "name": "Miss Fortune — Jazz / EDM",
-   "carry": "DA_MissFortune19",
-   "carry_share": 0.208,
+   "name": "Smeech — Jazz / EDM",
+   "carry": "DA_Smeech19",
+   "carry_share": 0.283,
    "main_traits": [
     "DA_Jazz19",
     "DA_EDM19"
@@ -1301,14 +1438,14 @@
    "style": {
     "strategy": "fast9",
     "strategy_share": 0.925,
-    "carry_damage": "AP",
+    "carry_damage": "AD",
     "vector": {
      "reroll": 0.075,
      "fast9": 0.925,
-     "carry_ap": 0.528,
-     "carry_cost": 0.951,
-     "frontline_share": 0.414,
-     "avg_cost": 0.818,
+     "carry_ap": 0.396,
+     "carry_cost": 0.771,
+     "frontline_share": 0.519,
+     "avg_cost": 0.604,
      "level": 0.947
     }
    }
@@ -1348,19 +1485,19 @@
     "vector": {
      "reroll": 0.983,
      "fast9": 0.017,
-     "carry_ap": 0.259,
-     "carry_cost": 0.438,
-     "frontline_share": 0.538,
-     "avg_cost": 0.549,
+     "carry_ap": 0.276,
+     "carry_cost": 0.318,
+     "frontline_share": 0.693,
+     "avg_cost": 0.396,
      "level": 0.829
     }
    }
   },
   {
    "id": "kmeans_top4_merged-0",
-   "name": "Pyke — Demon Vision / Trickshot",
+   "name": "Pyke — Rock / Trickshot",
    "carry": "DA_Pyke19",
-   "carry_share": 0.31,
+   "carry_share": 0.241,
    "main_traits": [
     "DA_DemonVision19",
     "DA_Trickshot19"
@@ -1389,10 +1526,10 @@
     "vector": {
      "reroll": 0.138,
      "fast9": 0.603,
-     "carry_ap": 0.31,
-     "carry_cost": 0.828,
-     "frontline_share": 0.339,
-     "avg_cost": 0.678,
+     "carry_ap": 0.345,
+     "carry_cost": 0.626,
+     "frontline_share": 0.469,
+     "avg_cost": 0.49,
      "level": 0.893
     }
    }
@@ -1401,7 +1538,7 @@
    "id": "kmeans_top4_merged-66",
    "name": "Aphelios — Heartsteel / Manager",
    "carry": "DA_Aphelios19",
-   "carry_share": 0.311,
+   "carry_share": 0.3,
    "main_traits": [
     "DA_Heartsteel19",
     "DA_Manager19"
@@ -1432,19 +1569,19 @@
     "vector": {
      "reroll": 0.256,
      "fast9": 0.622,
-     "carry_ap": 0.378,
-     "carry_cost": 0.753,
-     "frontline_share": 0.401,
-     "avg_cost": 0.651,
+     "carry_ap": 0.389,
+     "carry_cost": 0.544,
+     "frontline_share": 0.535,
+     "avg_cost": 0.468,
      "level": 0.886
     }
    }
   },
   {
    "id": "kmeans_top4_merged-50",
-   "name": "Senna — Jazz / Frontman",
-   "carry": "DA_Senna19",
-   "carry_share": 0.098,
+   "name": "Smeech — Jazz / Frontman",
+   "carry": "DA_Smeech19",
+   "carry_share": 0.262,
    "main_traits": [
     "DA_Jazz19",
     "DA_Frontman19"
@@ -1465,14 +1602,14 @@
    "style": {
     "strategy": "fast9",
     "strategy_share": 0.639,
-    "carry_damage": "AP",
+    "carry_damage": "AD",
     "vector": {
      "reroll": 0.328,
      "fast9": 0.639,
-     "carry_ap": 0.656,
-     "carry_cost": 0.793,
-     "frontline_share": 0.399,
-     "avg_cost": 0.709,
+     "carry_ap": 0.492,
+     "carry_cost": 0.674,
+     "frontline_share": 0.51,
+     "avg_cost": 0.54,
      "level": 0.949
     }
    }
@@ -1509,16 +1646,16 @@
      "reroll": 0.433,
      "fast9": 0.373,
      "carry_ap": 0.657,
-     "carry_cost": 0.666,
-     "frontline_share": 0.581,
-     "avg_cost": 0.642,
+     "carry_cost": 0.484,
+     "frontline_share": 0.697,
+     "avg_cost": 0.462,
      "level": 0.867
     }
    }
   },
   {
    "id": "kmeans_top4_merged-73",
-   "name": "Jinx — Heavenscale / Hitmaker",
+   "name": "Jinx — Gu Feng / Hitmaker",
    "carry": "DA_Jinx19",
    "carry_share": 0.212,
    "main_traits": [
@@ -1544,14 +1681,14 @@
    "style": {
     "strategy": "fast9",
     "strategy_share": 0.769,
-    "carry_damage": "AD",
+    "carry_damage": "AP",
     "vector": {
      "reroll": 0.019,
      "fast9": 0.769,
-     "carry_ap": 0.481,
-     "carry_cost": 0.896,
-     "frontline_share": 0.421,
-     "avg_cost": 0.754,
+     "carry_ap": 0.519,
+     "carry_cost": 0.651,
+     "frontline_share": 0.504,
+     "avg_cost": 0.542,
      "level": 0.896
     }
    }
@@ -1590,10 +1727,10 @@
     "vector": {
      "reroll": 0.041,
      "fast9": 0.533,
-     "carry_ap": 0.311,
-     "carry_cost": 0.863,
-     "frontline_share": 0.484,
-     "avg_cost": 0.631,
+     "carry_ap": 0.323,
+     "carry_cost": 0.628,
+     "frontline_share": 0.644,
+     "avg_cost": 0.454,
      "level": 0.884
     }
    }
@@ -1633,9 +1770,9 @@
      "reroll": 1.0,
      "fast9": 0.0,
      "carry_ap": 0.548,
-     "carry_cost": 0.406,
-     "frontline_share": 0.365,
-     "avg_cost": 0.46,
+     "carry_cost": 0.29,
+     "frontline_share": 0.376,
+     "avg_cost": 0.329,
      "level": 0.768
     }
    }
@@ -1676,17 +1813,17 @@
     "vector": {
      "reroll": 0.01,
      "fast9": 0.068,
-     "carry_ap": 0.686,
-     "carry_cost": 0.808,
-     "frontline_share": 0.37,
-     "avg_cost": 0.728,
+     "carry_ap": 0.864,
+     "carry_cost": 0.588,
+     "frontline_share": 0.598,
+     "avg_cost": 0.525,
      "level": 0.84
     }
    }
   },
   {
    "id": "kmeans_top4_merged-52",
-   "name": "Thresh — Virtuosos / Rn B",
+   "name": "Thresh — Classical / R&B",
    "carry": "DA_Thresh19",
    "carry_share": 0.42,
    "main_traits": [
@@ -1720,10 +1857,10 @@
     "vector": {
      "reroll": 0.01,
      "fast9": 0.527,
-     "carry_ap": 0.863,
-     "carry_cost": 0.875,
-     "frontline_share": 0.475,
-     "avg_cost": 0.687,
+     "carry_ap": 0.873,
+     "carry_cost": 0.643,
+     "frontline_share": 0.478,
+     "avg_cost": 0.496,
      "level": 0.867
     }
    }
