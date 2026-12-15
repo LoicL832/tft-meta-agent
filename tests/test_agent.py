@@ -1,0 +1,72 @@
+from src import agent
+
+
+def test_numbers_in_handles_french_decimals_and_percents():
+    assert agent.numbers_in("placement 4,56 ; top 4 : 72 % ; patch 19.2") == {4.56, 4.0, 72.0, 19.2}
+
+
+def test_unverified_numbers_accepts_tool_values_and_percent_forms():
+    sources = ['{"placement_moyen": 3.53, "top4": "72 %", "win_rate": 0.104}']
+    assert agent.unverified_numbers("3.53 de moyenne, 72 % de top 4, 10 % de victoire, top 3", sources) == []
+    assert agent.unverified_numbers("68 % de top 4", sources) == [68.0]
+
+
+class ScriptedChat:
+    """Faux LLM : rejoue une suite de réponses et garde les messages reçus."""
+
+    def __init__(self, replies):
+        self.replies, self.seen = list(replies), []
+
+    def __call__(self, messages):
+        self.seen.append(list(messages))
+        return self.replies.pop(0)
+
+
+def test_run_calls_tools_then_answers():
+    chat = ScriptedChat([
+        {"content": "", "tool_calls": [{"name": "infos_unite", "arguments": {"nom": "Jinx"}}]},
+        {"content": "Jinx coûte 4.", "tool_calls": []},
+    ])
+    res = agent.run("Combien coûte Jinx ?", chat)
+    assert res.answer == "Jinx coûte 4." and res.ok and res.rewrites == 0
+    assert res.tool_calls[0]["result"]["cout"] == 4
+    tool_msg = chat.seen[1][-1]
+    assert tool_msg["role"] == "tool" and '"cout": 4' in tool_msg["content"]
+
+
+def test_run_asks_for_rewrite_when_a_number_is_invented():
+    chat = ScriptedChat([
+        {"content": "", "tool_calls": [{"name": "infos_unite", "arguments": {"nom": "Jinx"}}]},
+        {"content": "Jinx coûte 4 et gagne 61,3 % de ses parties.", "tool_calls": []},
+        {"content": "Jinx coûte 4.", "tool_calls": []},
+    ])
+    res = agent.run("Jinx est-elle forte ?", chat)
+    assert res.rewrites == 1 and res.ok and res.answer == "Jinx coûte 4."
+    assert "61.3" in chat.seen[2][-1]["content"]
+
+
+def test_run_flags_numbers_that_stay_unverified():
+    chat = ScriptedChat([{"content": "Environ 61,3 % de victoire.", "tool_calls": []}] * (agent.MAX_CORRECTIONS + 1))
+    res = agent.run("Jinx ?", chat)
+    assert not res.ok and res.unverified == [61.3]
+
+
+def test_unknown_citations():
+    known = {"Patch 19.2 — Champions: Tier 4 — Jinx"}
+    ok = "Jinx a été buffée (Patch 19.2 — Champions: Tier 4 — Jinx)."
+    assert agent.unknown_citations(ok, known) == []
+    bad = "Rien de neuf (Patch 19.1 (mi-patch du 8 décembre) — 5-Cost + Units — Smeech)."
+    assert agent.unknown_citations(bad, known) == ["Patch 19.1 (mi-patch du 8 décembre) — 5-Cost + Units — Smeech"]
+
+
+def test_run_requires_patch_check_after_recommending():
+    profil = {"strategie": "reroll", "carry_degats": "AP"}
+    chat = ScriptedChat([
+        {"content": "", "tool_calls": [{"name": "compos_meta_proches", "arguments": {"profil": profil, "k": 1}}]},
+        {"content": "Je te conseille cette compo.", "tool_calls": []},
+        {"content": "", "tool_calls": [{"name": "chercher_patch_notes", "arguments": {"unites": ["zzzz"]}}]},
+        {"content": "Je te conseille cette compo.", "tool_calls": []},
+    ])
+    res = agent.run("Quelle compo ?", chat)
+    assert res.rewrites == 1 and "chercher_patch_notes" in chat.seen[2][-1]["content"]
+    assert [c["name"] for c in res.tool_calls] == ["compos_meta_proches", "chercher_patch_notes"]
