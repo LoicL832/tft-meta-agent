@@ -149,7 +149,11 @@ class AgentResult:
         return not self.unverified and not self.bad_citations
 
 
-def run(question: str, chat: ChatFn | None = None, max_steps: int = MAX_STEPS, verbose: bool = False) -> AgentResult:
+def run(question: str, chat: ChatFn | None = None, max_steps: int = MAX_STEPS, verbose: bool = False,
+        on_event: Callable[[str, dict], None] | None = None) -> AgentResult:
+    """Boucle de l'agent. on_event(type, données) est appelé à chaque étape (« tool_start »,
+    « tool_end », « rewrite »), pour un affichage en direct (démo Streamlit)."""
+    emit = on_event or (lambda kind, data: None)
     chat = chat or ollama_chat()
     t0 = time.time()
     messages = [{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": question}]
@@ -163,7 +167,9 @@ def run(question: str, chat: ChatFn | None = None, max_steps: int = MAX_STEPS, v
             messages.append({"role": "assistant", "content": reply["content"], "tool_calls": [
                 {"function": {"name": c["name"], "arguments": c["arguments"]}} for c in reply["tool_calls"]]})
             for c in reply["tool_calls"]:
+                emit("tool_start", c)
                 out = call_tool(c["name"], c["arguments"])
+                emit("tool_end", {**c, "result": out})
                 payload = json.dumps(out, ensure_ascii=False)
                 sources.append(payload)
                 citations |= {p["citation"] for p in out.get("passages", []) if isinstance(p, dict)}
@@ -176,6 +182,7 @@ def run(question: str, chat: ChatFn | None = None, max_steps: int = MAX_STEPS, v
         bad_nums, bad_cits, hint = review(answer, sources, citations, res.tool_calls)
         if hint and res.rewrites < MAX_CORRECTIONS:
             res.rewrites += 1
+            emit("rewrite", {"hint": hint, "numbers": bad_nums, "citations": bad_cits})
             if verbose:
                 print(f"  !! {hint[:200]}")
             messages += [{"role": "assistant", "content": answer}, {"role": "user", "content": hint}]

@@ -12,6 +12,7 @@ dependencies = [
     "scikit-learn>=1.5",
     "numpy>=1.26",
     "ollama>=0.4",
+    "streamlit>=1.40",
 ]
 
 [project.optional-dependencies]

@@ -25,3 +25,6 @@ data/static/cdragon_en_us.json
 data/features.parquet
 data/rag_index.npz
 data/rag_chunks.json
+
+# outils locaux
+.claude/
