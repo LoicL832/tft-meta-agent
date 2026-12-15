@@ -6,6 +6,7 @@ Le LLM ne calcule rien lui-même : tous les chiffres qu'il cite viennent d'ici.
     style_compo(["Jinx", "Vi", "Zac", "Yorick"], carry="Jinx")
     compos_meta_proches(style_compo([...])["profil"], k=3)
     style_joueur("Pseudo#EUW", n_parties=20)        # appelle l'API Riot
+    chercher_patch_notes("Jinx a-t-elle été nerf ?")  # RAG sur data/patch_notes
 
 ``TOOL_SPECS`` décrit les outils au format attendu par Ollama, ``call_tool`` les exécute.
 """
@@ -365,6 +366,18 @@ def style_joueur(riot_id: str, n_parties: int = 20, client=None, db=DEFAULT_DB) 
     }
 
 
+# --- patch notes (RAG) ------------------------------------------------------
+def chercher_patch_notes(question: str = "", unites: list[str] | None = None,
+                         patchs: list[str] | None = None, k: int = 5) -> dict:
+    """Passages des patch notes, chacun avec sa citation (patch, mi-patch, section, sujet)."""
+    from src.rag import default_index
+
+    passages = default_index().search(question, sujets=unites or [], patchs=patchs or [], k=int(k))
+    if not passages:
+        return {"passages": [], "remarque": "aucun passage trouvé dans les patch notes disponibles"}
+    return {"patchs_disponibles": sorted({c.patch for c in default_index().chunks}), "passages": passages}
+
+
 # --- description pour Ollama ------------------------------------------------
 TOOL_SPECS = [
     {"type": "function", "function": {
@@ -402,10 +415,21 @@ TOOL_SPECS = [
                           "description": "stratégie voulue, seulement si le joueur veut changer de style"},
             "degats": {"type": "string", "enum": ["AD", "AP"],
                        "description": "type de dégâts du carry voulu, seulement si le joueur veut changer"}}}}},
+    {"type": "function", "function": {
+        "name": "chercher_patch_notes",
+        "description": "Cherche dans les patch notes officielles (patchs du set courant). Renvoie des passages, "
+                       "chacun avec sa citation (patch, mi-patch, section). À utiliser pour savoir si une unité, "
+                       "un trait ou un objet a été modifié, et pour citer le patch.",
+        "parameters": {"type": "object", "properties": {
+            "question": {"type": "string", "description": "question en langage naturel"},
+            "unites": {"type": "array", "items": {"type": "string"},
+                       "description": "unités, traits ou objets visés, ex. ['Jinx', 'Jazz']"},
+            "patchs": {"type": "array", "items": {"type": "string"}, "description": "ex. ['19.2']"},
+            "k": {"type": "integer", "description": "nombre de passages sans sujet nommé (défaut 5)"}}}}},
 ]
 
-TOOLS = {"infos_unite": infos_unite, "style_compo": style_compo,
-         "style_joueur": style_joueur, "compos_meta_proches": compos_meta_proches}
+TOOLS = {"infos_unite": infos_unite, "style_compo": style_compo, "style_joueur": style_joueur,
+         "compos_meta_proches": compos_meta_proches, "chercher_patch_notes": chercher_patch_notes}
 
 
 def call_tool(name: str, arguments: dict | str | None) -> dict:
