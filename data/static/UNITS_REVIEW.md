@@ -45,7 +45,7 @@ Rôle et dégâts sont déduits des objets portés. Pour corriger une unité :
 | Renata Glasc | Choreographer, Classical | carry | AP | 0.20 / 0.71 / 0.03 / 0.06 | 313 | manual |
 | Renekton | Frontman, Beach Pop | tank | AD | 0.25 / 0.08 / 0.40 / 0.26 | 711 | manual |
 | Samira | Renegade, Trickshot, Classical | carry | AD | 0.59 / 0.32 / 0.02 / 0.05 | 826 | manual |
-| Seraphine Indie | Indie | carry | AP | 0.14 / 0.83 / 0.02 / 0.01 | 3172 | manual |
+| Seraphine | Indie | carry | AP | 0.14 / 0.83 / 0.02 / 0.01 | 3172 | manual |
 | Tristana | Hyperpop, Hitmaker | carry | AD | 0.63 / 0.25 / 0.04 / 0.07 | 586 | manual |
 
 ## Coût 3

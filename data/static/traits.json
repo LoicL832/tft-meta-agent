@@ -440,27 +440,32 @@
    1
   ],
   "n_active": 20,
-  "tier_total": 1
+  "tier_total": 1,
+  "stage": "Indie"
  },
  {
   "apiName": "DA_Seraphine19_RisingStarTrait",
-  "name": "Rising Star",
+  "name": "Indie",
   "unique": true,
   "breakpoints": [
    1
   ],
   "n_active": 542,
-  "tier_total": 1
+  "tier_total": 1,
+  "stage": "Rising Star",
+  "_note": "palier du trait Indie (même trait, Seraphine évolue)"
  },
  {
   "apiName": "DA_Seraphine19_SuperstarTrait",
-  "name": "Superstar",
+  "name": "Indie",
   "unique": true,
   "breakpoints": [
    1
   ],
   "n_active": 2610,
-  "tier_total": 1
+  "tier_total": 1,
+  "stage": "Superstar",
+  "_note": "palier du trait Indie (même trait, Seraphine évolue)"
  },
  {
   "apiName": "DA_Sona19_UniqueTrait",
