@@ -1,0 +1,1902 @@
+[
+ {
+  "apiName": "DA_19_Ahri",
+  "name": "Ahri",
+  "rarity": 3,
+  "cost": 4,
+  "traits": [
+   "DA_Choreographer19",
+   "DA_KDA19"
+  ],
+  "damage": "AP",
+  "role": "carry",
+  "item_profile": {
+   "ad": 0.29,
+   "ap": 0.49,
+   "tank": 0.08
+  },
+  "n_boards": 2812,
+  "items_per_board": 2.49,
+  "source": "inferred"
+ },
+ {
+  "apiName": "DA_AkaliKDA19",
+  "name": "Akali KDA",
+  "rarity": 4,
+  "cost": 5,
+  "traits": [
+   "DA_Bodyguard19",
+   "DA_Juggernaut19",
+   "DA_KDA19"
+  ],
+  "damage": "AD",
+  "role": "carry",
+  "item_profile": {
+   "ad": 0.42,
+   "ap": 0.23,
+   "tank": 0.23
+  },
+  "n_boards": 513,
+  "items_per_board": 1.73,
+  "source": "inferred"
+ },
+ {
+  "apiName": "DA_Akali_TrueDamage19",
+  "name": "Akali True Damage",
+  "rarity": 4,
+  "cost": 5,
+  "traits": [
+   "DA_Akali_TrueDamage19_UniqueTrait",
+   "DA_TrueDamage19"
+  ],
+  "damage": "AP",
+  "role": "carry",
+  "item_profile": {
+   "ad": 0.29,
+   "ap": 0.38,
+   "tank": 0.21
+  },
+  "n_boards": 520,
+  "items_per_board": 1.79,
+  "source": "inferred"
+ },
+ {
+  "apiName": "DA_Alistar19",
+  "name": "Alistar",
+  "rarity": 3,
+  "cost": 4,
+  "traits": [
+   "DA_Alistar19_UniqueTrait"
+  ],
+  "damage": "AP",
+  "role": "frontline",
+  "item_profile": {
+   "ad": 0.08,
+   "ap": 0.23,
+   "tank": 0.59
+  },
+  "n_boards": 1830,
+  "items_per_board": 2.81,
+  "source": "inferred"
+ },
+ {
+  "apiName": "DA_Alune19",
+  "name": "Alune",
+  "rarity": 3,
+  "cost": 4,
+  "traits": [
+   "DA_Heartsteel19",
+   "DA_Manager19",
+   "DA_Prodigy19"
+  ],
+  "damage": "AP",
+  "role": "carry",
+  "item_profile": {
+   "ad": 0.31,
+   "ap": 0.46,
+   "tank": 0.13
+  },
+  "n_boards": 3017,
+  "items_per_board": 1.93,
+  "source": "inferred"
+ },
+ {
+  "apiName": "DA_Amumu19",
+  "name": "Amumu",
+  "rarity": 2,
+  "cost": 3,
+  "traits": [
+   "DA_Amumu19_UniqueTrait"
+  ],
+  "damage": "AP",
+  "role": "frontline",
+  "item_profile": {
+   "ad": 0.04,
+   "ap": 0.17,
+   "tank": 0.72
+  },
+  "n_boards": 1107,
+  "items_per_board": 2.59,
+  "source": "inferred"
+ },
+ {
+  "apiName": "DA_Annie19",
+  "name": "Annie",
+  "rarity": 1,
+  "cost": 2,
+  "traits": [
+   "DA_Arcanist19",
+   "DA_IonicSpark19",
+   "DA_Juggernaut19"
+  ],
+  "damage": "AP",
+  "role": "frontline",
+  "item_profile": {
+   "ad": 0.06,
+   "ap": 0.17,
+   "tank": 0.7
+  },
+  "n_boards": 2608,
+  "items_per_board": 0.84,
+  "source": "inferred"
+ },
+ {
+  "apiName": "DA_Aphelios19",
+  "name": "Aphelios",
+  "rarity": 4,
+  "cost": 5,
+  "traits": [
+   "DA_Heartsteel19"
+  ],
+  "damage": "AD",
+  "role": "carry",
+  "item_profile": {
+   "ad": 0.51,
+   "ap": 0.32,
+   "tank": 0.09
+  },
+  "n_boards": 481,
+  "items_per_board": 1.38,
+  "source": "inferred"
+ },
+ {
+  "apiName": "DA_Ashe19",
+  "name": "Ashe",
+  "rarity": 1,
+  "cost": 2,
+  "traits": [
+   "DA_OceanSong19",
+   "DA_Swiftstriker19"
+  ],
+  "damage": "AD",
+  "role": "carry",
+  "item_profile": {
+   "ad": 0.6,
+   "ap": 0.2,
+   "tank": 0.08
+  },
+  "n_boards": 782,
+  "items_per_board": 2.46,
+  "source": "inferred"
+ },
+ {
+  "apiName": "DA_Aurora19",
+  "name": "Aurora",
+  "rarity": 3,
+  "cost": 4,
+  "traits": [
+   "DA_IonicSpark19",
+   "DA_Renegade19"
+  ],
+  "damage": "AP",
+  "role": "carry",
+  "item_profile": {
+   "ad": 0.28,
+   "ap": 0.46,
+   "tank": 0.13
+  },
+  "n_boards": 2950,
+  "items_per_board": 2.46,
+  "source": "inferred"
+ },
+ {
+  "apiName": "DA_Bard19",
+  "name": "Bard",
+  "rarity": 2,
+  "cost": 3,
+  "traits": [
+   "DA_Jazz19",
+   "DA_Swiftstriker19"
+  ],
+  "damage": "AP",
+  "role": "carry",
+  "item_profile": {
+   "ad": 0.34,
+   "ap": 0.45,
+   "tank": 0.11
+  },
+  "n_boards": 5022,
+  "items_per_board": 0.9,
+  "source": "inferred"
+ },
+ {
+  "apiName": "DA_BaronNashor19",
+  "name": "Baron Nashor",
+  "rarity": 4,
+  "cost": 5,
+  "traits": [
+   "DA_BaronNashor19_UniqueTrait"
+  ],
+  "damage": "AD",
+  "role": "carry",
+  "item_profile": {
+   "ad": 0.46,
+   "ap": 0.26,
+   "tank": 0.16
+  },
+  "n_boards": 93,
+  "items_per_board": 2.3,
+  "source": "inferred"
+ },
+ {
+  "apiName": "DA_Braum19",
+  "name": "Braum",
+  "rarity": 2,
+  "cost": 3,
+  "traits": [
+   "DA_Illbeats19",
+   "DA_Juggernaut19"
+  ],
+  "damage": "AP",
+  "role": "frontline",
+  "item_profile": {
+   "ad": 0.07,
+   "ap": 0.16,
+   "tank": 0.67
+  },
+  "n_boards": 3449,
+  "items_per_board": 1.17,
+  "source": "inferred"
+ },
+ {
+  "apiName": "DA_Briar19",
+  "name": "Briar",
+  "rarity": 2,
+  "cost": 3,
+  "traits": [
+   "DA_IonicSpark19",
+   "DA_Mosher19"
+  ],
+  "damage": "AD",
+  "role": "carry",
+  "item_profile": {
+   "ad": 0.45,
+   "ap": 0.17,
+   "tank": 0.3
+  },
+  "n_boards": 443,
+  "items_per_board": 1.83,
+  "source": "inferred"
+ },
+ {
+  "apiName": "DA_Camille19",
+  "name": "Camille",
+  "rarity": 1,
+  "cost": 2,
+  "traits": [
+   "DA_DemonVision19",
+   "DA_Mosher19"
+  ],
+  "damage": "AD",
+  "role": "carry",
+  "item_profile": {
+   "ad": 0.38,
+   "ap": 0.21,
+   "tank": 0.27
+  },
+  "n_boards": 323,
+  "items_per_board": 0.29,
+  "source": "inferred"
+ },
+ {
+  "apiName": "DA_DrMundo19",
+  "name": "Dr Mundo",
+  "rarity": 4,
+  "cost": 5,
+  "traits": [
+   "DA_DrMundo19_UniqueTrait",
+   "DA_Manager19"
+  ],
+  "damage": "AP",
+  "role": "frontline",
+  "item_profile": {
+   "ad": 0.09,
+   "ap": 0.16,
+   "tank": 0.65
+  },
+  "n_boards": 2211,
+  "items_per_board": 1.09,
+  "source": "inferred"
+ },
+ {
+  "apiName": "DA_Draven19",
+  "name": "Draven",
+  "rarity": 2,
+  "cost": 3,
+  "traits": [
+   "DA_Illbeats19",
+   "DA_Trickshot19"
+  ],
+  "damage": "AD",
+  "role": "carry",
+  "item_profile": {
+   "ad": 0.56,
+   "ap": 0.25,
+   "tank": 0.05
+  },
+  "n_boards": 1545,
+  "items_per_board": 1.99,
+  "source": "inferred"
+ },
+ {
+  "apiName": "DA_Ekko19",
+  "name": "Ekko",
+  "rarity": 2,
+  "cost": 3,
+  "traits": [
+   "DA_Juggernaut19",
+   "DA_Prodigy19",
+   "DA_TrueDamage19"
+  ],
+  "damage": "AP",
+  "role": "frontline",
+  "item_profile": {
+   "ad": 0.09,
+   "ap": 0.18,
+   "tank": 0.63
+  },
+  "n_boards": 2962,
+  "items_per_board": 0.71,
+  "source": "inferred"
+ },
+ {
+  "apiName": "DA_Elise19",
+  "name": "Elise",
+  "rarity": 0,
+  "cost": 1,
+  "traits": [
+   "DA_Frontman19",
+   "DA_IonicSpark19"
+  ],
+  "damage": "AP",
+  "role": "frontline",
+  "item_profile": {
+   "ad": 0.13,
+   "ap": 0.28,
+   "tank": 0.45
+  },
+  "n_boards": 618,
+  "items_per_board": 0.22,
+  "source": "inferred"
+ },
+ {
+  "apiName": "DA_Evelynn19",
+  "name": "Evelynn",
+  "rarity": 2,
+  "cost": 3,
+  "traits": [
+   "DA_KDA19",
+   "DA_Renegade19"
+  ],
+  "damage": "AP",
+  "role": "carry",
+  "item_profile": {
+   "ad": 0.28,
+   "ap": 0.45,
+   "tank": 0.13
+  },
+  "n_boards": 2052,
+  "items_per_board": 2.32,
+  "source": "inferred"
+ },
+ {
+  "apiName": "DA_Ezreal19",
+  "name": "Ezreal",
+  "rarity": 1,
+  "cost": 2,
+  "traits": [
+   "DA_Encore19",
+   "DA_Heartsteel19"
+  ],
+  "damage": "AD",
+  "role": "carry",
+  "item_profile": {
+   "ad": 0.5,
+   "ap": 0.28,
+   "tank": 0.06
+  },
+  "n_boards": 364,
+  "items_per_board": 1.04,
+  "source": "inferred"
+ },
+ {
+  "apiName": "DA_Galio19",
+  "name": "Galio",
+  "rarity": 2,
+  "cost": 3,
+  "traits": [
+   "DA_Frontman19",
+   "DA_Jazz19"
+  ],
+  "damage": "AP",
+  "role": "frontline",
+  "item_profile": {
+   "ad": 0.1,
+   "ap": 0.17,
+   "tank": 0.62
+  },
+  "n_boards": 8593,
+  "items_per_board": 0.49,
+  "source": "inferred"
+ },
+ {
+  "apiName": "DA_Garen19",
+  "name": "Garen",
+  "rarity": 3,
+  "cost": 4,
+  "traits": [
+   "DA_Choreographer19",
+   "DA_Garen19_UniqueTrait"
+  ],
+  "damage": "AD",
+  "role": "frontline",
+  "item_profile": {
+   "ad": 0.18,
+   "ap": 0.1,
+   "tank": 0.64
+  },
+  "n_boards": 3437,
+  "items_per_board": 2.0,
+  "source": "inferred"
+ },
+ {
+  "apiName": "DA_Gnar19",
+  "name": "Gnar",
+  "rarity": 0,
+  "cost": 1,
+  "traits": [
+   "DA_Juggernaut19",
+   "DA_Pentakill19",
+   "DA_Trickshot19"
+  ],
+  "damage": "AD",
+  "role": "carry",
+  "item_profile": {
+   "ad": 0.52,
+   "ap": 0.31,
+   "tank": 0.09
+  },
+  "n_boards": 3057,
+  "items_per_board": 0.13,
+  "source": "inferred"
+ },
+ {
+  "apiName": "DA_Gragas19",
+  "name": "Gragas",
+  "rarity": 1,
+  "cost": 2,
+  "traits": [
+   "DA_Juggernaut19",
+   "DA_KDA19"
+  ],
+  "damage": "AP",
+  "role": "frontline",
+  "item_profile": {
+   "ad": 0.04,
+   "ap": 0.15,
+   "tank": 0.73
+  },
+  "n_boards": 2571,
+  "items_per_board": 1.88,
+  "source": "inferred"
+ },
+ {
+  "apiName": "DA_Graves19",
+  "name": "Graves",
+  "rarity": 3,
+  "cost": 4,
+  "traits": [
+   "DA_OceanSong19",
+   "DA_Renegade19"
+  ],
+  "damage": "AD",
+  "role": "carry",
+  "item_profile": {
+   "ad": 0.47,
+   "ap": 0.17,
+   "tank": 0.22
+  },
+  "n_boards": 4119,
+  "items_per_board": 2.18,
+  "source": "inferred"
+ },
+ {
+  "apiName": "DA_Gwen19",
+  "name": "Gwen",
+  "rarity": 4,
+  "cost": 5,
+  "traits": [
+   "DA_Frontman19",
+   "DA_Gwen19_UniqueTrait",
+   "DA_IonicSpark19"
+  ],
+  "damage": "AP",
+  "role": "carry",
+  "item_profile": {
+   "ad": 0.27,
+   "ap": 0.41,
+   "tank": 0.19
+  },
+  "n_boards": 504,
+  "items_per_board": 1.91,
+  "source": "inferred"
+ },
+ {
+  "apiName": "DA_Illaoi19",
+  "name": "Illaoi",
+  "rarity": 1,
+  "cost": 2,
+  "traits": [
+   "DA_Frontman19",
+   "DA_Illbeats19"
+  ],
+  "damage": "AP",
+  "role": "frontline",
+  "item_profile": {
+   "ad": 0.08,
+   "ap": 0.19,
+   "tank": 0.63
+  },
+  "n_boards": 1443,
+  "items_per_board": 0.85,
+  "source": "inferred"
+ },
+ {
+  "apiName": "DA_Janna19",
+  "name": "Janna",
+  "rarity": 4,
+  "cost": 5,
+  "traits": [
+   "DA_Heavenscale19",
+   "DA_Janna19_UniqueTrait",
+   "DA_Prodigy19"
+  ],
+  "damage": "AP",
+  "role": "carry",
+  "item_profile": {
+   "ad": 0.28,
+   "ap": 0.48,
+   "tank": 0.14
+  },
+  "n_boards": 521,
+  "items_per_board": 1.48,
+  "source": "inferred"
+ },
+ {
+  "apiName": "DA_Jax19",
+  "name": "Jax",
+  "rarity": 1,
+  "cost": 2,
+  "traits": [
+   "DA_Bodyguard19",
+   "DA_EDM19",
+   "DA_Swiftstriker19"
+  ],
+  "damage": "AD",
+  "role": "carry",
+  "item_profile": {
+   "ad": 0.47,
+   "ap": 0.19,
+   "tank": 0.31
+  },
+  "n_boards": 2826,
+  "items_per_board": 1.86,
+  "source": "inferred"
+ },
+ {
+  "apiName": "DA_Jhin19",
+  "name": "Jhin",
+  "rarity": 3,
+  "cost": 4,
+  "traits": [
+   "DA_Encore19",
+   "DA_Virtuosos19"
+  ],
+  "damage": "AD",
+  "role": "carry",
+  "item_profile": {
+   "ad": 0.64,
+   "ap": 0.18,
+   "tank": 0.03
+  },
+  "n_boards": 1845,
+  "items_per_board": 2.53,
+  "source": "inferred"
+ },
+ {
+  "apiName": "DA_Jinx19",
+  "name": "Jinx",
+  "rarity": 3,
+  "cost": 4,
+  "traits": [
+   "DA_Hitmaker19",
+   "DA_IonicSpark19"
+  ],
+  "damage": "AD",
+  "role": "carry",
+  "item_profile": {
+   "ad": 0.52,
+   "ap": 0.32,
+   "tank": 0.06
+  },
+  "n_boards": 2018,
+  "items_per_board": 2.62,
+  "source": "inferred"
+ },
+ {
+  "apiName": "DA_KSante19",
+  "name": "KSante",
+  "rarity": 2,
+  "cost": 3,
+  "traits": [
+   "DA_Bodyguard19",
+   "DA_Heartsteel19"
+  ],
+  "damage": "AP",
+  "role": "frontline",
+  "item_profile": {
+   "ad": 0.13,
+   "ap": 0.18,
+   "tank": 0.56
+  },
+  "n_boards": 7973,
+  "items_per_board": 0.52,
+  "source": "inferred"
+ },
+ {
+  "apiName": "DA_Kaisa19",
+  "name": "Kaisa",
+  "rarity": 2,
+  "cost": 3,
+  "traits": [
+   "DA_KDA19",
+   "DA_Trickshot19"
+  ],
+  "damage": "AD",
+  "role": "carry",
+  "item_profile": {
+   "ad": 0.49,
+   "ap": 0.34,
+   "tank": 0.11
+  },
+  "n_boards": 1051,
+  "items_per_board": 1.75,
+  "source": "inferred"
+ },
+ {
+  "apiName": "DA_Karthus19",
+  "name": "Karthus",
+  "rarity": 1,
+  "cost": 2,
+  "traits": [
+   "DA_Arcanist19",
+   "DA_Pentakill19"
+  ],
+  "damage": "AP",
+  "role": "carry",
+  "item_profile": {
+   "ad": 0.31,
+   "ap": 0.48,
+   "tank": 0.08
+  },
+  "n_boards": 544,
+  "items_per_board": 0.64,
+  "source": "inferred"
+ },
+ {
+  "apiName": "DA_Katarina19",
+  "name": "Katarina",
+  "rarity": 0,
+  "cost": 1,
+  "traits": [
+   "DA_Mosher19",
+   "DA_Virtuosos19"
+  ],
+  "damage": "AP",
+  "role": "carry",
+  "item_profile": {
+   "ad": 0.31,
+   "ap": 0.39,
+   "tank": 0.16
+  },
+  "n_boards": 144,
+  "items_per_board": 0.5,
+  "source": "inferred"
+ },
+ {
+  "apiName": "DA_Kayle19",
+  "name": "Kayle",
+  "rarity": 3,
+  "cost": 4,
+  "traits": [
+   "DA_Juggernaut19",
+   "DA_Pentakill19",
+   "DA_Swiftstriker19"
+  ],
+  "damage": "AP",
+  "role": "carry",
+  "item_profile": {
+   "ad": 0.32,
+   "ap": 0.52,
+   "tank": 0.06
+  },
+  "n_boards": 2802,
+  "items_per_board": 2.73,
+  "source": "inferred"
+ },
+ {
+  "apiName": "DA_Kayn19",
+  "name": "Kayn",
+  "rarity": 0,
+  "cost": 1,
+  "traits": [
+   "DA_Heartsteel19",
+   "DA_Mosher19"
+  ],
+  "damage": "AD",
+  "role": "carry",
+  "item_profile": {
+   "ad": 0.38,
+   "ap": 0.23,
+   "tank": 0.22
+  },
+  "n_boards": 688,
+  "items_per_board": 0.2,
+  "source": "inferred"
+ },
+ {
+  "apiName": "DA_Kennen19",
+  "name": "Kennen",
+  "rarity": 0,
+  "cost": 1,
+  "traits": [
+   "DA_Bodyguard19",
+   "DA_TrueDamage19"
+  ],
+  "damage": "AP",
+  "role": "frontline",
+  "item_profile": {
+   "ad": 0.19,
+   "ap": 0.25,
+   "tank": 0.41
+  },
+  "n_boards": 3030,
+  "items_per_board": 0.42,
+  "source": "inferred"
+ },
+ {
+  "apiName": "DA_Kobuko19",
+  "name": "Kobuko",
+  "rarity": 0,
+  "cost": 1,
+  "traits": [
+   "DA_Arcanist19",
+   "DA_Frontman19",
+   "DA_GlitterBomb19",
+   "DA_Swiftstriker19"
+  ],
+  "damage": "AP",
+  "role": "frontline",
+  "item_profile": {
+   "ad": 0.04,
+   "ap": 0.12,
+   "tank": 0.77
+  },
+  "n_boards": 650,
+  "items_per_board": 2.82,
+  "source": "inferred"
+ },
+ {
+  "apiName": "DA_LeeSin19",
+  "name": "Lee Sin",
+  "rarity": 4,
+  "cost": 5,
+  "traits": [
+   "DA_Heavenscale19"
+  ],
+  "damage": "AD",
+  "role": "carry",
+  "item_profile": {
+   "ad": 0.42,
+   "ap": 0.16,
+   "tank": 0.3
+  },
+  "n_boards": 405,
+  "items_per_board": 1.67,
+  "source": "inferred"
+ },
+ {
+  "apiName": "DA_Leona19",
+  "name": "Leona",
+  "rarity": 3,
+  "cost": 4,
+  "traits": [
+   "DA_Bodyguard19",
+   "DA_KDA19",
+   "DA_Manager19"
+  ],
+  "damage": "AP",
+  "role": "frontline",
+  "item_profile": {
+   "ad": 0.09,
+   "ap": 0.18,
+   "tank": 0.63
+  },
+  "n_boards": 6238,
+  "items_per_board": 1.08,
+  "source": "inferred"
+ },
+ {
+  "apiName": "DA_Lillia19",
+  "name": "Lillia",
+  "rarity": 0,
+  "cost": 1,
+  "traits": [
+   "DA_Bodyguard19",
+   "DA_KDA19"
+  ],
+  "damage": "AP",
+  "role": "frontline",
+  "item_profile": {
+   "ad": 0.18,
+   "ap": 0.23,
+   "tank": 0.46
+  },
+  "n_boards": 2829,
+  "items_per_board": 0.56,
+  "source": "inferred"
+ },
+ {
+  "apiName": "DA_Locke19",
+  "name": "Locke",
+  "rarity": 3,
+  "cost": 4,
+  "traits": [
+   "DA_DemonVision19",
+   "DA_Swiftstriker19"
+  ],
+  "damage": "hybride",
+  "role": "carry",
+  "item_profile": {
+   "ad": 0.29,
+   "ap": 0.33,
+   "tank": 0.24
+  },
+  "n_boards": 4322,
+  "items_per_board": 1.61,
+  "source": "inferred"
+ },
+ {
+  "apiName": "DA_Lucian19",
+  "name": "Lucian",
+  "rarity": 1,
+  "cost": 2,
+  "traits": [
+   "DA_Encore19",
+   "DA_Hitmaker19",
+   "DA_Jazz19"
+  ],
+  "damage": "AD",
+  "role": "carry",
+  "item_profile": {
+   "ad": 0.55,
+   "ap": 0.27,
+   "tank": 0.07
+  },
+  "n_boards": 3825,
+  "items_per_board": 0.19,
+  "source": "inferred"
+ },
+ {
+  "apiName": "DA_Lulu19",
+  "name": "Lulu",
+  "rarity": 1,
+  "cost": 2,
+  "traits": [
+   "DA_Arcanist19",
+   "DA_Choreographer19",
+   "DA_GlitterBomb19",
+   "DA_Swiftstriker19"
+  ],
+  "damage": "AP",
+  "role": "carry",
+  "item_profile": {
+   "ad": 0.29,
+   "ap": 0.51,
+   "tank": 0.08
+  },
+  "n_boards": 1205,
+  "items_per_board": 1.64,
+  "source": "inferred"
+ },
+ {
+  "apiName": "DA_Lux19",
+  "name": "Lux",
+  "rarity": 1,
+  "cost": 2,
+  "traits": [
+   "DA_IonicSpark19",
+   "DA_Prodigy19"
+  ],
+  "damage": "AP",
+  "role": "carry",
+  "item_profile": {
+   "ad": 0.28,
+   "ap": 0.51,
+   "tank": 0.09
+  },
+  "n_boards": 366,
+  "items_per_board": 0.97,
+  "source": "inferred"
+ },
+ {
+  "apiName": "DA_Malzahar19",
+  "name": "Malzahar",
+  "rarity": 2,
+  "cost": 3,
+  "traits": [
+   "DA_Malzahar19_UniqueTrait",
+   "DA_Prodigy19"
+  ],
+  "damage": "AP",
+  "role": "carry",
+  "item_profile": {
+   "ad": 0.29,
+   "ap": 0.49,
+   "tank": 0.11
+  },
+  "n_boards": 2408,
+  "items_per_board": 0.63,
+  "source": "inferred"
+ },
+ {
+  "apiName": "DA_Mel19",
+  "name": "Mel",
+  "rarity": 3,
+  "cost": 4,
+  "traits": [
+   "DA_Arcanist19",
+   "DA_RnB19"
+  ],
+  "damage": "AP",
+  "role": "carry",
+  "item_profile": {
+   "ad": 0.34,
+   "ap": 0.45,
+   "tank": 0.11
+  },
+  "n_boards": 7288,
+  "items_per_board": 1.28,
+  "source": "inferred"
+ },
+ {
+  "apiName": "DA_MissFortune19",
+  "name": "Miss Fortune",
+  "rarity": 4,
+  "cost": 5,
+  "traits": [
+   "DA_Hitmaker19",
+   "DA_MissFortune19_UniqueTrait"
+  ],
+  "damage": "AD",
+  "role": "carry",
+  "item_profile": {
+   "ad": 0.51,
+   "ap": 0.28,
+   "tank": 0.08
+  },
+  "n_boards": 939,
+  "items_per_board": 1.56,
+  "source": "inferred"
+ },
+ {
+  "apiName": "DA_Mordekaiser19",
+  "name": "Mordekaiser",
+  "rarity": 4,
+  "cost": 5,
+  "traits": [
+   "DA_Juggernaut19",
+   "DA_Pentakill19"
+  ],
+  "damage": "AD",
+  "role": "carry",
+  "item_profile": {
+   "ad": 0.37,
+   "ap": 0.31,
+   "tank": 0.26
+  },
+  "n_boards": 528,
+  "items_per_board": 2.22,
+  "source": "inferred"
+ },
+ {
+  "apiName": "DA_Nasus19",
+  "name": "Nasus",
+  "rarity": 1,
+  "cost": 2,
+  "traits": [
+   "DA_Bodyguard19",
+   "DA_Virtuosos19"
+  ],
+  "damage": "AP",
+  "role": "frontline",
+  "item_profile": {
+   "ad": 0.08,
+   "ap": 0.21,
+   "tank": 0.61
+  },
+  "n_boards": 3738,
+  "items_per_board": 1.29,
+  "source": "inferred"
+ },
+ {
+  "apiName": "DA_Neeko19",
+  "name": "Neeko",
+  "rarity": 0,
+  "cost": 1,
+  "traits": [
+   "DA_Encore19",
+   "DA_KDA19",
+   "DA_Prodigy19"
+  ],
+  "damage": "AP",
+  "role": "carry",
+  "item_profile": {
+   "ad": 0.32,
+   "ap": 0.45,
+   "tank": 0.1
+  },
+  "n_boards": 1198,
+  "items_per_board": 1.09,
+  "source": "inferred"
+ },
+ {
+  "apiName": "DA_Nidalee19",
+  "name": "Nidalee",
+  "rarity": 4,
+  "cost": 5,
+  "traits": [
+   "DA_Choreographer19",
+   "DA_Nidalee19_UniqueTrait"
+  ],
+  "damage": "AP",
+  "role": "carry",
+  "item_profile": {
+   "ad": 0.31,
+   "ap": 0.41,
+   "tank": 0.15
+  },
+  "n_boards": 1571,
+  "items_per_board": 1.41,
+  "source": "inferred"
+ },
+ {
+  "apiName": "DA_Nunu19",
+  "name": "Nunu",
+  "rarity": 4,
+  "cost": 5,
+  "traits": [
+   "DA_Frontman19",
+   "DA_Nunu19_UniqueTrait"
+  ],
+  "damage": "AP",
+  "role": "carry",
+  "item_profile": {
+   "ad": 0.22,
+   "ap": 0.36,
+   "tank": 0.31
+  },
+  "n_boards": 1608,
+  "items_per_board": 1.18,
+  "source": "inferred"
+ },
+ {
+  "apiName": "DA_Olaf19",
+  "name": "Olaf",
+  "rarity": 0,
+  "cost": 1,
+  "traits": [
+   "DA_DemonVision19",
+   "DA_Juggernaut19",
+   "DA_Pentakill19"
+  ],
+  "damage": "AD",
+  "role": "frontline",
+  "item_profile": {
+   "ad": 0.21,
+   "ap": 0.18,
+   "tank": 0.49
+  },
+  "n_boards": 6368,
+  "items_per_board": 0.09,
+  "source": "inferred"
+ },
+ {
+  "apiName": "DA_Pyke19",
+  "name": "Pyke",
+  "rarity": 4,
+  "cost": 5,
+  "traits": [
+   "DA_DemonVision19",
+   "DA_Renegade19"
+  ],
+  "damage": "AD",
+  "role": "carry",
+  "item_profile": {
+   "ad": 0.4,
+   "ap": 0.21,
+   "tank": 0.25
+  },
+  "n_boards": 5132,
+  "items_per_board": 1.37,
+  "source": "inferred"
+ },
+ {
+  "apiName": "DA_Qiyana19",
+  "name": "Qiyana",
+  "rarity": 1,
+  "cost": 2,
+  "traits": [
+   "DA_Renegade19",
+   "DA_TrueDamage19"
+  ],
+  "damage": "AD",
+  "role": "carry",
+  "item_profile": {
+   "ad": 0.48,
+   "ap": 0.19,
+   "tank": 0.2
+  },
+  "n_boards": 1420,
+  "items_per_board": 2.23,
+  "source": "inferred"
+ },
+ {
+  "apiName": "DA_Rakan19",
+  "name": "Rakan",
+  "rarity": 4,
+  "cost": 5,
+  "traits": [
+   "DA_Choreographer19",
+   "DA_Rakan19_UniqueTrait"
+  ],
+  "damage": "AP",
+  "role": "carry",
+  "item_profile": {
+   "ad": 0.27,
+   "ap": 0.36,
+   "tank": 0.26
+  },
+  "n_boards": 999,
+  "items_per_board": 2.18,
+  "source": "inferred"
+ },
+ {
+  "apiName": "DA_Rell19",
+  "name": "Rell",
+  "rarity": 4,
+  "cost": 5,
+  "traits": [
+   "DA_Rell19_UniqueTrait",
+   "DA_RnB19"
+  ],
+  "damage": "AP",
+  "role": "frontline",
+  "item_profile": {
+   "ad": 0.08,
+   "ap": 0.17,
+   "tank": 0.66
+  },
+  "n_boards": 2459,
+  "items_per_board": 1.02,
+  "source": "inferred"
+ },
+ {
+  "apiName": "DA_RenataGlasc19",
+  "name": "Renata Glasc",
+  "rarity": 1,
+  "cost": 2,
+  "traits": [
+   "DA_Choreographer19",
+   "DA_Virtuosos19"
+  ],
+  "damage": "AP",
+  "role": "carry",
+  "item_profile": {
+   "ad": 0.32,
+   "ap": 0.49,
+   "tank": 0.1
+  },
+  "n_boards": 313,
+  "items_per_board": 0.65,
+  "source": "inferred"
+ },
+ {
+  "apiName": "DA_Renekton19",
+  "name": "Renekton",
+  "rarity": 1,
+  "cost": 2,
+  "traits": [
+   "DA_Frontman19",
+   "DA_OceanSong19"
+  ],
+  "damage": "AD",
+  "role": "frontline",
+  "item_profile": {
+   "ad": 0.3,
+   "ap": 0.16,
+   "tank": 0.42
+  },
+  "n_boards": 711,
+  "items_per_board": 0.86,
+  "source": "inferred"
+ },
+ {
+  "apiName": "DA_Samira19",
+  "name": "Samira",
+  "rarity": 1,
+  "cost": 2,
+  "traits": [
+   "DA_Renegade19",
+   "DA_Trickshot19",
+   "DA_Virtuosos19"
+  ],
+  "damage": "AD",
+  "role": "carry",
+  "item_profile": {
+   "ad": 0.52,
+   "ap": 0.28,
+   "tank": 0.07
+  },
+  "n_boards": 826,
+  "items_per_board": 0.3,
+  "source": "inferred"
+ },
+ {
+  "apiName": "DA_Senna19",
+  "name": "Senna",
+  "rarity": 2,
+  "cost": 3,
+  "traits": [
+   "DA_Hitmaker19",
+   "DA_TrueDamage19"
+  ],
+  "damage": "AD",
+  "role": "carry",
+  "item_profile": {
+   "ad": 0.58,
+   "ap": 0.26,
+   "tank": 0.02
+  },
+  "n_boards": 667,
+  "items_per_board": 2.26,
+  "source": "inferred"
+ },
+ {
+  "apiName": "DA_Seraphine19_Indie",
+  "name": "Seraphine Indie",
+  "rarity": 1,
+  "cost": 2,
+  "traits": [],
+  "damage": "AP",
+  "role": "carry",
+  "item_profile": {
+   "ad": 0.3,
+   "ap": 0.47,
+   "tank": 0.13
+  },
+  "n_boards": 3172,
+  "items_per_board": 2.53,
+  "source": "inferred"
+ },
+ {
+  "apiName": "DA_Sett19",
+  "name": "Sett",
+  "rarity": 0,
+  "cost": 1,
+  "traits": [
+   "DA_Frontman19",
+   "DA_Heartsteel19"
+  ],
+  "damage": "AD",
+  "role": "frontline",
+  "item_profile": {
+   "ad": 0.23,
+   "ap": 0.18,
+   "tank": 0.45
+  },
+  "n_boards": 660,
+  "items_per_board": 0.33,
+  "source": "inferred"
+ },
+ {
+  "apiName": "DA_Shyvana19",
+  "name": "Shyvana",
+  "rarity": 3,
+  "cost": 4,
+  "traits": [
+   "DA_Frontman19",
+   "DA_IonicSpark19"
+  ],
+  "damage": "AP",
+  "role": "frontline",
+  "item_profile": {
+   "ad": 0.06,
+   "ap": 0.15,
+   "tank": 0.7
+  },
+  "n_boards": 2264,
+  "items_per_board": 2.39,
+  "source": "inferred"
+ },
+ {
+  "apiName": "DA_Smeech19",
+  "name": "Smeech",
+  "rarity": 4,
+  "cost": 5,
+  "traits": [
+   "DA_Jazz19",
+   "DA_Mosher19"
+  ],
+  "damage": "AD",
+  "role": "carry",
+  "item_profile": {
+   "ad": 0.45,
+   "ap": 0.17,
+   "tank": 0.28
+  },
+  "n_boards": 2776,
+  "items_per_board": 1.63,
+  "source": "inferred"
+ },
+ {
+  "apiName": "DA_Sona19",
+  "name": "Sona",
+  "rarity": 4,
+  "cost": 5,
+  "traits": [
+   "DA_Collab19",
+   "DA_Sona19_UniqueTrait"
+  ],
+  "damage": "AP",
+  "role": "carry",
+  "item_profile": {
+   "ad": 0.24,
+   "ap": 0.48,
+   "tank": 0.16
+  },
+  "n_boards": 384,
+  "items_per_board": 2.06,
+  "source": "inferred"
+ },
+ {
+  "apiName": "DA_Swain19",
+  "name": "Swain",
+  "rarity": 2,
+  "cost": 3,
+  "traits": [
+   "DA_Arcanist19",
+   "DA_DemonVision19",
+   "DA_Frontman19"
+  ],
+  "damage": "AP",
+  "role": "frontline",
+  "item_profile": {
+   "ad": 0.09,
+   "ap": 0.16,
+   "tank": 0.64
+  },
+  "n_boards": 6015,
+  "items_per_board": 0.57,
+  "source": "inferred"
+ },
+ {
+  "apiName": "DA_Syndra19",
+  "name": "Syndra",
+  "rarity": 2,
+  "cost": 3,
+  "traits": [
+   "DA_Choreographer19",
+   "DA_OceanSong19"
+  ],
+  "damage": "AP",
+  "role": "carry",
+  "item_profile": {
+   "ad": 0.32,
+   "ap": 0.42,
+   "tank": 0.13
+  },
+  "n_boards": 834,
+  "items_per_board": 0.52,
+  "source": "inferred"
+ },
+ {
+  "apiName": "DA_Taliyah19",
+  "name": "Taliyah",
+  "rarity": 4,
+  "cost": 5,
+  "traits": [
+   "DA_Encore19",
+   "DA_OceanSong19"
+  ],
+  "damage": "AP",
+  "role": "carry",
+  "item_profile": {
+   "ad": 0.31,
+   "ap": 0.47,
+   "tank": 0.1
+  },
+  "n_boards": 535,
+  "items_per_board": 1.93,
+  "source": "inferred"
+ },
+ {
+  "apiName": "DA_Taric19",
+  "name": "Taric",
+  "rarity": 0,
+  "cost": 1,
+  "traits": [
+   "DA_Juggernaut19",
+   "DA_OceanSong19"
+  ],
+  "damage": "AP",
+  "role": "frontline",
+  "item_profile": {
+   "ad": 0.1,
+   "ap": 0.18,
+   "tank": 0.61
+  },
+  "n_boards": 3876,
+  "items_per_board": 0.18,
+  "source": "inferred"
+ },
+ {
+  "apiName": "DA_Teemo19",
+  "name": "Teemo",
+  "rarity": 4,
+  "cost": 5,
+  "traits": [
+   "DA_Arcanist19",
+   "DA_Choreographer19",
+   "DA_Frontman19",
+   "DA_GlitterBomb19",
+   "DA_Swiftstriker19",
+   "DA_Teemo19_UniqueTrait"
+  ],
+  "damage": "AP",
+  "role": "carry",
+  "item_profile": {
+   "ad": 0.3,
+   "ap": 0.47,
+   "tank": 0.1
+  },
+  "n_boards": 560,
+  "items_per_board": 2.37,
+  "source": "inferred"
+ },
+ {
+  "apiName": "DA_Thresh19",
+  "name": "Thresh",
+  "rarity": 3,
+  "cost": 4,
+  "traits": [
+   "DA_Frontman19",
+   "DA_Virtuosos19"
+  ],
+  "damage": "AP",
+  "role": "frontline",
+  "item_profile": {
+   "ad": 0.04,
+   "ap": 0.18,
+   "tank": 0.7
+  },
+  "n_boards": 1816,
+  "items_per_board": 2.78,
+  "source": "inferred"
+ },
+ {
+  "apiName": "DA_Tibbers19",
+  "name": "Tibbers",
+  "rarity": 2,
+  "cost": 3,
+  "traits": [
+   "DA_Bodyguard19",
+   "DA_IonicSpark19"
+  ],
+  "damage": "AP",
+  "role": "frontline",
+  "item_profile": {
+   "ad": 0.13,
+   "ap": 0.22,
+   "tank": 0.54
+  },
+  "n_boards": 528,
+  "items_per_board": 0.59,
+  "source": "inferred"
+ },
+ {
+  "apiName": "DA_Tristana19",
+  "name": "Tristana",
+  "rarity": 1,
+  "cost": 2,
+  "traits": [
+   "DA_Arcanist19",
+   "DA_Choreographer19",
+   "DA_Frontman19",
+   "DA_GlitterBomb19",
+   "DA_Hitmaker19",
+   "DA_Swiftstriker19"
+  ],
+  "damage": "AD",
+  "role": "carry",
+  "item_profile": {
+   "ad": 0.51,
+   "ap": 0.26,
+   "tank": 0.12
+  },
+  "n_boards": 586,
+  "items_per_board": 0.55,
+  "source": "inferred"
+ },
+ {
+  "apiName": "DA_TwistedFate19",
+  "name": "Twisted Fate",
+  "rarity": 4,
+  "cost": 5,
+  "traits": [
+   "DA_Trickshot19",
+   "DA_TwistedFate19_UniqueTrait"
+  ],
+  "damage": "AP",
+  "role": "carry",
+  "item_profile": {
+   "ad": 0.37,
+   "ap": 0.48,
+   "tank": 0.07
+  },
+  "n_boards": 3058,
+  "items_per_board": 1.15,
+  "source": "inferred"
+ },
+ {
+  "apiName": "DA_Varus19",
+  "name": "Varus",
+  "rarity": 0,
+  "cost": 1,
+  "traits": [
+   "DA_DemonVision19",
+   "DA_Encore19"
+  ],
+  "damage": "AD",
+  "role": "carry",
+  "item_profile": {
+   "ad": 0.55,
+   "ap": 0.28,
+   "tank": 0.06
+  },
+  "n_boards": 122,
+  "items_per_board": 0.55,
+  "source": "inferred"
+ },
+ {
+  "apiName": "DA_Vayne19",
+  "name": "Vayne",
+  "rarity": 3,
+  "cost": 4,
+  "traits": [
+   "DA_DemonVision19",
+   "DA_Trickshot19"
+  ],
+  "damage": "AD",
+  "role": "carry",
+  "item_profile": {
+   "ad": 0.49,
+   "ap": 0.33,
+   "tank": 0.11
+  },
+  "n_boards": 3814,
+  "items_per_board": 2.47,
+  "source": "inferred"
+ },
+ {
+  "apiName": "DA_Vi19",
+  "name": "Vi",
+  "rarity": 4,
+  "cost": 5,
+  "traits": [
+   "DA_EDM19",
+   "DA_Juggernaut19"
+  ],
+  "damage": "AD",
+  "role": "carry",
+  "item_profile": {
+   "ad": 0.39,
+   "ap": 0.2,
+   "tank": 0.28
+  },
+  "n_boards": 2212,
+  "items_per_board": 1.47,
+  "source": "inferred"
+ },
+ {
+  "apiName": "DA_Viego19",
+  "name": "Viego",
+  "rarity": 2,
+  "cost": 3,
+  "traits": [
+   "DA_Choreographer19",
+   "DA_Mosher19",
+   "DA_Pentakill19"
+  ],
+  "damage": "AD",
+  "role": "carry",
+  "item_profile": {
+   "ad": 0.47,
+   "ap": 0.19,
+   "tank": 0.18
+  },
+  "n_boards": 2263,
+  "items_per_board": 0.57,
+  "source": "inferred"
+ },
+ {
+  "apiName": "DA_Vladimir19",
+  "name": "Vladimir",
+  "rarity": 4,
+  "cost": 5,
+  "traits": [
+   "DA_Arcanist19",
+   "DA_Virtuosos19"
+  ],
+  "damage": "AP",
+  "role": "carry",
+  "item_profile": {
+   "ad": 0.26,
+   "ap": 0.47,
+   "tank": 0.16
+  },
+  "n_boards": 2247,
+  "items_per_board": 2.18,
+  "source": "inferred"
+ },
+ {
+  "apiName": "DA_Wukong19",
+  "name": "Wukong",
+  "rarity": 3,
+  "cost": 4,
+  "traits": [
+   "DA_Heavenscale19"
+  ],
+  "damage": "AP",
+  "role": "frontline",
+  "item_profile": {
+   "ad": 0.05,
+   "ap": 0.16,
+   "tank": 0.7
+  },
+  "n_boards": 705,
+  "items_per_board": 2.24,
+  "source": "inferred"
+ },
+ {
+  "apiName": "DA_Xayah19",
+  "name": "Xayah",
+  "rarity": 3,
+  "cost": 4,
+  "traits": [
+   "DA_Heavenscale19",
+   "DA_Hitmaker19"
+  ],
+  "damage": "AD",
+  "role": "carry",
+  "item_profile": {
+   "ad": 0.57,
+   "ap": 0.25,
+   "tank": 0.04
+  },
+  "n_boards": 972,
+  "items_per_board": 2.07,
+  "source": "inferred"
+ },
+ {
+  "apiName": "DA_Yasuo19",
+  "name": "Yasuo",
+  "rarity": 3,
+  "cost": 4,
+  "traits": [
+   "DA_Mosher19",
+   "DA_TrueDamage19"
+  ],
+  "damage": "AD",
+  "role": "carry",
+  "item_profile": {
+   "ad": 0.43,
+   "ap": 0.2,
+   "tank": 0.25
+  },
+  "n_boards": 941,
+  "items_per_board": 1.74,
+  "source": "inferred"
+ },
+ {
+  "apiName": "DA_Yone19",
+  "name": "Yone",
+  "rarity": 3,
+  "cost": 4,
+  "traits": [
+   "DA_Heartsteel19",
+   "DA_Mosher19"
+  ],
+  "damage": "AD",
+  "role": "carry",
+  "item_profile": {
+   "ad": 0.38,
+   "ap": 0.25,
+   "tank": 0.24
+  },
+  "n_boards": 2868,
+  "items_per_board": 1.1,
+  "source": "inferred"
+ },
+ {
+  "apiName": "DA_Yorick19",
+  "name": "Yorick",
+  "rarity": 3,
+  "cost": 4,
+  "traits": [
+   "DA_Juggernaut19",
+   "DA_Pentakill19"
+  ],
+  "damage": "AP",
+  "role": "frontline",
+  "item_profile": {
+   "ad": 0.06,
+   "ap": 0.15,
+   "tank": 0.69
+  },
+  "n_boards": 6425,
+  "items_per_board": 1.72,
+  "source": "inferred"
+ },
+ {
+  "apiName": "DA_Yunara19",
+  "name": "Yunara",
+  "rarity": 0,
+  "cost": 1,
+  "traits": [
+   "DA_IonicSpark19",
+   "DA_Swiftstriker19"
+  ],
+  "damage": "AD",
+  "role": "carry",
+  "item_profile": {
+   "ad": 0.46,
+   "ap": 0.33,
+   "tank": 0.12
+  },
+  "n_boards": 184,
+  "items_per_board": 0.56,
+  "source": "inferred"
+ },
+ {
+  "apiName": "DA_Yuumi19",
+  "name": "Yuumi",
+  "rarity": 3,
+  "cost": 4,
+  "traits": [
+   "DA_Encore19",
+   "DA_Illbeats19"
+  ],
+  "damage": "AP",
+  "role": "carry",
+  "item_profile": {
+   "ad": 0.29,
+   "ap": 0.49,
+   "tank": 0.1
+  },
+  "n_boards": 2129,
+  "items_per_board": 1.95,
+  "source": "inferred"
+ },
+ {
+  "apiName": "DA_Zac19",
+  "name": "Zac",
+  "rarity": 3,
+  "cost": 4,
+  "traits": [
+   "DA_Juggernaut19",
+   "DA_OceanSong19"
+  ],
+  "damage": "AP",
+  "role": "frontline",
+  "item_profile": {
+   "ad": 0.05,
+   "ap": 0.18,
+   "tank": 0.69
+  },
+  "n_boards": 4239,
+  "items_per_board": 2.47,
+  "source": "inferred"
+ },
+ {
+  "apiName": "DA_Zeri19",
+  "name": "Zeri",
+  "rarity": 4,
+  "cost": 5,
+  "traits": [
+   "DA_Swiftstriker19",
+   "DA_Zeri19_UniqueTrait"
+  ],
+  "damage": "AD",
+  "role": "carry",
+  "item_profile": {
+   "ad": 0.54,
+   "ap": 0.26,
+   "tank": 0.05
+  },
+  "n_boards": 1526,
+  "items_per_board": 2.03,
+  "source": "inferred"
+ },
+ {
+  "apiName": "DA_Ziggs19",
+  "name": "Ziggs",
+  "rarity": 0,
+  "cost": 1,
+  "traits": [
+   "DA_Arcanist19",
+   "DA_GlitterBomb19",
+   "DA_Swiftstriker19"
+  ],
+  "damage": "AP",
+  "role": "carry",
+  "item_profile": {
+   "ad": 0.33,
+   "ap": 0.51,
+   "tank": 0.07
+  },
+  "n_boards": 1379,
+  "items_per_board": 1.07,
+  "source": "inferred"
+ },
+ {
+  "apiName": "DA_Zoe19",
+  "name": "Zoe",
+  "rarity": 0,
+  "cost": 1,
+  "traits": [
+   "DA_Arcanist19",
+   "DA_OceanSong19"
+  ],
+  "damage": "AP",
+  "role": "carry",
+  "item_profile": {
+   "ad": 0.31,
+   "ap": 0.48,
+   "tank": 0.09
+  },
+  "n_boards": 270,
+  "items_per_board": 0.44,
+  "source": "inferred"
+ }
+]

@@ -1,0 +1,1674 @@
+[
+ {
+  "apiName": "DA_GargoyleStoneplate",
+  "name": "Gargoyle Stoneplate",
+  "kind": "completed",
+  "ad": 0.0,
+  "ap": 0.0,
+  "tank": 1.0,
+  "components": [
+   "DA_Component_ChainVest",
+   "DA_Component_NegatronCloak"
+  ],
+  "n_seen": 21088
+ },
+ {
+  "apiName": "DA_SpearOfShojin",
+  "name": "Spear of Shojin",
+  "kind": "completed",
+  "ad": 0.6,
+  "ap": 0.3,
+  "tank": 0.0,
+  "components": [
+   "DA_Component_TearOfTheGoddess",
+   "DA_Component_BFSword"
+  ],
+  "n_seen": 14055
+ },
+ {
+  "apiName": "DA_JeweledGauntlet",
+  "name": "Jeweled Gauntlet",
+  "kind": "completed",
+  "ad": 0.15,
+  "ap": 0.65,
+  "tank": 0.0,
+  "components": [
+   "DA_Component_SparringGloves",
+   "DA_Component_NeedlesslyLargeRod"
+  ],
+  "n_seen": 12678
+ },
+ {
+  "apiName": "DA_SpiritVisage",
+  "name": "Spirit Visage",
+  "kind": "completed",
+  "ad": 0.1,
+  "ap": 0.3,
+  "tank": 0.4,
+  "components": [
+   "DA_Component_GiantsBelt",
+   "DA_Component_TearOfTheGoddess"
+  ],
+  "n_seen": 12556
+ },
+ {
+  "apiName": "DA_InfinityEdge",
+  "name": "Infinity Edge",
+  "kind": "completed",
+  "ad": 0.65,
+  "ap": 0.15,
+  "tank": 0.0,
+  "components": [
+   "DA_Component_BFSword",
+   "DA_Component_SparringGloves"
+  ],
+  "n_seen": 10111
+ },
+ {
+  "apiName": "DA_Morellonomicon",
+  "name": "Morellonomicon",
+  "kind": "completed",
+  "ad": 0.0,
+  "ap": 0.5,
+  "tank": 0.4,
+  "components": [
+   "DA_Component_GiantsBelt",
+   "DA_Component_NeedlesslyLargeRod"
+  ],
+  "n_seen": 9970
+ },
+ {
+  "apiName": "DA_GuinsoosRageblade",
+  "name": "Guinsoo's Rageblade",
+  "kind": "completed",
+  "ad": 0.35,
+  "ap": 0.65,
+  "tank": 0.0,
+  "components": [
+   "DA_Component_RecurveBow",
+   "DA_Component_NeedlesslyLargeRod"
+  ],
+  "n_seen": 9798
+ },
+ {
+  "apiName": "DA_ProtectorsVow",
+  "name": "Protector's Vow",
+  "kind": "completed",
+  "ad": 0.1,
+  "ap": 0.3,
+  "tank": 0.5,
+  "components": [
+   "DA_Component_ChainVest",
+   "DA_Component_TearOfTheGoddess"
+  ],
+  "n_seen": 9778
+ },
+ {
+  "apiName": "DA_WarmogsArmor",
+  "name": "Warmog's Armor",
+  "kind": "completed",
+  "ad": 0.0,
+  "ap": 0.0,
+  "tank": 0.8,
+  "components": [
+   "DA_Component_GiantsBelt",
+   "DA_Component_GiantsBelt"
+  ],
+  "n_seen": 9269
+ },
+ {
+  "apiName": "DA_Crownguard",
+  "name": "Crownguard",
+  "kind": "completed",
+  "ad": 0.0,
+  "ap": 0.5,
+  "tank": 0.5,
+  "components": [
+   "DA_Component_NeedlesslyLargeRod",
+   "DA_Component_ChainVest"
+  ],
+  "n_seen": 9235
+ },
+ {
+  "apiName": "DA_VoidStaff",
+  "name": "Void Staff",
+  "kind": "completed",
+  "ad": 0.45,
+  "ap": 0.45,
+  "tank": 0.0,
+  "components": [
+   "DA_Component_RecurveBow",
+   "DA_Component_TearOfTheGoddess"
+  ],
+  "n_seen": 9008
+ },
+ {
+  "apiName": "DA_ThiefsGloves",
+  "name": "Thief's Gloves",
+  "kind": "completed",
+  "ad": 0.3,
+  "ap": 0.3,
+  "tank": 0.0,
+  "components": [
+   "DA_Component_SparringGloves",
+   "DA_Component_SparringGloves"
+  ],
+  "n_seen": 8719
+ },
+ {
+  "apiName": "DA_LastWhisper",
+  "name": "Last Whisper",
+  "kind": "completed",
+  "ad": 0.5,
+  "ap": 0.3,
+  "tank": 0.0,
+  "components": [
+   "DA_Component_RecurveBow",
+   "DA_Component_SparringGloves"
+  ],
+  "n_seen": 8337
+ },
+ {
+  "apiName": "DA_SteraksGage",
+  "name": "Sterak's Gage",
+  "kind": "completed",
+  "ad": 0.5,
+  "ap": 0.0,
+  "tank": 0.4,
+  "components": [
+   "DA_Component_BFSword",
+   "DA_Component_GiantsBelt"
+  ],
+  "n_seen": 8209
+ },
+ {
+  "apiName": "DA_RedBuff",
+  "name": "Red Buff",
+  "kind": "completed",
+  "ad": 0.7,
+  "ap": 0.3,
+  "tank": 0.0,
+  "components": [
+   "DA_Component_RecurveBow",
+   "DA_Component_RecurveBow"
+  ],
+  "n_seen": 7406
+ },
+ {
+  "apiName": "DA_StrikersFlail",
+  "name": "Striker's Flail",
+  "kind": "completed",
+  "ad": 0.15,
+  "ap": 0.15,
+  "tank": 0.4,
+  "components": [
+   "DA_Component_GiantsBelt",
+   "DA_Component_SparringGloves"
+  ],
+  "n_seen": 7169
+ },
+ {
+  "apiName": "DA_RabadonsDeathcap",
+  "name": "Rabadon's Deathcap",
+  "kind": "completed",
+  "ad": 0.0,
+  "ap": 1.0,
+  "tank": 0.0,
+  "components": [
+   "DA_Component_NeedlesslyLargeRod",
+   "DA_Component_NeedlesslyLargeRod"
+  ],
+  "n_seen": 6574
+ },
+ {
+  "apiName": "DA_GiantSlayer",
+  "name": "Giant Slayer",
+  "kind": "completed",
+  "ad": 0.85,
+  "ap": 0.15,
+  "tank": 0.0,
+  "components": [
+   "DA_Component_RecurveBow",
+   "DA_Component_BFSword"
+  ],
+  "n_seen": 6463
+ },
+ {
+  "apiName": "DA_HandOfJustice",
+  "name": "Hand Of Justice",
+  "kind": "completed",
+  "ad": 0.25,
+  "ap": 0.45,
+  "tank": 0.0,
+  "components": [
+   "DA_Component_TearOfTheGoddess",
+   "DA_Component_SparringGloves"
+  ],
+  "n_seen": 6331
+ },
+ {
+  "apiName": "DA_AdaptiveHelm",
+  "name": "Adaptive Helm",
+  "kind": "completed",
+  "ad": 0.1,
+  "ap": 0.3,
+  "tank": 0.5,
+  "components": [
+   "DA_Component_TearOfTheGoddess",
+   "DA_Component_NegatronCloak"
+  ],
+  "n_seen": 6146
+ },
+ {
+  "apiName": "DA_Deathblade",
+  "name": "Deathblade",
+  "kind": "completed",
+  "ad": 1.0,
+  "ap": 0.0,
+  "tank": 0.0,
+  "components": [
+   "DA_Component_BFSword",
+   "DA_Component_BFSword"
+  ],
+  "n_seen": 5828
+ },
+ {
+  "apiName": "DA_BlueBuff",
+  "name": "Blue Buff",
+  "kind": "completed",
+  "ad": 0.2,
+  "ap": 0.6,
+  "tank": 0.0,
+  "components": [
+   "DA_Component_TearOfTheGoddess",
+   "DA_Component_TearOfTheGoddess"
+  ],
+  "n_seen": 5578
+ },
+ {
+  "apiName": "DA_Bloodthirster",
+  "name": "Bloodthirster",
+  "kind": "completed",
+  "ad": 0.5,
+  "ap": 0.0,
+  "tank": 0.5,
+  "components": [
+   "DA_Component_BFSword",
+   "DA_Component_NegatronCloak"
+  ],
+  "n_seen": 5536
+ },
+ {
+  "apiName": "DA_EdgeOfNight",
+  "name": "Edge of Night",
+  "kind": "completed",
+  "ad": 0.5,
+  "ap": 0.0,
+  "tank": 0.5,
+  "components": [
+   "DA_Component_BFSword",
+   "DA_Component_ChainVest"
+  ],
+  "n_seen": 5157
+ },
+ {
+  "apiName": "DA_TitansResolve",
+  "name": "Titan's Resolve",
+  "kind": "completed",
+  "ad": 0.35,
+  "ap": 0.15,
+  "tank": 0.5,
+  "components": [
+   "DA_Component_RecurveBow",
+   "DA_Component_ChainVest"
+  ],
+  "n_seen": 5111
+ },
+ {
+  "apiName": "DA_Evenshroud",
+  "name": "Evenshroud",
+  "kind": "completed",
+  "ad": 0.0,
+  "ap": 0.0,
+  "tank": 0.9,
+  "components": [
+   "DA_Component_NegatronCloak",
+   "DA_Component_GiantsBelt"
+  ],
+  "n_seen": 4349
+ },
+ {
+  "apiName": "DA_KrakensFury",
+  "name": "Kraken's Fury",
+  "kind": "completed",
+  "ad": 0.35,
+  "ap": 0.15,
+  "tank": 0.5,
+  "components": [
+   "DA_Component_RecurveBow",
+   "DA_Component_NegatronCloak"
+  ],
+  "n_seen": 4313
+ },
+ {
+  "apiName": "DA_NashorsTooth",
+  "name": "Nashor's Tooth",
+  "kind": "completed",
+  "ad": 0.35,
+  "ap": 0.15,
+  "tank": 0.4,
+  "components": [
+   "DA_Component_RecurveBow",
+   "DA_Component_GiantsBelt"
+  ],
+  "n_seen": 4163
+ },
+ {
+  "apiName": "DA_SunfireCape",
+  "name": "Sunfire Cape",
+  "kind": "completed",
+  "ad": 0.0,
+  "ap": 0.0,
+  "tank": 0.9,
+  "components": [
+   "DA_Component_ChainVest",
+   "DA_Component_GiantsBelt"
+  ],
+  "n_seen": 4067
+ },
+ {
+  "apiName": "DA_HextechGunblade",
+  "name": "Hextech Gunblade",
+  "kind": "completed",
+  "ad": 0.5,
+  "ap": 0.5,
+  "tank": 0.0,
+  "components": [
+   "DA_Component_BFSword",
+   "DA_Component_NeedlesslyLargeRod"
+  ],
+  "n_seen": 4030
+ },
+ {
+  "apiName": "DA_ArchangelsStaff",
+  "name": "Archangel's Staff",
+  "kind": "completed",
+  "ad": 0.1,
+  "ap": 0.8,
+  "tank": 0.0,
+  "components": [
+   "DA_Component_NeedlesslyLargeRod",
+   "DA_Component_TearOfTheGoddess"
+  ],
+  "n_seen": 3990
+ },
+ {
+  "apiName": "DA_SteadfastHeart",
+  "name": "Steadfast Heart",
+  "kind": "completed",
+  "ad": 0.15,
+  "ap": 0.15,
+  "tank": 0.5,
+  "components": [
+   "DA_Component_ChainVest",
+   "DA_Component_SparringGloves"
+  ],
+  "n_seen": 3669
+ },
+ {
+  "apiName": "DA_IonicSpark",
+  "name": "Ionic Spark",
+  "kind": "completed",
+  "ad": 0.0,
+  "ap": 0.5,
+  "tank": 0.5,
+  "components": [
+   "DA_Component_NeedlesslyLargeRod",
+   "DA_Component_NegatronCloak"
+  ],
+  "n_seen": 3408
+ },
+ {
+  "apiName": "DA_DragonsClaw",
+  "name": "Dragon's Claw",
+  "kind": "completed",
+  "ad": 0.0,
+  "ap": 0.0,
+  "tank": 1.0,
+  "components": [
+   "DA_Component_NegatronCloak",
+   "DA_Component_NegatronCloak"
+  ],
+  "n_seen": 2914
+ },
+ {
+  "apiName": "DA_BrambleVest",
+  "name": "Bramble Vest",
+  "kind": "completed",
+  "ad": 0.0,
+  "ap": 0.0,
+  "tank": 1.0,
+  "components": [
+   "DA_Component_ChainVest",
+   "DA_Component_ChainVest"
+  ],
+  "n_seen": 2329
+ },
+ {
+  "apiName": "DA_Quicksilver",
+  "name": "Quicksilver",
+  "kind": "completed",
+  "ad": 0.15,
+  "ap": 0.15,
+  "tank": 0.5,
+  "components": [
+   "DA_Component_NegatronCloak",
+   "DA_Component_SparringGloves"
+  ],
+  "n_seen": 2191
+ },
+ {
+  "apiName": "DA_Component_GiantsBelt",
+  "name": "Giant's Belt",
+  "kind": "component",
+  "ad": 0.0,
+  "ap": 0.0,
+  "tank": 0.8,
+  "n_seen": 1430
+ },
+ {
+  "apiName": "DA_Component_RecurveBow",
+  "name": "Recurve Bow",
+  "kind": "component",
+  "ad": 0.7,
+  "ap": 0.3,
+  "tank": 0.0,
+  "n_seen": 1230
+ },
+ {
+  "apiName": "DA_Renegade19_Emblem",
+  "name": "Renegade Emblem",
+  "kind": "emblem",
+  "ad": 0.0,
+  "ap": 0.0,
+  "tank": 0.0,
+  "trait": "DA_Renegade19",
+  "n_seen": 1110
+ },
+ {
+  "apiName": "DA_Component_NeedlesslyLargeRod",
+  "name": "Needlessly Large Rod",
+  "kind": "component",
+  "ad": 0.0,
+  "ap": 1.0,
+  "tank": 0.0,
+  "n_seen": 1079
+ },
+ {
+  "apiName": "DA_Mosher19_Emblem",
+  "name": "Mosher Emblem",
+  "kind": "emblem",
+  "ad": 0.0,
+  "ap": 0.0,
+  "tank": 0.0,
+  "trait": "DA_Mosher19",
+  "n_seen": 1048
+ },
+ {
+  "apiName": "DA_Component_ChainVest",
+  "name": "Chain Vest",
+  "kind": "component",
+  "ad": 0.0,
+  "ap": 0.0,
+  "tank": 1.0,
+  "n_seen": 1041
+ },
+ {
+  "apiName": "DA_Swiftstriker19_Emblem",
+  "name": "Swiftstriker Emblem",
+  "kind": "emblem",
+  "ad": 0.0,
+  "ap": 0.0,
+  "tank": 0.0,
+  "trait": "DA_Swiftstriker19",
+  "n_seen": 1002
+ },
+ {
+  "apiName": "DA_Component_TearOfTheGoddess",
+  "name": "Tear Of The Goddess",
+  "kind": "component",
+  "ad": 0.2,
+  "ap": 0.6,
+  "tank": 0.0,
+  "n_seen": 997
+ },
+ {
+  "apiName": "DA_Component_NegatronCloak",
+  "name": "Negatron Cloak",
+  "kind": "component",
+  "ad": 0.0,
+  "ap": 0.0,
+  "tank": 1.0,
+  "n_seen": 987
+ },
+ {
+  "apiName": "DA_KDA19_Emblem",
+  "name": "KDA Emblem",
+  "kind": "emblem",
+  "ad": 0.0,
+  "ap": 0.0,
+  "tank": 0.0,
+  "trait": "DA_KDA19",
+  "n_seen": 971
+ },
+ {
+  "apiName": "DA_Bodyguard19_Emblem",
+  "name": "Bodyguard Emblem",
+  "kind": "emblem",
+  "ad": 0.0,
+  "ap": 0.0,
+  "tank": 0.0,
+  "trait": "DA_Bodyguard19",
+  "n_seen": 897
+ },
+ {
+  "apiName": "DA_Component_BFSword",
+  "name": "B.F. Sword",
+  "kind": "component",
+  "ad": 1.0,
+  "ap": 0.0,
+  "tank": 0.0,
+  "n_seen": 883
+ },
+ {
+  "apiName": "DA_Artifact_GoldCollector",
+  "name": "Gold Collector",
+  "kind": "artifact",
+  "ad": 0.0,
+  "ap": 0.0,
+  "tank": 0.0,
+  "n_seen": 838
+ },
+ {
+  "apiName": "DA_Hitmaker19_Emblem",
+  "name": "Hitmaker Emblem",
+  "kind": "emblem",
+  "ad": 0.0,
+  "ap": 0.0,
+  "tank": 0.0,
+  "trait": "DA_Hitmaker19",
+  "n_seen": 814
+ },
+ {
+  "apiName": "DA_IllBeats19_Emblem",
+  "name": "Ill Beats Emblem",
+  "kind": "emblem",
+  "ad": 0.0,
+  "ap": 0.0,
+  "tank": 0.0,
+  "trait": "DA_IllBeats19",
+  "n_seen": 743
+ },
+ {
+  "apiName": "TFT_Emblem_CHANGEME",
+  "name": "Emblem CHANGEME",
+  "kind": "emblem",
+  "ad": 0.0,
+  "ap": 0.0,
+  "tank": 0.0,
+  "trait": "TFT_CHANGEME",
+  "n_seen": 732
+ },
+ {
+  "apiName": "DA_Component_SparringGloves",
+  "name": "Sparring Gloves",
+  "kind": "component",
+  "ad": 0.3,
+  "ap": 0.3,
+  "tank": 0.0,
+  "n_seen": 721
+ },
+ {
+  "apiName": "DA_Oceansong19_Emblem",
+  "name": "Oceansong Emblem",
+  "kind": "emblem",
+  "ad": 0.0,
+  "ap": 0.0,
+  "tank": 0.0,
+  "trait": "DA_Oceansong19",
+  "n_seen": 674
+ },
+ {
+  "apiName": "DA_Frontman19_Emblem",
+  "name": "Frontman Emblem",
+  "kind": "emblem",
+  "ad": 0.0,
+  "ap": 0.0,
+  "tank": 0.0,
+  "trait": "DA_Frontman19",
+  "n_seen": 659
+ },
+ {
+  "apiName": "DA_Juggernaut19_Emblem",
+  "name": "Juggernaut Emblem",
+  "kind": "emblem",
+  "ad": 0.0,
+  "ap": 0.0,
+  "tank": 0.0,
+  "trait": "DA_Juggernaut19",
+  "n_seen": 654
+ },
+ {
+  "apiName": "DA_Choreographer19_Emblem",
+  "name": "Choreographer Emblem",
+  "kind": "emblem",
+  "ad": 0.0,
+  "ap": 0.0,
+  "tank": 0.0,
+  "trait": "DA_Choreographer19",
+  "n_seen": 653
+ },
+ {
+  "apiName": "DA_Heartsteel19_Emblem",
+  "name": "Heartsteel Emblem",
+  "kind": "emblem",
+  "ad": 0.0,
+  "ap": 0.0,
+  "tank": 0.0,
+  "trait": "DA_Heartsteel19",
+  "n_seen": 635
+ },
+ {
+  "apiName": "DA_Pentakill19_Emblem",
+  "name": "Pentakill Emblem",
+  "kind": "emblem",
+  "ad": 0.0,
+  "ap": 0.0,
+  "tank": 0.0,
+  "trait": "DA_Pentakill19",
+  "n_seen": 629
+ },
+ {
+  "apiName": "DA_Artifact_GamblersBlade",
+  "name": "Gambler's Blade",
+  "kind": "artifact",
+  "ad": 0.0,
+  "ap": 0.0,
+  "tank": 0.0,
+  "n_seen": 615
+ },
+ {
+  "apiName": "DA_Virtuosos19_Emblem",
+  "name": "Virtuosos Emblem",
+  "kind": "emblem",
+  "ad": 0.0,
+  "ap": 0.0,
+  "tank": 0.0,
+  "trait": "DA_Virtuosos19",
+  "n_seen": 565
+ },
+ {
+  "apiName": "DA_Artifact_MogulsMail",
+  "name": "Mogul's Mail",
+  "kind": "artifact",
+  "ad": 0.0,
+  "ap": 0.0,
+  "tank": 0.0,
+  "n_seen": 545
+ },
+ {
+  "apiName": "DA_Manager19_Emblem",
+  "name": "Manager Emblem",
+  "kind": "emblem",
+  "ad": 0.0,
+  "ap": 0.0,
+  "tank": 0.0,
+  "trait": "DA_Manager19",
+  "n_seen": 528
+ },
+ {
+  "apiName": "DA_DemonVision19_Emblem",
+  "name": "Demon Vision Emblem",
+  "kind": "emblem",
+  "ad": 0.0,
+  "ap": 0.0,
+  "tank": 0.0,
+  "trait": "DA_DemonVision19",
+  "n_seen": 528
+ },
+ {
+  "apiName": "DA_IonicSpark19_Emblem",
+  "name": "Ionic Spark Emblem",
+  "kind": "emblem",
+  "ad": 0.0,
+  "ap": 0.0,
+  "tank": 0.0,
+  "trait": "DA_IonicSpark19",
+  "n_seen": 517
+ },
+ {
+  "apiName": "DA_Arcanist19_Emblem",
+  "name": "Arcanist Emblem",
+  "kind": "emblem",
+  "ad": 0.0,
+  "ap": 0.0,
+  "tank": 0.0,
+  "trait": "DA_Arcanist19",
+  "n_seen": 453
+ },
+ {
+  "apiName": "DA_TrueDamage19_Emblem",
+  "name": "True Damage Emblem",
+  "kind": "emblem",
+  "ad": 0.0,
+  "ap": 0.0,
+  "tank": 0.0,
+  "trait": "DA_TrueDamage19",
+  "n_seen": 444
+ },
+ {
+  "apiName": "DA_Jazz19_Emblem",
+  "name": "Jazz Emblem",
+  "kind": "emblem",
+  "ad": 0.0,
+  "ap": 0.0,
+  "tank": 0.0,
+  "trait": "DA_Jazz19",
+  "n_seen": 437
+ },
+ {
+  "apiName": "DA_TacticiansCrown",
+  "name": "Tacticians Crown",
+  "kind": "completed",
+  "ad": 0.0,
+  "ap": 0.0,
+  "tank": 0.0,
+  "components": [
+   "DA_Component_Spatula",
+   "DA_Component_Spatula"
+  ],
+  "n_seen": 436
+ },
+ {
+  "apiName": "DA_TacticiansCape",
+  "name": "Tactician's Cape",
+  "kind": "completed",
+  "ad": 0.0,
+  "ap": 0.0,
+  "tank": 0.0,
+  "components": [
+   "DA_Component_Spatula",
+   "DA_Component_FryingPan"
+  ],
+  "n_seen": 321
+ },
+ {
+  "apiName": "DA_Artifact_LightshieldCrest",
+  "name": "Lightshield Crest",
+  "kind": "artifact",
+  "ad": 0.0,
+  "ap": 0.0,
+  "tank": 0.0,
+  "n_seen": 283
+ },
+ {
+  "apiName": "DA_Artifact_BlightingJewel",
+  "name": "Blighting Jewel",
+  "kind": "artifact",
+  "ad": 0.0,
+  "ap": 0.0,
+  "tank": 0.0,
+  "n_seen": 266
+ },
+ {
+  "apiName": "DA_ChaliceOfPower",
+  "name": "Chalice Of Power",
+  "kind": "other",
+  "ad": 0.0,
+  "ap": 0.0,
+  "tank": 0.0,
+  "n_seen": 258
+ },
+ {
+  "apiName": "DA_Artifact_Dawncore",
+  "name": "Dawncore",
+  "kind": "artifact",
+  "ad": 0.0,
+  "ap": 0.0,
+  "tank": 0.0,
+  "n_seen": 245
+ },
+ {
+  "apiName": "DA_ThiefsGlovesRadiant",
+  "name": "Thief's Gloves (radiant)",
+  "kind": "radiant",
+  "ad": 0.3,
+  "ap": 0.3,
+  "tank": 0.0,
+  "components": [
+   "DA_Component_SparringGloves",
+   "DA_Component_SparringGloves"
+  ],
+  "base": "DA_ThiefsGloves",
+  "n_seen": 241
+ },
+ {
+  "apiName": "DA_Artifact_TheIndomitable",
+  "name": "The Indomitable",
+  "kind": "artifact",
+  "ad": 0.0,
+  "ap": 0.0,
+  "tank": 0.0,
+  "n_seen": 240
+ },
+ {
+  "apiName": "DA_Heavenscale19_HeavenlyPrayer",
+  "name": "Heavenscale Heavenly Prayer",
+  "kind": "other",
+  "ad": 0.0,
+  "ap": 0.0,
+  "tank": 0.0,
+  "n_seen": 239
+ },
+ {
+  "apiName": "DA_Artifact_LichBane",
+  "name": "Lich Bane",
+  "kind": "artifact",
+  "ad": 0.0,
+  "ap": 0.0,
+  "tank": 0.0,
+  "n_seen": 216
+ },
+ {
+  "apiName": "DA_Artifact_Manazane",
+  "name": "Manazane",
+  "kind": "artifact",
+  "ad": 0.0,
+  "ap": 0.0,
+  "tank": 0.0,
+  "n_seen": 215
+ },
+ {
+  "apiName": "DA_GiantSlayer_Radiant",
+  "name": "Giant Slayer (radiant)",
+  "kind": "radiant",
+  "ad": 0.85,
+  "ap": 0.15,
+  "tank": 0.0,
+  "components": [
+   "DA_Component_RecurveBow",
+   "DA_Component_BFSword"
+  ],
+  "base": "DA_GiantSlayer",
+  "n_seen": 213
+ },
+ {
+  "apiName": "DA_JeweledGauntletRadiant",
+  "name": "Jeweled Gauntlet (radiant)",
+  "kind": "radiant",
+  "ad": 0.15,
+  "ap": 0.65,
+  "tank": 0.0,
+  "components": [
+   "DA_Component_SparringGloves",
+   "DA_Component_NeedlesslyLargeRod"
+  ],
+  "base": "DA_JeweledGauntlet",
+  "n_seen": 212
+ },
+ {
+  "apiName": "DA_RabadonsDeathcap_Radiant",
+  "name": "Rabadon's Deathcap (radiant)",
+  "kind": "radiant",
+  "ad": 0.0,
+  "ap": 1.0,
+  "tank": 0.0,
+  "components": [
+   "DA_Component_NeedlesslyLargeRod",
+   "DA_Component_NeedlesslyLargeRod"
+  ],
+  "base": "DA_RabadonsDeathcap",
+  "n_seen": 200
+ },
+ {
+  "apiName": "DA_Artifact_NavoriFlickerblade",
+  "name": "Flickerblades",
+  "kind": "artifact",
+  "ad": 0.0,
+  "ap": 0.0,
+  "tank": 0.0,
+  "n_seen": 199
+ },
+ {
+  "apiName": "DA_GargoyleStoneplate_Radiant",
+  "name": "Gargoyle Stoneplate (radiant)",
+  "kind": "radiant",
+  "ad": 0.0,
+  "ap": 0.0,
+  "tank": 1.0,
+  "components": [
+   "DA_Component_ChainVest",
+   "DA_Component_NegatronCloak"
+  ],
+  "base": "DA_GargoyleStoneplate",
+  "n_seen": 196
+ },
+ {
+  "apiName": "DA_Artifact_InfinityForce",
+  "name": "Infinity Force",
+  "kind": "artifact",
+  "ad": 0.0,
+  "ap": 0.0,
+  "tank": 0.0,
+  "n_seen": 194
+ },
+ {
+  "apiName": "DA_ZekesHerald",
+  "name": "Zekes Herald",
+  "kind": "other",
+  "ad": 0.0,
+  "ap": 0.0,
+  "tank": 0.0,
+  "n_seen": 192
+ },
+ {
+  "apiName": "DA_SpiritVisage_Radiant",
+  "name": "Spirit Visage (radiant)",
+  "kind": "radiant",
+  "ad": 0.1,
+  "ap": 0.3,
+  "tank": 0.4,
+  "components": [
+   "DA_Component_GiantsBelt",
+   "DA_Component_TearOfTheGoddess"
+  ],
+  "base": "DA_SpiritVisage",
+  "n_seen": 188
+ },
+ {
+  "apiName": "DA_Artifact_TitanicHydra",
+  "name": "Titanic Hydra",
+  "kind": "artifact",
+  "ad": 0.0,
+  "ap": 0.0,
+  "tank": 0.0,
+  "n_seen": 184
+ },
+ {
+  "apiName": "DA_Artifact_WitsEnd",
+  "name": "Wit's End",
+  "kind": "artifact",
+  "ad": 0.0,
+  "ap": 0.0,
+  "tank": 0.0,
+  "n_seen": 183
+ },
+ {
+  "apiName": "DA_StrikersFlailRadiant",
+  "name": "Striker's Flail (radiant)",
+  "kind": "radiant",
+  "ad": 0.15,
+  "ap": 0.15,
+  "tank": 0.4,
+  "components": [
+   "DA_Component_GiantsBelt",
+   "DA_Component_SparringGloves"
+  ],
+  "base": "DA_StrikersFlail",
+  "n_seen": 177
+ },
+ {
+  "apiName": "DA_GuinsoosRagebladeRadiant",
+  "name": "Guinsoo's Rageblade (radiant)",
+  "kind": "radiant",
+  "ad": 0.35,
+  "ap": 0.65,
+  "tank": 0.0,
+  "components": [
+   "DA_Component_RecurveBow",
+   "DA_Component_NeedlesslyLargeRod"
+  ],
+  "base": "DA_GuinsoosRageblade",
+  "n_seen": 177
+ },
+ {
+  "apiName": "DA_Artifact_HellfireHatchet",
+  "name": "Hellfire Hatchet",
+  "kind": "artifact",
+  "ad": 0.0,
+  "ap": 0.0,
+  "tank": 0.0,
+  "n_seen": 175
+ },
+ {
+  "apiName": "DA_BlueBuffRadiant",
+  "name": "Blue Buff (radiant)",
+  "kind": "radiant",
+  "ad": 0.2,
+  "ap": 0.6,
+  "tank": 0.0,
+  "components": [
+   "DA_Component_TearOfTheGoddess",
+   "DA_Component_TearOfTheGoddess"
+  ],
+  "base": "DA_BlueBuff",
+  "n_seen": 174
+ },
+ {
+  "apiName": "DA_InfinityEdgeRadiant",
+  "name": "Infinity Edge (radiant)",
+  "kind": "radiant",
+  "ad": 0.65,
+  "ap": 0.15,
+  "tank": 0.0,
+  "components": [
+   "DA_Component_BFSword",
+   "DA_Component_SparringGloves"
+  ],
+  "base": "DA_InfinityEdge",
+  "n_seen": 166
+ },
+ {
+  "apiName": "DA_SpearOfShojinRadiant",
+  "name": "Spear of Shojin (radiant)",
+  "kind": "radiant",
+  "ad": 0.6,
+  "ap": 0.3,
+  "tank": 0.0,
+  "components": [
+   "DA_Component_TearOfTheGoddess",
+   "DA_Component_BFSword"
+  ],
+  "base": "DA_SpearOfShojin",
+  "n_seen": 164
+ },
+ {
+  "apiName": "DA_Artifact_Fishbones",
+  "name": "Fishbones",
+  "kind": "artifact",
+  "ad": 0.0,
+  "ap": 0.0,
+  "tank": 0.0,
+  "n_seen": 161
+ },
+ {
+  "apiName": "DA_HandOfJusticeRadiant",
+  "name": "Hand Of Justice (radiant)",
+  "kind": "radiant",
+  "ad": 0.25,
+  "ap": 0.45,
+  "tank": 0.0,
+  "components": [
+   "DA_Component_TearOfTheGoddess",
+   "DA_Component_SparringGloves"
+  ],
+  "base": "DA_HandOfJustice",
+  "n_seen": 160
+ },
+ {
+  "apiName": "DA_Artifact_EternalPact",
+  "name": "Eternal Pact",
+  "kind": "artifact",
+  "ad": 0.0,
+  "ap": 0.0,
+  "tank": 0.0,
+  "n_seen": 157
+ },
+ {
+  "apiName": "DA_Artifact_Hullcrusher",
+  "name": "Hullcrusher",
+  "kind": "artifact",
+  "ad": 0.0,
+  "ap": 0.0,
+  "tank": 0.0,
+  "n_seen": 146
+ },
+ {
+  "apiName": "DA_RanduinsOmen",
+  "name": "Randuins Omen",
+  "kind": "other",
+  "ad": 0.0,
+  "ap": 0.0,
+  "tank": 0.0,
+  "n_seen": 143
+ },
+ {
+  "apiName": "DA_Artifact_Mittens",
+  "name": "Mittens",
+  "kind": "artifact",
+  "ad": 0.0,
+  "ap": 0.0,
+  "tank": 0.0,
+  "n_seen": 141
+ },
+ {
+  "apiName": "DA_ZZRotPortal",
+  "name": "ZZRot Portal",
+  "kind": "other",
+  "ad": 0.0,
+  "ap": 0.0,
+  "tank": 0.0,
+  "n_seen": 138
+ },
+ {
+  "apiName": "DA_Artifact_StatikkShiv",
+  "name": "Statikk Shiv",
+  "kind": "artifact",
+  "ad": 0.0,
+  "ap": 0.0,
+  "tank": 0.0,
+  "n_seen": 134
+ },
+ {
+  "apiName": "DA_Artifact_AegisOfDawn",
+  "name": "Aegis of Dawn",
+  "kind": "artifact",
+  "ad": 0.0,
+  "ap": 0.0,
+  "tank": 0.0,
+  "n_seen": 123
+ },
+ {
+  "apiName": "DA_Artifact_HorizonFocus",
+  "name": "Horizon Focus",
+  "kind": "artifact",
+  "ad": 0.0,
+  "ap": 0.0,
+  "tank": 0.0,
+  "n_seen": 120
+ },
+ {
+  "apiName": "DA_Artifact_VoidGauntlet",
+  "name": "Void Gauntlet",
+  "kind": "artifact",
+  "ad": 0.0,
+  "ap": 0.0,
+  "tank": 0.0,
+  "n_seen": 114
+ },
+ {
+  "apiName": "DA_DeathbladeRadiant",
+  "name": "Deathblade (radiant)",
+  "kind": "radiant",
+  "ad": 1.0,
+  "ap": 0.0,
+  "tank": 0.0,
+  "components": [
+   "DA_Component_BFSword",
+   "DA_Component_BFSword"
+  ],
+  "base": "DA_Deathblade",
+  "n_seen": 111
+ },
+ {
+  "apiName": "DA_Artifact_SilvermereDawn",
+  "name": "Silvermere Dawn",
+  "kind": "artifact",
+  "ad": 0.0,
+  "ap": 0.0,
+  "tank": 0.0,
+  "n_seen": 111
+ },
+ {
+  "apiName": "DA_WarmogsArmorRadiant",
+  "name": "Warmog's Armor (radiant)",
+  "kind": "radiant",
+  "ad": 0.0,
+  "ap": 0.0,
+  "tank": 0.8,
+  "components": [
+   "DA_Component_GiantsBelt",
+   "DA_Component_GiantsBelt"
+  ],
+  "base": "DA_WarmogsArmor",
+  "n_seen": 110
+ },
+ {
+  "apiName": "DA_Artifact_SeekersArmguard",
+  "name": "Seeker's Armguard",
+  "kind": "artifact",
+  "ad": 0.0,
+  "ap": 0.0,
+  "tank": 0.0,
+  "n_seen": 109
+ },
+ {
+  "apiName": "DA_Artifact_ZhonyasParadox",
+  "name": "Zhonya's Paradox",
+  "kind": "artifact",
+  "ad": 0.0,
+  "ap": 0.0,
+  "tank": 0.0,
+  "n_seen": 107
+ },
+ {
+  "apiName": "DA_SteraksGageRadiant",
+  "name": "Sterak's Gage (radiant)",
+  "kind": "radiant",
+  "ad": 0.5,
+  "ap": 0.0,
+  "tank": 0.4,
+  "components": [
+   "DA_Component_BFSword",
+   "DA_Component_GiantsBelt"
+  ],
+  "base": "DA_SteraksGage",
+  "n_seen": 97
+ },
+ {
+  "apiName": "DA_VoidStaffRadiant",
+  "name": "Void Staff (radiant)",
+  "kind": "radiant",
+  "ad": 0.45,
+  "ap": 0.45,
+  "tank": 0.0,
+  "components": [
+   "DA_Component_RecurveBow",
+   "DA_Component_TearOfTheGoddess"
+  ],
+  "base": "DA_VoidStaff",
+  "n_seen": 89
+ },
+ {
+  "apiName": "DA_Artifact_AegisOfDusk",
+  "name": "Aegis of Dusk",
+  "kind": "artifact",
+  "ad": 0.0,
+  "ap": 0.0,
+  "tank": 0.0,
+  "n_seen": 88
+ },
+ {
+  "apiName": "DA_Artifact_DeathsDefiance",
+  "name": "Artifact Deaths Defiance",
+  "kind": "other",
+  "ad": 0.0,
+  "ap": 0.0,
+  "tank": 0.0,
+  "n_seen": 87
+ },
+ {
+  "apiName": "DA_Item_Artifact_TalismanOfAscension",
+  "name": "Talisman of Ascension",
+  "kind": "artifact",
+  "ad": 0.0,
+  "ap": 0.0,
+  "tank": 0.0,
+  "n_seen": 86
+ },
+ {
+  "apiName": "DA_ProtectorsVowRadiant",
+  "name": "Protector's Vow (radiant)",
+  "kind": "radiant",
+  "ad": 0.1,
+  "ap": 0.3,
+  "tank": 0.5,
+  "components": [
+   "DA_Component_ChainVest",
+   "DA_Component_TearOfTheGoddess"
+  ],
+  "base": "DA_ProtectorsVow",
+  "n_seen": 85
+ },
+ {
+  "apiName": "DA_Artifact_LudensTempest",
+  "name": "Luden's Tempest",
+  "kind": "artifact",
+  "ad": 0.0,
+  "ap": 0.0,
+  "tank": 0.0,
+  "n_seen": 80
+ },
+ {
+  "apiName": "DA_KrakensFury_Radiant",
+  "name": "Kraken's Fury (radiant)",
+  "kind": "radiant",
+  "ad": 0.35,
+  "ap": 0.15,
+  "tank": 0.5,
+  "components": [
+   "DA_Component_RecurveBow",
+   "DA_Component_NegatronCloak"
+  ],
+  "base": "DA_KrakensFury",
+  "n_seen": 76
+ },
+ {
+  "apiName": "DA_Artifact_RapidFireCannon",
+  "name": "Rapid Firecannon",
+  "kind": "artifact",
+  "ad": 0.0,
+  "ap": 0.0,
+  "tank": 0.0,
+  "n_seen": 74
+ },
+ {
+  "apiName": "DA_LastWhisperRadiant",
+  "name": "Last Whisper (radiant)",
+  "kind": "radiant",
+  "ad": 0.5,
+  "ap": 0.3,
+  "tank": 0.0,
+  "components": [
+   "DA_Component_RecurveBow",
+   "DA_Component_SparringGloves"
+  ],
+  "base": "DA_LastWhisper",
+  "n_seen": 71
+ },
+ {
+  "apiName": "DA_Heavenscale19_DangerousItem",
+  "name": "Heavenscale Dangerous Item",
+  "kind": "other",
+  "ad": 0.0,
+  "ap": 0.0,
+  "tank": 0.0,
+  "n_seen": 71
+ },
+ {
+  "apiName": "DA_TitansResolve_Radiant",
+  "name": "Titan's Resolve (radiant)",
+  "kind": "radiant",
+  "ad": 0.35,
+  "ap": 0.15,
+  "tank": 0.5,
+  "components": [
+   "DA_Component_RecurveBow",
+   "DA_Component_ChainVest"
+  ],
+  "base": "DA_TitansResolve",
+  "n_seen": 69
+ },
+ {
+  "apiName": "DA_MorellonomiconRadiant",
+  "name": "Morellonomicon (radiant)",
+  "kind": "radiant",
+  "ad": 0.0,
+  "ap": 0.5,
+  "tank": 0.4,
+  "components": [
+   "DA_Component_GiantsBelt",
+   "DA_Component_NeedlesslyLargeRod"
+  ],
+  "base": "DA_Morellonomicon",
+  "n_seen": 69
+ },
+ {
+  "apiName": "DA_BloodthirsterRadiant",
+  "name": "Bloodthirster (radiant)",
+  "kind": "radiant",
+  "ad": 0.5,
+  "ap": 0.0,
+  "tank": 0.5,
+  "components": [
+   "DA_Component_BFSword",
+   "DA_Component_NegatronCloak"
+  ],
+  "base": "DA_Bloodthirster",
+  "n_seen": 69
+ },
+ {
+  "apiName": "DA_HextechGunbladeRadiant",
+  "name": "Hextech Gunblade (radiant)",
+  "kind": "radiant",
+  "ad": 0.5,
+  "ap": 0.5,
+  "tank": 0.0,
+  "components": [
+   "DA_Component_BFSword",
+   "DA_Component_NeedlesslyLargeRod"
+  ],
+  "base": "DA_HextechGunblade",
+  "n_seen": 68
+ },
+ {
+  "apiName": "DA_Artifact_CappaJuice",
+  "name": "Artifact Cappa Juice",
+  "kind": "other",
+  "ad": 0.0,
+  "ap": 0.0,
+  "tank": 0.0,
+  "n_seen": 66
+ },
+ {
+  "apiName": "DA_RedBuffRadiant",
+  "name": "Red Buff (radiant)",
+  "kind": "radiant",
+  "ad": 0.7,
+  "ap": 0.3,
+  "tank": 0.0,
+  "components": [
+   "DA_Component_RecurveBow",
+   "DA_Component_RecurveBow"
+  ],
+  "base": "DA_RedBuff",
+  "n_seen": 65
+ },
+ {
+  "apiName": "DA_AdaptiveHelm_Radiant",
+  "name": "Adaptive Helm (radiant)",
+  "kind": "radiant",
+  "ad": 0.1,
+  "ap": 0.3,
+  "tank": 0.5,
+  "components": [
+   "DA_Component_TearOfTheGoddess",
+   "DA_Component_NegatronCloak"
+  ],
+  "base": "DA_AdaptiveHelm",
+  "n_seen": 65
+ },
+ {
+  "apiName": "DA_Artifact_ForbiddenIdol",
+  "name": "Forbidden Idol",
+  "kind": "artifact",
+  "ad": 0.0,
+  "ap": 0.0,
+  "tank": 0.0,
+  "n_seen": 58
+ },
+ {
+  "apiName": "DA_NashorsToothRadiant",
+  "name": "Nashor's Tooth (radiant)",
+  "kind": "radiant",
+  "ad": 0.35,
+  "ap": 0.15,
+  "tank": 0.4,
+  "components": [
+   "DA_Component_RecurveBow",
+   "DA_Component_GiantsBelt"
+  ],
+  "base": "DA_NashorsTooth",
+  "n_seen": 56
+ },
+ {
+  "apiName": "DA_ArchangelsStaffRadiant",
+  "name": "Archangel's Staff (radiant)",
+  "kind": "radiant",
+  "ad": 0.1,
+  "ap": 0.8,
+  "tank": 0.0,
+  "components": [
+   "DA_Component_NeedlesslyLargeRod",
+   "DA_Component_TearOfTheGoddess"
+  ],
+  "base": "DA_ArchangelsStaff",
+  "n_seen": 52
+ },
+ {
+  "apiName": "DA_TacticiansShield",
+  "name": "Tacticians Shield",
+  "kind": "completed",
+  "ad": 0.0,
+  "ap": 0.0,
+  "tank": 0.0,
+  "components": [
+   "DA_Component_FryingPan",
+   "DA_Component_FryingPan"
+  ],
+  "n_seen": 47
+ },
+ {
+  "apiName": "DA_CrownguardRadiant",
+  "name": "Crownguard (radiant)",
+  "kind": "radiant",
+  "ad": 0.0,
+  "ap": 0.5,
+  "tank": 0.5,
+  "components": [
+   "DA_Component_NeedlesslyLargeRod",
+   "DA_Component_ChainVest"
+  ],
+  "base": "DA_Crownguard",
+  "n_seen": 44
+ },
+ {
+  "apiName": "DA_EdgeOfNightRadiant",
+  "name": "Edge of Night (radiant)",
+  "kind": "radiant",
+  "ad": 0.5,
+  "ap": 0.0,
+  "tank": 0.5,
+  "components": [
+   "DA_Component_BFSword",
+   "DA_Component_ChainVest"
+  ],
+  "base": "DA_EdgeOfNight",
+  "n_seen": 41
+ },
+ {
+  "apiName": "DA_BrambleVestRadiant",
+  "name": "Bramble Vest (radiant)",
+  "kind": "radiant",
+  "ad": 0.0,
+  "ap": 0.0,
+  "tank": 1.0,
+  "components": [
+   "DA_Component_ChainVest",
+   "DA_Component_ChainVest"
+  ],
+  "base": "DA_BrambleVest",
+  "n_seen": 41
+ },
+ {
+  "apiName": "DA_SteadfastHeartRadiant",
+  "name": "Steadfast Heart (radiant)",
+  "kind": "radiant",
+  "ad": 0.15,
+  "ap": 0.15,
+  "tank": 0.5,
+  "components": [
+   "DA_Component_ChainVest",
+   "DA_Component_SparringGloves"
+  ],
+  "base": "DA_SteadfastHeart",
+  "n_seen": 36
+ },
+ {
+  "apiName": "DA_SunfireCape_Radiant",
+  "name": "Sunfire Cape (radiant)",
+  "kind": "radiant",
+  "ad": 0.0,
+  "ap": 0.0,
+  "tank": 0.9,
+  "components": [
+   "DA_Component_ChainVest",
+   "DA_Component_GiantsBelt"
+  ],
+  "base": "DA_SunfireCape",
+  "n_seen": 34
+ },
+ {
+  "apiName": "DA_EvenshroudRadiant",
+  "name": "Evenshroud (radiant)",
+  "kind": "radiant",
+  "ad": 0.0,
+  "ap": 0.0,
+  "tank": 0.9,
+  "components": [
+   "DA_Component_NegatronCloak",
+   "DA_Component_GiantsBelt"
+  ],
+  "base": "DA_Evenshroud",
+  "n_seen": 33
+ },
+ {
+  "apiName": "DA_DragonsClawRadiant",
+  "name": "Dragon's Claw (radiant)",
+  "kind": "radiant",
+  "ad": 0.0,
+  "ap": 0.0,
+  "tank": 1.0,
+  "components": [
+   "DA_Component_NegatronCloak",
+   "DA_Component_NegatronCloak"
+  ],
+  "base": "DA_DragonsClaw",
+  "n_seen": 28
+ },
+ {
+  "apiName": "DA_IonicSparkRadiant",
+  "name": "Ionic Spark (radiant)",
+  "kind": "radiant",
+  "ad": 0.0,
+  "ap": 0.5,
+  "tank": 0.5,
+  "components": [
+   "DA_Component_NeedlesslyLargeRod",
+   "DA_Component_NegatronCloak"
+  ],
+  "base": "DA_IonicSpark",
+  "n_seen": 27
+ },
+ {
+  "apiName": "DA_Bard19_UniqueItem",
+  "name": "Bard Unique Item",
+  "kind": "other",
+  "ad": 0.0,
+  "ap": 0.0,
+  "tank": 0.0,
+  "n_seen": 23
+ },
+ {
+  "apiName": "DA_Component_Spatula",
+  "name": "Spatula",
+  "kind": "component",
+  "ad": 0.0,
+  "ap": 0.0,
+  "tank": 0.0,
+  "n_seen": 21
+ },
+ {
+  "apiName": "DA_QuicksilverRadiant",
+  "name": "Quicksilver (radiant)",
+  "kind": "radiant",
+  "ad": 0.15,
+  "ap": 0.15,
+  "tank": 0.5,
+  "components": [
+   "DA_Component_NegatronCloak",
+   "DA_Component_SparringGloves"
+  ],
+  "base": "DA_Quicksilver",
+  "n_seen": 20
+ },
+ {
+  "apiName": "DA_Component_FryingPan",
+  "name": "Frying Pan",
+  "kind": "component",
+  "ad": 0.0,
+  "ap": 0.0,
+  "tank": 0.0,
+  "n_seen": 18
+ },
+ {
+  "apiName": "DA_GlitterBomb19_Emblem",
+  "name": "Glitter Bomb Emblem",
+  "kind": "emblem",
+  "ad": 0.0,
+  "ap": 0.0,
+  "tank": 0.0,
+  "trait": "DA_GlitterBomb19",
+  "n_seen": 7
+ }
+]
