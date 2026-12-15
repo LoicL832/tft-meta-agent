@@ -391,7 +391,8 @@ TOOL_SPECS = [
                        "par une liste d'unités, par exemple une ancienne compo du joueur.",
         "parameters": {"type": "object", "required": ["unites"], "properties": {
             "unites": {"type": "array", "items": {"type": "string"},
-                       "description": "unités, étoiles optionnelles : ['Jinx*3', 'Vi', 'Zac']"},
+                       "description": "unités, étoiles optionnelles : ['Jinx*3', 'Vi', 'Zac']. Si le joueur dit "
+                                      "jouer reroll une unité, marque-la 3 étoiles (ex. 'Annie*3')"},
             "carry": {"type": "string", "description": "unité qui porte les objets, si connue"},
             "niveau": {"type": "integer", "description": "niveau du joueur, si connu"}}}}},
     {"type": "function", "function": {

@@ -31,9 +31,10 @@ def by_subject(chunks):
 
 def test_parse_subjects_sections_and_midpatch():
     chunks = by_subject(rag.parse_patch_notes(NOTES, "19.2"))
-    smeech = chunks[("Smeech", "december 8")]
+    smeech = chunks[("Smeech", "8 décembre")]
     assert smeech.lignes == ["AoE Damage: 315/475 → 225/350"]
-    assert smeech.citation == "Patch 19.2 (mi-patch du december 8) — Champions — Smeech"
+    assert smeech.citation == "Patch 19.2 (mi-patch du 8 décembre) — Champions — Smeech"
+    assert rag.DATE_HEADER_RE.match("DECEMBER 8TH") and rag.DATE_HEADER_RE.match("8 DÉCEMBRE")
     jinx = chunks[("Jinx", None)]
     assert jinx.lignes == ["Damage Per Missile: 43/65 AD → 45/68 AD"]  # doublon retiré
     assert jinx.section == "CHAMPIONS: TIER 4"
@@ -66,7 +67,7 @@ def test_search_named_subject_then_similarity(tmp_path):
     assert [r["sujet"] for r in res] == ["Jinx"] and res[0]["correspondance"] == "nom"
 
     res = index.search("", sujets=["smeech"])
-    assert res[0]["mi_patch"] == "december 8" and "315/475" in res[0]["texte"]
+    assert res[0]["mi_patch"] == "8 décembre" and "315/475" in res[0]["texte"]
 
     res = index.search("gold every stage", k=2)
     assert len(res) == 2 and all(r["correspondance"] == "similarite" for r in res)

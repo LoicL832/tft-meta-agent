@@ -39,7 +39,7 @@ DOC_PREFIX, QUERY_PREFIX = PREFIXES.get(EMBED_MODEL, ("", ""))
 ARROW_RE = re.compile(r"→|⇒|->|>>>")
 DATE_HEADER_RE = re.compile(
     r"^(\d{1,2}\s+(JANVIER|FÉVRIER|MARS|AVRIL|MAI|JUIN|JUILLET|AOÛT|SEPTEMBRE|OCTOBRE|NOVEMBRE|DÉCEMBRE)"
-    r"|(JANUARY|FEBRUARY|MARCH|APRIL|MAY|JUNE|JULY|AUGUST|SEPTEMBER|OCTOBER|NOVEMBER|DECEMBER)\s+\d{1,2})$"
+    r"|(JANUARY|FEBRUARY|MARCH|APRIL|MAY|JUNE|JULY|AUGUST|SEPTEMBER|OCTOBER|NOVEMBER|DECEMBER)\s+\d{1,2}(ST|ND|RD|TH)?)$"
 )
 MIDPATCH_START_RE = re.compile(r"MI-PATCH|MID-PATCH")
 MIDPATCH_END_RE = re.compile(r"SYSTÈMES|SYSTEM|PROBLÈMES CONNUS|KNOWN ISSUES|PATCH HIGHLIGHTS")
@@ -92,6 +92,19 @@ def entity_of(line: str) -> tuple[str, str] | None:
     return known_names().get(_norm(line)) if len(line) <= SHORT else None
 
 
+MONTHS_FR = {"JANUARY": "janvier", "FEBRUARY": "février", "MARCH": "mars", "APRIL": "avril", "MAY": "mai",
+             "JUNE": "juin", "JULY": "juillet", "AUGUST": "août", "SEPTEMBER": "septembre",
+             "OCTOBER": "octobre", "NOVEMBER": "novembre", "DECEMBER": "décembre"}
+
+
+def date_label(header: str) -> str:
+    """'DECEMBER 8TH' -> '8 décembre' ; '8 DÉCEMBRE' -> '8 décembre'."""
+    m = re.match(r"^([A-Z]+)\s+(\d{1,2})", header)
+    if m and m.group(1) in MONTHS_FR:
+        return f"{int(m.group(2))} {MONTHS_FR[m.group(1)]}"
+    return header.lower()
+
+
 def _is_section(line: str) -> bool:
     letters = [c for c in line if c.isalpha()]
     return len(letters) >= 3 and not any(c.islower() for c in letters) and not ARROW_RE.search(line)
@@ -132,7 +145,7 @@ def parse_patch_notes(text: str, patch: str) -> list[Chunk]:
                 in_midpatch = True
             elif DATE_HEADER_RE.match(line):
                 if in_midpatch:
-                    mi_patch = line.lower()
+                    mi_patch = date_label(line)
                 continue
             elif MIDPATCH_END_RE.search(line):
                 in_midpatch, mi_patch = False, None
