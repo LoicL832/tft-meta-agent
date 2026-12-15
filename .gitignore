@@ -19,3 +19,6 @@ __pycache__/
 
 # brief personnel
 PROJET_TFT_AGENT.md
+
+# cache Community Dragon (~25 Mo)
+data/static/cdragon_en_us.json
