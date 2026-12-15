@@ -1,0 +1,390 @@
+"""Outils de l'agent : des fonctions Python pures qui renvoient du JSON simple.
+
+Le LLM ne calcule rien lui-même : tous les chiffres qu'il cite viennent d'ici.
+
+    infos_unite("kaisa")
+    style_compo(["Jinx", "Vi", "Zac", "Yorick"], carry="Jinx")
+    compos_meta_proches(style_compo([...])["profil"], k=3)
+    style_joueur("Pseudo#EUW", n_parties=20)        # appelle l'API Riot
+
+``TOOL_SPECS`` décrit les outils au format attendu par Ollama, ``call_tool`` les exécute.
+"""
+
+from __future__ import annotations
+
+import difflib
+import json
+import re
+from collections import Counter
+from functools import lru_cache
+from statistics import mean
+from typing import Any
+from urllib.parse import quote
+
+from src.db import DEFAULT_DB, connect, load_raw
+from src.features import VECTOR_NAMES, Unit, compute_style
+from src.static_data import load_traits, load_units
+from src.tierlist import TIERLIST_PATH
+
+RANKED_QUEUE = 1100
+UNIT_OVERLAP_WEIGHT = 1.0  # poids des unités en commun avec le noyau, quand le profil les donne
+TIER_ORDER = "SABCD"
+
+# Poids de chaque dimension du style dans la distance entre deux compos. La stratégie et le
+# type de dégâts du carry comptent le plus ; le niveau final compte peu, car il dépend aussi
+# du résultat (un joueur éliminé tôt n'a pas pu monter).
+STYLE_WEIGHTS = {"reroll": 2.0, "fast9": 2.0, "carry_ap": 1.5, "carry_cost": 1.0,
+                 "frontline_share": 0.7, "avg_cost": 0.7, "level": 0.3}
+
+
+# --- données chargées une fois ----------------------------------------------
+@lru_cache(maxsize=1)
+def _units() -> dict[str, dict]:
+    return load_units()
+
+
+@lru_cache(maxsize=1)
+def _traits() -> dict[str, dict]:
+    return load_traits()
+
+
+@lru_cache(maxsize=1)
+def _tierlist() -> dict:
+    return json.loads(TIERLIST_PATH.read_text())
+
+
+def _norm(s: str) -> str:
+    return re.sub(r"[^a-z0-9]", "", s.lower())
+
+
+@lru_cache(maxsize=1)
+def _name_index() -> dict[str, str]:
+    """Nom normalisé -> apiName (nom affiché, apiName sans préfixe, alias courants)."""
+    idx = {}
+    for api, u in _units().items():
+        idx[_norm(u["name"])] = api
+        idx[_norm(re.sub(r"^DA_|19", "", api))] = api
+    idx.update({"akali": "DA_AkaliKDA19", "kdaakali": "DA_AkaliKDA19", "akalikda": "DA_AkaliKDA19",
+                "nunuwillump": "DA_Nunu19", "mundo": "DA_DrMundo19", "baron": "DA_BaronNashor19",
+                "mf": "DA_MissFortune19", "tf": "DA_TwistedFate19"})
+    return idx
+
+
+def resolve_unit(name: str) -> tuple[str | None, list[str]]:
+    """apiName d'une unité écrite librement, ou (None, suggestions)."""
+    key = _norm(name)
+    idx = _name_index()
+    if key in idx:
+        return idx[key], []
+    close = difflib.get_close_matches(key, idx.keys(), n=3, cutoff=0.75)
+    if len(close) >= 1 and (len(close) == 1 or idx[close[0]] == idx[close[-1]]):
+        return idx[close[0]], []
+    return None, sorted({_units()[idx[c]]["name"] for c in close})
+
+
+def unit_name(api: str) -> str:
+    return _units().get(api, {}).get("name", api)
+
+
+def trait_name(api: str) -> str:
+    return _traits().get(api, {}).get("name", api)
+
+
+# --- infos_unite -------------------------------------------------------------
+def infos_unite(nom: str) -> dict:
+    """Coût, traits, rôle et type de dégâts d'une unité du set courant."""
+    api, suggestions = resolve_unit(nom)
+    if api is None:
+        return {"erreur": f"unité inconnue : {nom!r}", "suggestions": suggestions}
+    u = _units()[api]
+    return {
+        "unite": u["name"],
+        "cout": u["cost"],
+        "traits": [trait_name(t) for t in u["traits"]],
+        "role": u["role"],
+        "degats": u["damage"],
+        "compos_observees": u.get("n_boards"),
+    }
+
+
+# --- style d'une compo ------------------------------------------------------
+_STARS_RE = re.compile(r"^\s*(.+?)\s*(?:[\*x]\s*([1-4])|([1-4])\s*\*|\s([1-4])\s*(?:etoiles?|étoiles?|stars?))\s*$",
+                       re.IGNORECASE)
+
+
+def _parse_unit_spec(spec: str) -> tuple[str, int]:
+    """'Jinx*3', 'Jinx 3*', 'Jinx 3 étoiles' -> ('Jinx', 3) ; 'Jinx' -> ('Jinx', 2)."""
+    m = _STARS_RE.match(spec)
+    if not m:
+        return spec.strip(), 2
+    return m.group(1), int(next(g for g in m.groups()[1:] if g))
+
+
+def _active_traits(apis: list[str]) -> list[tuple[str, int, int]]:
+    """(trait, palier atteint, nombre d'unités) des traits actifs, hors emblèmes."""
+    counts = Counter(t for a in set(apis) for t in _units()[a]["traits"])
+    out = []
+    for t, n in counts.items():
+        bps = _traits().get(t, {}).get("breakpoints") or [1]
+        tier = sum(n >= b for b in bps)
+        if tier and not _traits().get(t, {}).get("unique"):
+            out.append((t, tier, n))
+    return out
+
+
+def _style_dict(style, apis: list[str]) -> dict:
+    vec = dict(zip(VECTOR_NAMES, (round(v, 3) for v in style.vector())))
+    return {
+        "strategie": style.strategy,
+        "carry": unit_name(style.carry) if style.carry else None,
+        "carry_cout": style.carry_cost,
+        "carry_degats": style.carry_damage,
+        "carry_etoiles": style.carry_stars,
+        "part_frontline": style.frontline_share,
+        "cout_moyen": style.avg_cost,
+        "niveau": style.level,
+        "traits_principaux": [trait_name(t) for t in style.main_traits],
+        "unites": [unit_name(a) for a in apis],
+        "vecteur": vec,
+    }
+
+
+def style_compo(unites: list[str], carry: str | None = None, niveau: int | None = None) -> dict:
+    """Profil de style d'une compo décrite par le joueur.
+
+    unites : noms libres, étoiles optionnelles ('Jinx*3', 'Vi 2*'). Sans objets connus,
+    le carry est celui donné par ``carry``, sinon l'unité la plus étoilée puis la plus chère.
+    niveau : par défaut, le nombre d'unités (une unité par emplacement).
+    """
+    apis, inconnues, units = [], [], []
+    carry_api = resolve_unit(carry)[0] if carry else None
+    for spec in unites:
+        name, stars = _parse_unit_spec(spec)
+        api, sugg = resolve_unit(name)
+        if api is None:
+            inconnues.append({"nom": name, "suggestions": sugg})
+            continue
+        u = _units()[api]
+        items = ["carry"] * 3 if api == carry_api else []  # le carry désigné porte les objets
+        units.append(Unit(api, stars, items, u["cost"], u["role"], u["damage"]))
+        apis.append(api)
+    if not units:
+        return {"erreur": "aucune unité reconnue", "inconnues": inconnues}
+    level = niveau or min(max(len(units), 1), 10)
+    style = compute_style(units, level, _active_traits(apis))
+    out = {"profil": _style_dict(style, apis)}
+    if carry and carry_api is None:
+        out["avertissement"] = f"carry {carry!r} non reconnu : carry déduit des étoiles et du coût"
+    if inconnues:
+        out["inconnues"] = inconnues
+    return out
+
+
+# --- compos de la méta proches d'un profil --------------------------------
+def _vector(profil: dict) -> dict[str, float]:
+    """Vecteur de style à partir d'un profil (celui de style_compo / style_joueur, ou partiel)."""
+    vec = profil.get("vecteur") or profil.get("vector")
+    if isinstance(vec, list):
+        vec = dict(zip(VECTOR_NAMES, vec))
+    if isinstance(vec, dict) and all(k in vec for k in VECTOR_NAMES):
+        return {k: float(vec[k]) for k in VECTOR_NAMES}
+    # profil partiel donné à la main : on complète avec des valeurs moyennes
+    strat = profil.get("strategie") or profil.get("strategy")
+    dmg = profil.get("carry_degats") or profil.get("carry_damage")
+    return {
+        "reroll": 1.0 if strat == "reroll" else 0.0,
+        "fast9": 1.0 if strat == "fast9" else 0.0,
+        "carry_ap": {"AP": 1.0, "AD": 0.0}.get(dmg, 0.5),
+        "carry_cost": float(profil.get("carry_cout", 4)) / 7,
+        "frontline_share": float(profil.get("part_frontline", 0.45)),
+        "avg_cost": float(profil.get("cout_moyen", 3.2)) / 7,
+        "level": float(profil.get("niveau", 8)) / 10,
+    }
+
+
+def style_distance(a: dict[str, float], b: dict[str, float]) -> float:
+    return sum(STYLE_WEIGHTS[k] * (a[k] - b[k]) ** 2 for k in VECTOR_NAMES) ** 0.5
+
+
+def _archetype_summary(a: dict) -> dict:
+    return {
+        "compo": a["name"],
+        "tier": a["tier"],
+        "placement_moyen": a["avg_placement"],
+        "top4": f"{round(a['top4_rate'] * 100)} %",
+        "top4_ic95": [f"{round(x * 100)} %" for x in a["top4_ci95"]],
+        "victoire": f"{round(a['win_rate'] * 100)} %",
+        "nb_compos": a["n"],
+        "strategie": a["style"]["strategy"],
+        "carry_degats": a["style"]["carry_damage"],
+        "noyau": [unit_name(u) for u in a["core_units"][:7]],
+    }
+
+
+def _overlap(units: set[str], core: list[str]) -> float:
+    """Part du noyau de l'archétype présente dans la compo (0 à 1)."""
+    return len(units & set(core)) / len(core) if core else 0.0
+
+
+def compos_meta_proches(profil: dict, k: int = 3, tier_min: str = "B") -> dict:
+    """Les k archétypes de la tier list les plus proches, parmi ceux de tier ≥ tier_min.
+
+    Score = distance de style, moins un bonus pour les unités du noyau déjà présentes dans
+    la compo (si le profil liste ses unités). Pour une compo d'un ancien set, aucune unité
+    ne correspond et seul le style compte.
+    """
+    tl = _tierlist()
+    target = _vector(profil)
+    units = {a for a in (resolve_unit(u)[0] for u in profil.get("unites") or []) if a}
+
+    def score(a: dict) -> float:
+        return style_distance(target, a["style"]["vector"]) - UNIT_OVERLAP_WEIGHT * _overlap(units, a["core_units"])
+
+    tier_min = (tier_min or "D").upper()[:1]
+    allowed = TIER_ORDER[: TIER_ORDER.index(tier_min) + 1] if tier_min in TIER_ORDER else TIER_ORDER
+    scored = sorted(
+        ((score(a), a) for a in tl["archetypes"] if a["tier"] in allowed),
+        key=lambda x: (x[0], x[1]["avg_placement"]),
+    )
+    return {
+        "source": f"tier list maison, Set {tl['set']}, {tl['n_boards']} compos ({tl['period']})",
+        "tiers_retenus": list(allowed),
+        "compos": [
+            {**_archetype_summary(a), "distance_style": round(style_distance(target, a["style"]["vector"]), 3),
+             "unites_du_noyau_deja_jouees": round(_overlap(units, a["core_units"]), 2)}
+            for _, a in scored[: max(1, int(k))]
+        ],
+    }
+
+
+# --- style d'un joueur (API Riot) -------------------------------------------
+def style_from_participant(p: dict) -> tuple[Any, list[str]]:
+    """Style d'un participant tel que renvoyé par tft-match-v1."""
+    units, apis = [], []
+    for u in p.get("units", []):
+        st = _units().get(u["character_id"], {})
+        units.append(Unit(u["character_id"], u.get("tier") or 1, u.get("itemNames", []),
+                          st.get("cost", 0), st.get("role", "?"), st.get("damage", "?")))
+        apis.append(u["character_id"])
+    traits = [(t["name"], t.get("style", 0), t.get("num_units", 0)) for t in p.get("traits", [])
+              if t.get("tier_current", 0) > 0 and not _traits().get(t["name"], {}).get("unique")]
+    return compute_style(units, p.get("level", 0), traits), apis
+
+
+def _account(client, riot_id: str) -> dict | None:
+    name, _, tag = riot_id.partition("#")
+    if not name or not tag:
+        raise ValueError("Riot ID attendu au format Pseudo#TAG")
+    return client._get(client.region, f"/riot/account/v1/accounts/by-riot-id/{quote(name)}/{quote(tag)}",
+                       "account-by-riot-id")
+
+
+def style_joueur(riot_id: str, n_parties: int = 20, client=None, db=DEFAULT_DB) -> dict:
+    """Style dominant d'un joueur sur ses dernières parties classées (API Riot).
+
+    Les parties déjà en base sont relues sans requête ; les autres sont téléchargées
+    mais pas enregistrées (elles fausseraient la tier list, construite sur le haut niveau).
+    """
+    own_client = client is None
+    if own_client:
+        from src.riot_client import RiotClient
+        client = RiotClient()
+    try:
+        acc = _account(client, riot_id)
+        if not acc:
+            return {"erreur": f"joueur introuvable : {riot_id}"}
+        puuid = acc["puuid"]
+        conn = connect(db)
+        games = []
+        for mid in client.match_ids(puuid, count=min(int(n_parties) * 2, 60)):
+            data = load_raw(conn, mid) or client.match(mid)
+            if not data or data["info"].get("queue_id") != RANKED_QUEUE:
+                continue
+            p = next((x for x in data["info"]["participants"] if x["puuid"] == puuid), None)
+            if p:
+                games.append((p, data["info"]))
+            if len(games) >= n_parties:
+                break
+    finally:
+        if own_client:
+            client.close()
+    if not games:
+        return {"erreur": "aucune partie classée récente pour ce joueur"}
+
+    styles = [(style_from_participant(p)[0], p) for p, _ in games]
+    strat = Counter(s.strategy for s, _ in styles)
+    dmg = Counter(s.carry_damage for s, _ in styles)
+    carries = Counter(unit_name(s.carry) for s, _ in styles if s.carry)
+    vec = {k: round(mean(s.vector()[i] for s, _ in styles), 3) for i, k in enumerate(VECTOR_NAMES)}
+    n = len(styles)
+    dominant = strat.most_common(1)[0]
+    return {
+        "joueur": f"{acc.get('gameName', riot_id.split('#')[0])}#{acc.get('tagLine', riot_id.split('#')[-1])}",
+        "parties_analysees": n,
+        "profil": {
+            "strategie": dominant[0],
+            "part_strategie": round(dominant[1] / n, 2),
+            "strategies": {k: round(v / n, 2) for k, v in strat.most_common()},
+            "carry_degats": dmg.most_common(1)[0][0],
+            "degats": {k: round(v / n, 2) for k, v in dmg.most_common()},
+            "carrys_favoris": [c for c, _ in carries.most_common(3)],
+            "vecteur": vec,
+        },
+        "placement_moyen": round(mean(p["placement"] for _, p in styles), 2),
+        "top4": f"{round(100 * sum(p['placement'] <= 4 for _, p in styles) / n)} %",
+        "sets": sorted({info.get("tft_set_number") for _, info in games}),
+    }
+
+
+# --- description pour Ollama ------------------------------------------------
+TOOL_SPECS = [
+    {"type": "function", "function": {
+        "name": "infos_unite",
+        "description": "Coût, traits, rôle (carry/bruiser/tank) et type de dégâts (AP/AD) d'une unité du set courant.",
+        "parameters": {"type": "object", "required": ["nom"], "properties": {
+            "nom": {"type": "string", "description": "nom de l'unité, ex. 'Kai'Sa'"}}}}},
+    {"type": "function", "function": {
+        "name": "style_compo",
+        "description": "Profil de style (reroll / fast8 / fast9, carry AP ou AD, frontline) d'une compo décrite "
+                       "par une liste d'unités, par exemple une ancienne compo du joueur.",
+        "parameters": {"type": "object", "required": ["unites"], "properties": {
+            "unites": {"type": "array", "items": {"type": "string"},
+                       "description": "unités, étoiles optionnelles : ['Jinx*3', 'Vi', 'Zac']"},
+            "carry": {"type": "string", "description": "unité qui porte les objets, si connue"},
+            "niveau": {"type": "integer", "description": "niveau du joueur, si connu"}}}}},
+    {"type": "function", "function": {
+        "name": "style_joueur",
+        "description": "Style dominant d'un joueur sur ses dernières parties classées, à partir de son Riot ID.",
+        "parameters": {"type": "object", "required": ["riot_id"], "properties": {
+            "riot_id": {"type": "string", "description": "format Pseudo#TAG"},
+            "n_parties": {"type": "integer", "description": "nombre de parties (défaut 20)"}}}}},
+    {"type": "function", "function": {
+        "name": "compos_meta_proches",
+        "description": "Les k compos de la tier list maison les plus proches d'un profil de style, avec leurs "
+                       "statistiques (placement moyen, top 4, victoire). Passe le 'profil' renvoyé par "
+                       "style_compo ou style_joueur.",
+        "parameters": {"type": "object", "required": ["profil"], "properties": {
+            "profil": {"type": "object", "description": "profil de style (champ 'profil' d'un autre outil)"},
+            "k": {"type": "integer", "description": "nombre de compos (défaut 3)"},
+            "tier_min": {"type": "string", "description": "tier minimum S, A, B, C ou D (défaut B)"}}}}},
+]
+
+TOOLS = {"infos_unite": infos_unite, "style_compo": style_compo,
+         "style_joueur": style_joueur, "compos_meta_proches": compos_meta_proches}
+
+
+def call_tool(name: str, arguments: dict | str | None) -> dict:
+    """Exécute un outil ; toute erreur est renvoyée au LLM sous forme de JSON."""
+    if name not in TOOLS:
+        return {"erreur": f"outil inconnu : {name}", "outils": sorted(TOOLS)}
+    if isinstance(arguments, str):
+        try:
+            arguments = json.loads(arguments or "{}")
+        except json.JSONDecodeError:
+            return {"erreur": "arguments JSON invalides"}
+    try:
+        return TOOLS[name](**(arguments or {}))
+    except TypeError as e:
+        return {"erreur": f"arguments invalides pour {name} : {e}"}
+    except Exception as e:  # noqa: BLE001 - l'agent doit voir l'erreur, pas planter
+        return {"erreur": f"{type(e).__name__} : {e}"}
