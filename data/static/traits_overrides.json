@@ -1,32 +1,95 @@
 {
  "_aide": "apiName -> champs à forcer. Noms affichés en jeu (tftanalytics.com, patch 19.2) : les apiName de Riot sont des noms de code.",
- "DA_Virtuosos19": {"name": "Classical"},
- "DA_Heavenscale19": {"name": "Gu Feng"},
- "DA_GlitterBomb19": {"name": "Hyperpop"},
- "DA_KDA19": {"name": "K/DA"},
- "DA_RnB19": {"name": "R&B"},
- "DA_DemonVision19": {"name": "Rock"},
- "DA_Mosher19": {"name": "Slayer"},
- "DA_OceanSong19": {"name": "Beach Pop"},
- "DA_MissFortune19_UniqueTrait": {"name": "8-Bit"},
- "DA_Rell19_UniqueTrait": {"name": "Beat Master"},
- "DA_Rakan19_UniqueTrait": {"name": "Boy Band"},
- "DA_Malzahar19_UniqueTrait": {"name": "Composer"},
- "DA_Alistar19_UniqueTrait": {"name": "Country"},
- "DA_Nunu19_UniqueTrait": {"name": "Disco"},
- "DA_Amumu19_UniqueTrait": {"name": "Emo"},
- "DA_Akali_TrueDamage19_UniqueTrait": {"name": "Freestyle"},
- "DA_Zeri19_UniqueTrait": {"name": "Goth"},
- "DA_Teemo19_UniqueTrait": {"name": "Hype Man"},
- "DA_Seraphine19_IndieTrait": {"name": "Indie"},
- "DA_Seraphine19_RisingStarTrait": {"name": "Rising Star"},
- "DA_Seraphine19_SuperstarTrait": {"name": "Superstar"},
- "DA_Nidalee19_UniqueTrait": {"name": "Mariachi"},
- "DA_Gwen19_UniqueTrait": {"name": "Melodic Heart"},
- "DA_BaronNashor19_UniqueTrait": {"name": "One Monster Band"},
- "DA_Sona19_UniqueTrait": {"name": "Producer"},
- "DA_DrMundo19_UniqueTrait": {"name": "Record Mogul"},
- "DA_Garen19_UniqueTrait": {"name": "Synthwave"},
- "DA_TwistedFate19_UniqueTrait": {"name": "Tango"},
- "DA_Janna19_UniqueTrait": {"name": "Windblessed"}
+ "DA_Virtuosos19": {
+  "name": "Classical"
+ },
+ "DA_Heavenscale19": {
+  "name": "Gu Feng"
+ },
+ "DA_GlitterBomb19": {
+  "name": "Hyperpop"
+ },
+ "DA_KDA19": {
+  "name": "K/DA"
+ },
+ "DA_RnB19": {
+  "name": "R&B"
+ },
+ "DA_DemonVision19": {
+  "name": "Rock"
+ },
+ "DA_Mosher19": {
+  "name": "Slayer"
+ },
+ "DA_OceanSong19": {
+  "name": "Beach Pop"
+ },
+ "DA_MissFortune19_UniqueTrait": {
+  "name": "8-Bit"
+ },
+ "DA_Rell19_UniqueTrait": {
+  "name": "Beat Master"
+ },
+ "DA_Rakan19_UniqueTrait": {
+  "name": "Boy Band"
+ },
+ "DA_Malzahar19_UniqueTrait": {
+  "name": "Composer"
+ },
+ "DA_Alistar19_UniqueTrait": {
+  "name": "Country"
+ },
+ "DA_Nunu19_UniqueTrait": {
+  "name": "Disco"
+ },
+ "DA_Amumu19_UniqueTrait": {
+  "name": "Emo"
+ },
+ "DA_Akali_TrueDamage19_UniqueTrait": {
+  "name": "Freestyle"
+ },
+ "DA_Zeri19_UniqueTrait": {
+  "name": "Goth"
+ },
+ "DA_Teemo19_UniqueTrait": {
+  "name": "Hype Man"
+ },
+ "DA_Seraphine19_IndieTrait": {
+  "name": "Indie",
+  "stage": "Indie"
+ },
+ "DA_Seraphine19_RisingStarTrait": {
+  "name": "Indie",
+  "stage": "Rising Star",
+  "_note": "palier du trait Indie (même trait, Seraphine évolue)"
+ },
+ "DA_Seraphine19_SuperstarTrait": {
+  "name": "Indie",
+  "stage": "Superstar",
+  "_note": "palier du trait Indie (même trait, Seraphine évolue)"
+ },
+ "DA_Nidalee19_UniqueTrait": {
+  "name": "Mariachi"
+ },
+ "DA_Gwen19_UniqueTrait": {
+  "name": "Melodic Heart"
+ },
+ "DA_BaronNashor19_UniqueTrait": {
+  "name": "One Monster Band"
+ },
+ "DA_Sona19_UniqueTrait": {
+  "name": "Producer"
+ },
+ "DA_DrMundo19_UniqueTrait": {
+  "name": "Record Mogul"
+ },
+ "DA_Garen19_UniqueTrait": {
+  "name": "Synthwave"
+ },
+ "DA_TwistedFate19_UniqueTrait": {
+  "name": "Tango"
+ },
+ "DA_Janna19_UniqueTrait": {
+  "name": "Windblessed"
+ }
 }
