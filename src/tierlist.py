@@ -36,7 +36,7 @@ from sklearn.metrics import adjusted_rand_score, silhouette_score
 
 from src.db import ROOT
 from src.features import VECTOR_NAMES, load_features
-from src.static_data import load_traits, pretty, trait_name
+from src.static_data import load_traits, load_units, pretty, trait_name
 
 TIERLIST_PATH = ROOT / "data" / "tierlist.json"
 REPORT_PATH = ROOT / "eval" / "tierlist_methods.md"
@@ -209,7 +209,7 @@ def describe(df: pd.DataFrame, labels: np.ndarray, method: str, unique_traits: s
         out.append(
             {
                 "id": f"{method}-{c}",
-                "name": f"{pretty(carry)} — " + " / ".join(trait_name(t) for t in main_traits),
+                "name": f"{load_units().get(carry, {}).get('name') or pretty(carry)} — " + " / ".join(trait_name(t) for t in main_traits),
                 "carry": carry,
                 "carry_share": round(float((ref["carry"] == carry).mean()), 3),
                 "main_traits": main_traits,

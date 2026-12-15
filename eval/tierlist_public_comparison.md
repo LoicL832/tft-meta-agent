@@ -17,7 +17,7 @@ Source consultée : _______  — date : _______  — patch : _______
 | 5 | S | Annie — Juggernaut / Beach Pop | Ashe, Lulu, Zac, Annie, Ziggs | 72% |  |  |
 | 6 | S | Pyke — Juggernaut / Trickshot | Zac, Graves, Yorick, Pyke, Olaf | 63% |  |  |
 | 7 | A | Nidalee — Choreographer / Heartsteel | Leona, Garen, Alune, Ahri, KSante | 60% |  |  |
-| 8 | A | Jax — Bodyguard / EDM | Jax, Nasus, KSante, Seraphine Indie, Lillia | 56% |  |  |
+| 8 | A | Jax — Bodyguard / EDM | Jax, Nasus, KSante, Seraphine, Lillia | 56% |  |  |
 | 9 | A | Janna — Gu Feng / Prodigy | Janna, Wukong, Xayah, Lee Sin, Rell | 51% |  |  |
 | 10 | A | Lee Sin — Gu Feng / Manager | Wukong, Xayah, Janna, Leona, Lee Sin | 54% |  |  |
 | 11 | A | Zeri — EDM / Swiftstriker | Rell, Zeri, Vi, Galio, Jax | 55% |  |  |

@@ -81,7 +81,7 @@ Accord règle / KMeans top 4 (ARI) : **0.272**.
 |---|---|---|---|---|---|
 | S | Jax — Bodyguard / EDM | 345 | 2.18 | 89% (85%–92%) | reroll |
 | S | Rakan — Swiftstriker / Jazz | 135 | 2.47 | 92% (86%–95%) | fast9 |
-| S | Seraphine Indie — Hyperpop / Choreographer | 121 | 2.69 | 85% (78%–90%) | reroll |
+| S | Seraphine — Hyperpop / Choreographer | 121 | 2.69 | 85% (78%–90%) | reroll |
 | S | Vladimir — Classical / Jazz | 674 | 2.9 | 81% (78%–84%) | fast9 |
 | S | Alistar — R&B / Renegade | 221 | 3.03 | 81% (76%–86%) | fast9 |
 | S | Kayle — Jazz / Swiftstriker | 690 | 3.15 | 80% (77%–83%) | fast8 |
