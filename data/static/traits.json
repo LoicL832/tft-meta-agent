@@ -1,7 +1,7 @@
 [
  {
   "apiName": "DA_Akali_TrueDamage19_UniqueTrait",
-  "name": "Akali True Damage",
+  "name": "Freestyle",
   "unique": true,
   "breakpoints": [
    1
@@ -11,7 +11,7 @@
  },
  {
   "apiName": "DA_Alistar19_UniqueTrait",
-  "name": "Alistar",
+  "name": "Country",
   "unique": true,
   "breakpoints": [
    1
@@ -21,7 +21,7 @@
  },
  {
   "apiName": "DA_Amumu19_UniqueTrait",
-  "name": "Amumu",
+  "name": "Emo",
   "unique": true,
   "breakpoints": [
    1
@@ -43,7 +43,7 @@
  },
  {
   "apiName": "DA_BaronNashor19_UniqueTrait",
-  "name": "Baron Nashor",
+  "name": "One Monster Band",
   "unique": true,
   "breakpoints": [
    1
@@ -89,7 +89,7 @@
  },
  {
   "apiName": "DA_DemonVision19",
-  "name": "Demon Vision",
+  "name": "Rock",
   "unique": false,
   "breakpoints": [
    3,
@@ -102,7 +102,7 @@
  },
  {
   "apiName": "DA_DrMundo19_UniqueTrait",
-  "name": "Dr Mundo",
+  "name": "Record Mogul",
   "unique": true,
   "breakpoints": [
    1
@@ -145,7 +145,7 @@
  },
  {
   "apiName": "DA_Garen19_UniqueTrait",
-  "name": "Garen",
+  "name": "Synthwave",
   "unique": true,
   "breakpoints": [
    1
@@ -155,7 +155,7 @@
  },
  {
   "apiName": "DA_GlitterBomb19",
-  "name": "Glitter Bomb",
+  "name": "Hyperpop",
   "unique": false,
   "breakpoints": [
    2,
@@ -168,7 +168,7 @@
  },
  {
   "apiName": "DA_Gwen19_UniqueTrait",
-  "name": "Gwen",
+  "name": "Melodic Heart",
   "unique": true,
   "breakpoints": [
    1
@@ -191,7 +191,7 @@
  },
  {
   "apiName": "DA_Heavenscale19",
-  "name": "Heavenscale",
+  "name": "Gu Feng",
   "unique": false,
   "breakpoints": [
    2,
@@ -239,7 +239,7 @@
  },
  {
   "apiName": "DA_Janna19_UniqueTrait",
-  "name": "Janna",
+  "name": "Windblessed",
   "unique": true,
   "breakpoints": [
    1
@@ -273,7 +273,7 @@
  },
  {
   "apiName": "DA_KDA19",
-  "name": "KDA",
+  "name": "K/DA",
   "unique": false,
   "breakpoints": [
    3,
@@ -289,7 +289,7 @@
  },
  {
   "apiName": "DA_Malzahar19_UniqueTrait",
-  "name": "Malzahar",
+  "name": "Composer",
   "unique": true,
   "breakpoints": [
    1
@@ -311,7 +311,7 @@
  },
  {
   "apiName": "DA_MissFortune19_UniqueTrait",
-  "name": "Miss Fortune",
+  "name": "8-Bit",
   "unique": true,
   "breakpoints": [
    1
@@ -321,7 +321,7 @@
  },
  {
   "apiName": "DA_Mosher19",
-  "name": "Mosher",
+  "name": "Slayer",
   "unique": false,
   "breakpoints": [
    2,
@@ -333,7 +333,7 @@
  },
  {
   "apiName": "DA_Nidalee19_UniqueTrait",
-  "name": "Nidalee",
+  "name": "Mariachi",
   "unique": true,
   "breakpoints": [
    1
@@ -343,7 +343,7 @@
  },
  {
   "apiName": "DA_Nunu19_UniqueTrait",
-  "name": "Nunu",
+  "name": "Disco",
   "unique": true,
   "breakpoints": [
    1
@@ -353,7 +353,7 @@
  },
  {
   "apiName": "DA_OceanSong19",
-  "name": "Ocean Song",
+  "name": "Beach Pop",
   "unique": false,
   "breakpoints": [
    3,
@@ -390,7 +390,7 @@
  },
  {
   "apiName": "DA_Rakan19_UniqueTrait",
-  "name": "Rakan",
+  "name": "Boy Band",
   "unique": true,
   "breakpoints": [
    1
@@ -400,7 +400,7 @@
  },
  {
   "apiName": "DA_Rell19_UniqueTrait",
-  "name": "Rell",
+  "name": "Beat Master",
   "unique": true,
   "breakpoints": [
    1
@@ -423,7 +423,7 @@
  },
  {
   "apiName": "DA_RnB19",
-  "name": "Rn B",
+  "name": "R&B",
   "unique": false,
   "breakpoints": [
    1,
@@ -434,8 +434,8 @@
  },
  {
   "apiName": "DA_Seraphine19_IndieTrait",
-  "name": "Seraphine Indie Trait",
-  "unique": false,
+  "name": "Indie",
+  "unique": true,
   "breakpoints": [
    1
   ],
@@ -444,8 +444,8 @@
  },
  {
   "apiName": "DA_Seraphine19_RisingStarTrait",
-  "name": "Seraphine Rising Star Trait",
-  "unique": false,
+  "name": "Rising Star",
+  "unique": true,
   "breakpoints": [
    1
   ],
@@ -454,8 +454,8 @@
  },
  {
   "apiName": "DA_Seraphine19_SuperstarTrait",
-  "name": "Seraphine Superstar Trait",
-  "unique": false,
+  "name": "Superstar",
+  "unique": true,
   "breakpoints": [
    1
   ],
@@ -464,7 +464,7 @@
  },
  {
   "apiName": "DA_Sona19_UniqueTrait",
-  "name": "Sona",
+  "name": "Producer",
   "unique": true,
   "breakpoints": [
    1
@@ -487,7 +487,7 @@
  },
  {
   "apiName": "DA_Teemo19_UniqueTrait",
-  "name": "Teemo",
+  "name": "Hype Man",
   "unique": true,
   "breakpoints": [
    1
@@ -522,7 +522,7 @@
  },
  {
   "apiName": "DA_TwistedFate19_UniqueTrait",
-  "name": "Twisted Fate",
+  "name": "Tango",
   "unique": true,
   "breakpoints": [
    1
@@ -532,7 +532,7 @@
  },
  {
   "apiName": "DA_Virtuosos19",
-  "name": "Virtuosos",
+  "name": "Classical",
   "unique": false,
   "breakpoints": [
    2,
@@ -544,7 +544,7 @@
  },
  {
   "apiName": "DA_Zeri19_UniqueTrait",
-  "name": "Zeri",
+  "name": "Goth",
   "unique": true,
   "breakpoints": [
    1
