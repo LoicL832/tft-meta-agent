@@ -456,7 +456,8 @@
   "cost": 2,
   "traits": [
    "DA_Seraphine19_IndieTrait"
-  ]
+  ],
+  "name": "Seraphine"
  },
  "DA_Sett19": {
   "cost": 1,
