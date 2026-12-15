@@ -226,16 +226,42 @@ def _overlap(units: set[str], core: list[str]) -> float:
     return len(units & set(core)) / len(core) if core else 0.0
 
 
-def compos_meta_proches(profil: dict, k: int = 3, tier_min: str = "B") -> dict:
+STRATEGIES = ("reroll", "fast8", "fast9")
+
+
+def compos_meta_proches(profil: dict | None = None, k: int = 3, tier_min: str = "B",
+                        strategie: str | None = None, degats: str | None = None) -> dict:
     """Les k archétypes de la tier list les plus proches, parmi ceux de tier ≥ tier_min.
 
     Score = distance de style, moins un bonus pour les unités du noyau déjà présentes dans
     la compo (si le profil liste ses unités). Pour une compo d'un ancien set, aucune unité
     ne correspond et seul le style compte.
+
+    `strategie` et `degats` servent quand le joueur veut essayer autre chose que d'habitude :
+    seuls les archétypes qui les respectent sont gardés, la cible prend ces valeurs, et le
+    bonus des unités déjà jouées est retiré. Le reste du profil sert toujours au classement.
     """
+    profil = profil or {}
+    strategie = (strategie or "").strip().lower() or None
+    degats = (degats or "").strip().upper() or None
+    if strategie and strategie not in STRATEGIES:
+        return {"erreur": f"strategie inconnue : {strategie}", "valeurs": list(STRATEGIES)}
+    if degats and degats not in ("AD", "AP"):
+        return {"erreur": f"degats inconnus : {degats}", "valeurs": ["AD", "AP"]}
     tl = _tierlist()
     target = _vector(profil)
-    units = {a for a in (resolve_unit(u)[0] for u in profil.get("unites") or []) if a}
+    if strategie:
+        target["reroll"] = 1.0 if strategie == "reroll" else 0.0
+        target["fast9"] = 1.0 if strategie == "fast9" else 0.0
+    if degats:
+        target["carry_ap"] = 1.0 if degats == "AP" else 0.0
+    changement = bool(strategie or degats)
+    units = set() if changement else {
+        a for a in (resolve_unit(u)[0] for u in profil.get("unites") or []) if a}
+
+    def keep(a: dict) -> bool:
+        return ((not strategie or a["style"]["strategy"] == strategie)
+                and (not degats or a["style"]["carry_damage"] == degats))
 
     def score(a: dict) -> float:
         return style_distance(target, a["style"]["vector"]) - UNIT_OVERLAP_WEIGHT * _overlap(units, a["core_units"])
@@ -243,17 +269,20 @@ def compos_meta_proches(profil: dict, k: int = 3, tier_min: str = "B") -> dict:
     tier_min = (tier_min or "D").upper()[:1]
     allowed = TIER_ORDER[: TIER_ORDER.index(tier_min) + 1] if tier_min in TIER_ORDER else TIER_ORDER
     scored = sorted(
-        ((score(a), a) for a in tl["archetypes"] if a["tier"] in allowed),
+        ((score(a), a) for a in tl["archetypes"] if a["tier"] in allowed and keep(a)),
         key=lambda x: (x[0], x[1]["avg_placement"]),
     )
     return {
         "source": f"tier list maison, Set {tl['set']}, {tl['n_boards']} compos ({tl['period']})",
         "tiers_retenus": list(allowed),
+        "filtres": {k: v for k, v in (("strategie", strategie), ("degats", degats)) if v},
         "compos": [
             {**_archetype_summary(a), "distance_style": round(style_distance(target, a["style"]["vector"]), 3),
              "unites_du_noyau_deja_jouees": round(_overlap(units, a["core_units"]), 2)}
             for _, a in scored[: max(1, int(k))]
         ],
+        **({"note": "aucune compo de la tier list ne respecte ces filtres à ce tier : "
+                    "essaie un tier_min plus bas"} if not scored else {}),
     }
 
 
@@ -362,11 +391,17 @@ TOOL_SPECS = [
         "name": "compos_meta_proches",
         "description": "Les k compos de la tier list maison les plus proches d'un profil de style, avec leurs "
                        "statistiques (placement moyen, top 4, victoire). Passe le 'profil' renvoyé par "
-                       "style_compo ou style_joueur.",
-        "parameters": {"type": "object", "required": ["profil"], "properties": {
+                       "style_compo ou style_joueur. Si le joueur veut essayer un autre style que "
+                       "d'habitude, donne aussi 'strategie' et/ou 'degats' : seules les compos qui les "
+                       "respectent sont proposées.",
+        "parameters": {"type": "object", "properties": {
             "profil": {"type": "object", "description": "profil de style (champ 'profil' d'un autre outil)"},
             "k": {"type": "integer", "description": "nombre de compos (défaut 3)"},
-            "tier_min": {"type": "string", "description": "tier minimum S, A, B, C ou D (défaut B)"}}}}},
+            "tier_min": {"type": "string", "description": "tier minimum S, A, B, C ou D (défaut B)"},
+            "strategie": {"type": "string", "enum": list(STRATEGIES),
+                          "description": "stratégie voulue, seulement si le joueur veut changer de style"},
+            "degats": {"type": "string", "enum": ["AD", "AP"],
+                       "description": "type de dégâts du carry voulu, seulement si le joueur veut changer"}}}}},
 ]
 
 TOOLS = {"infos_unite": infos_unite, "style_compo": style_compo,
