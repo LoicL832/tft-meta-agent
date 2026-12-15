@@ -9,7 +9,7 @@ Features (section 7 du brief) :
   unités de coût ≤ 3 en 3 étoiles), sinon ``fast9`` (carry à 5 coûts ou au moins deux
   unités à 5 coûts) ou ``fast8``. Le niveau final n'est volontairement pas utilisé : un
   joueur éliminé tôt n'a pas pu monter, ce qui confondrait style et résultat ;
-- traits principaux actifs ; part de frontline ; niveau final ; coût moyen.
+- traits principaux actifs ; part de frontline (bruisers + tanks) ; niveau final ; coût moyen.
 """
 
 from __future__ import annotations
@@ -23,10 +23,11 @@ from pathlib import Path
 import pandas as pd
 
 from src.db import DEFAULT_DB, ROOT, connect
-from src.static_data import load_traits, load_units
+from src.static_data import FRONTLINE_ROLES, load_traits, load_units
 
 FEATURES_PATH = ROOT / "data" / "features.parquet"
 REROLL_MAX_COST = 3
+MAX_COST = 7  # Baron Nashor, Rakan, Smeech, Sona
 
 
 @dataclass
@@ -60,9 +61,9 @@ class Style:
             1.0 if self.strategy == "reroll" else 0.0,
             1.0 if self.strategy == "fast9" else 0.0,
             dmg,
-            self.carry_cost / 5,
+            self.carry_cost / MAX_COST,
             self.frontline_share,
-            self.avg_cost / 5,
+            self.avg_cost / MAX_COST,
             min(self.level, 10) / 10,
         ]
 
@@ -87,7 +88,7 @@ def compute_style(units: list[Unit], level: int, active_traits: list[tuple[str, 
     else:
         n_five = sum(u.cost >= 5 for u in shop_units)
         strategy = "fast9" if (carry and carry.cost >= 5) or n_five >= 2 else "fast8"
-    frontline = sum(u.role == "frontline" for u in shop_units)
+    frontline = sum(u.role in FRONTLINE_ROLES for u in shop_units)
     main = [t for t, _, _ in sorted(active_traits, key=lambda x: (-x[1], -x[2], x[0]))[:2]]
     return Style(
         strategy=strategy,
