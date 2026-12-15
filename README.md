@@ -2,7 +2,7 @@
 
 Agent LLM **local** qui identifie le style de jeu d'un joueur de Teamfight Tactics (reroll / fast 8, carry AP / AD…) et lui recommande la compo méta actuelle qui se joue de la même façon. Les recommandations s'appuient sur des statistiques réelles et sur les patch notes.
 
-> Projet en cours. État actuel : **collecte des données** (API Riot → SQLite).
+> Projet en cours : collecte, tier list, agent et démo sont en place ; l'évaluation et la documentation finale arrivent.
 
 ## Installation
 
@@ -47,6 +47,27 @@ SQLite dans `data/tft.db` (non versionné) :
 | `units` | unités de chaque compo : étoiles, rareté, objets |
 | `traits` | traits actifs de chaque compo |
 | `match_queue` | file d'attente de la collecte (reprise) |
+
+## Démo
+
+Prérequis : [Ollama](https://ollama.com) lancé, avec les modèles de l'agent et des embeddings.
+
+```bash
+ollama pull qwen3:30b-a3b-instruct-2507-q4_K_M
+ollama pull bge-m3
+.venv/bin/python -m src.rag build     # index des patch notes (data/patch_notes/*.md)
+.venv/bin/streamlit run app.py
+```
+
+On saisit un Riot ID (clé Riot nécessaire) ou une liste d'unités (`Annie*3, Zac, Taric`), et éventuellement une envie de changement (autre stratégie, autre type de carry). La page affiche le style détecté, les 3 compos recommandées avec leurs statistiques, puis l'explication de l'agent avec le résultat des contrôles (chiffres et citations).
+
+En ligne de commande :
+
+```bash
+.venv/bin/python -m src.agent "Je joue reroll Annie, quelle compo me conseilles-tu ?" -v
+```
+
+Le modèle se change avec la variable `TFT_AGENT_MODEL`. Les patch notes ne sont pas dans le dépôt (textes de Riot Games) : copie-les à la main depuis le site officiel dans `data/patch_notes/<patch>.md`.
 
 ## Tests
 
