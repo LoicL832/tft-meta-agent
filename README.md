@@ -59,7 +59,7 @@ ollama pull bge-m3
 .venv/bin/streamlit run app.py
 ```
 
-On saisit un Riot ID (clé Riot nécessaire) ou une liste d'unités (`Annie*3, Zac, Taric`), et éventuellement une envie de changement (autre stratégie, autre type de carry). La page affiche le style détecté, les 3 compos recommandées avec leurs statistiques, puis l'explication de l'agent avec le résultat des contrôles (chiffres et citations).
+La démo est un chat. On y écrit librement son Riot ID (clé Riot nécessaire), la compo qu'on joue d'habitude (`Annie*3, Zac, Taric`), une envie (« je veux essayer de l'AD ») ou une question sur le patch, et on peut enchaîner les questions. Sous chaque réponse, une ligne indique si les chiffres et les citations ont passé les contrôles ; le volet « Détails » montre les outils appelés, les compos proposées avec l'intervalle de confiance de leur top 4, et les passages des patch notes lus.
 
 En ligne de commande :
 

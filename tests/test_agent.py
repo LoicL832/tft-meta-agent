@@ -70,3 +70,23 @@ def test_run_requires_patch_check_after_recommending():
     res = agent.run("Quelle compo ?", chat)
     assert res.rewrites == 1 and "chercher_patch_notes" in chat.seen[2][-1]["content"]
     assert [c["name"] for c in res.tool_calls] == ["compos_meta_proches", "chercher_patch_notes"]
+
+
+def test_run_replays_history_and_keeps_its_sources():
+    first = agent.run("Combien coûte Jinx ?", ScriptedChat([
+        {"content": "", "tool_calls": [{"name": "infos_unite", "arguments": {"nom": "Jinx"}}]},
+        {"content": "Jinx coûte 4.", "tool_calls": []},
+    ]))
+    chat = ScriptedChat([{"content": "Comme dit plus haut, elle coûte 4 PO.", "tool_calls": []}])
+    res = agent.run("Et elle coûte combien déjà ?", chat, history=[first])
+    roles = [m["role"] for m in chat.seen[0]]
+    assert roles == ["system", "user", "assistant", "user"]
+    assert chat.seen[0][2]["content"] == "Jinx coûte 4."
+    assert res.ok and res.rewrites == 0          # le 4 vient d'un outil du tour précédent
+
+
+def test_small_numbers_are_checked_when_they_look_like_stats():
+    sources = ["Top 4 : 72 %"]
+    assert agent.unverified_numbers("Je te propose 3 compos, top 4 à 72 %.", sources) == []
+    assert agent.unverified_numbers("Annie : +10 % de dégâts.", sources) == [10]
+    assert agent.unverified_numbers("Victoire 9 %.", sources) == [9]

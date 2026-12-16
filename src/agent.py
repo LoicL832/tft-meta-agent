@@ -41,12 +41,18 @@ sans Riot ID ni unités, appelle-le directement avec ces filtres.
 3. Pour toute question sur un changement d'équilibrage, appelle chercher_patch_notes et recopie la \
 citation fournie en entier, entre parenthèses, mention du mi-patch comprise. Ne parle pas d'un \
 changement que les passages ne contiennent pas, et n'affirme jamais qu'il n'y a « aucun changement » \
-sans avoir appelé chercher_patch_notes.
+sans avoir appelé chercher_patch_notes. Un sujet sans passage renvoyé n'a pas changé : ne lui \
+attribue aucun changement.
 4. La tier list décrit le patch 19.1. Quand tu recommandes une compo, vérifie avec chercher_patch_notes \
 (unités du noyau et traits, patch 19.2) si elle a été modifiée depuis, et dis-le.
 5. Si les données manquent (joueur introuvable, unité inconnue, aucun passage), dis-le clairement.
-6. Réponds en français, de façon concise : style détecté, puis les compos recommandées avec leurs \
-statistiques, puis les changements de patch qui les concernent."""
+6. Réponds en français, comme dans une conversation, de façon concise (une quinzaine de lignes au plus). \
+Pour une recommandation : le style détecté en une phrase, puis pour chaque compo son nom, son tier, son \
+placement moyen, son top 4 et sa victoire sur une ligne, puis seulement les changements de patch de ses \
+unités et traits (pas les sujets inchangés). Ne recopie pas les champs techniques des outils (distance, \
+intervalle de confiance, part du noyau) : l'interface les affiche à part.
+7. C'est une conversation : appuie-toi sur les échanges précédents. Pour une question de suivi, ne rappelle \
+un outil que si l'information n'a pas déjà été obtenue."""
 
 NUMBER_RE = re.compile(r"(?<![\w.])\d+(?:[.,]\d+)?")
 CITATION_RE = re.compile(r"Patch \d+\.\d+(?: \(mi-patch du [^)]+\))? — [^()\n]+?— [^()\n*]+")
@@ -67,16 +73,34 @@ def numbers_in(text: str) -> set[float]:
 
 def allowed_numbers(sources: list[str]) -> set[float]:
     """Nombres autorisés : ceux des sources, plus leurs formes en pourcentage (0.919 -> 91.9, 92)."""
-    allowed = set(SMALL_INTS)
+    allowed: set[float] = set()
     for s in sources:
         for x in numbers_in(s):
             allowed |= {x, round(x * 100, 1), float(round(x * 100)), float(round(x)), round(x, 1)}
     return allowed
 
 
+STAT_CONTEXT_RE = re.compile(r"\s*%|\s*pour ?cent")
+
+
 def unverified_numbers(answer: str, sources: list[str]) -> list[float]:
+    """Nombres de la réponse absents des sources. Un petit entier (« 3 compos ») est toléré, sauf
+    s'il ressemble à une statistique : suivi de « % » ou précédé d'un signe (« +10 % »)."""
     allowed = allowed_numbers(sources)
-    return sorted(x for x in numbers_in(answer) if x not in allowed)
+    bad = set()
+    for m in NUMBER_RE.finditer(answer):
+        try:
+            x = round(float(m.group().replace(",", ".")), 4)
+        except ValueError:
+            continue
+        if x in allowed:
+            continue
+        stat_like = (STAT_CONTEXT_RE.match(answer, m.end())
+                     or answer[max(0, m.start() - 1):m.start()] in ("+", "-", "−"))
+        if x in SMALL_INTS and not stat_like:
+            continue
+        bad.add(x)
+    return sorted(bad)
 
 
 def unknown_citations(answer: str, citations: set[str]) -> list[str]:
@@ -110,8 +134,8 @@ def review(answer: str, sources: list[str], citations: set[str], tool_calls: lis
     if "compos_meta_proches" in called and "chercher_patch_notes" not in called[called.index("compos_meta_proches"):]:
         problems.append("tu recommandes des compos sans avoir vérifié les patch notes : appelle chercher_patch_notes "
                         f"avec unites={json.dumps(_subjects_to_check(tool_calls), ensure_ascii=False)}")
-    hint = ("Corrige ta réponse : " + " ; ".join(problems) + ". Puis réécris ta réponse COMPLÈTE (style, compos "
-            "recommandées avec leurs statistiques, changements de patch), en recopiant uniquement les chiffres "
+    hint = ("Corrige ta réponse : " + " ; ".join(problems) + ". Puis réécris ta réponse COMPLÈTE (toutes ses "
+            "parties, pas seulement la correction), en recopiant uniquement les chiffres "
             "et citations des outils.") if problems else None
     return bad_nums, bad_cits, hint
 
@@ -143,6 +167,8 @@ class AgentResult:
     bad_citations: list[str] = field(default_factory=list)
     rewrites: int = 0
     seconds: float = 0.0
+    sources: list[str] = field(default_factory=list)      # textes qui justifient les chiffres
+    citations: set[str] = field(default_factory=set)       # citations des passages renvoyés
 
     @property
     def ok(self) -> bool:
@@ -150,16 +176,29 @@ class AgentResult:
 
 
 def run(question: str, chat: ChatFn | None = None, max_steps: int = MAX_STEPS, verbose: bool = False,
-        on_event: Callable[[str, dict], None] | None = None) -> AgentResult:
+        on_event: Callable[[str, dict], None] | None = None,
+        history: list[AgentResult] | None = None) -> AgentResult:
     """Boucle de l'agent. on_event(type, données) est appelé à chaque étape (« tool_start »,
-    « tool_end », « rewrite »), pour un affichage en direct (démo Streamlit)."""
+    « tool_end », « rewrite »), pour un affichage en direct (démo Streamlit).
+
+    history : tours précédents de la conversation. Leurs questions et réponses sont rejouées
+    au modèle, et leurs résultats d'outils restent des sources valides pour les chiffres et
+    les citations (on peut reparler d'une compo sans rappeler l'outil).
+    """
     emit = on_event or (lambda kind, data: None)
     chat = chat or ollama_chat()
     t0 = time.time()
-    messages = [{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": question}]
+    history = history or []
+    messages = [{"role": "system", "content": SYSTEM_PROMPT}]
+    for turn in history:
+        messages += [{"role": "user", "content": turn.question}, {"role": "assistant", "content": turn.answer}]
+    messages.append({"role": "user", "content": question})
     res = AgentResult(question, "")
     sources = [SYSTEM_PROMPT, question]  # « patch 19.1 », « Set 19 » viennent du prompt
     citations: set[str] = set()
+    for turn in history:
+        sources += turn.sources
+        citations |= turn.citations
     answer = ""
     for _ in range(max_steps):
         reply = chat(messages)
@@ -192,6 +231,7 @@ def run(question: str, chat: ChatFn | None = None, max_steps: int = MAX_STEPS, v
     else:
         answer = answer or "Je n'ai pas pu terminer l'analyse (trop d'étapes)."
     res.answer, res.seconds = answer, round(time.time() - t0, 1)
+    res.sources, res.citations = sources, citations
     return res
 
 
