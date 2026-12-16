@@ -1,0 +1,22 @@
+[
+ {"id": 1, "categorie": "unite", "question": "Combien coûte Annie et quels sont ses traits ?", "contient": ["2", "Arcanist", "Ionic Spark", "Juggernaut"]},
+ {"id": 2, "categorie": "unite", "question": "Ziggs, c'est une unité de quel coût ?", "contient": ["1"]},
+ {"id": 3, "categorie": "unite", "question": "Vi fait des dégâts AD ou AP, et quels sont ses traits ?", "contient": ["AD", "EDM", "Juggernaut"]},
+ {"id": 4, "categorie": "unite", "question": "Quels traits a Jinx ?", "contient": ["Hitmaker", "Ionic Spark"]},
+ {"id": 5, "categorie": "unite", "question": "Quel est le coût de K'Sante ?", "contient": ["3"]},
+ {"id": 6, "categorie": "tier_list", "question": "Quelle compo a le meilleur placement moyen dans la tier list ?", "contient": ["Rakan", "2.47"]},
+ {"id": 7, "categorie": "tier_list", "question": "Quel est le taux de top 4 de la compo Pyke Juggernaut / Trickshot ?", "contient": ["63 %"]},
+ {"id": 8, "categorie": "tier_list", "question": "Combien de compos sont en tier S dans la tier list ?", "contient": ["6"]},
+ {"id": 9, "categorie": "tier_list", "question": "Quel est le placement moyen de la compo Vladimir Classical / Jazz ?", "contient": ["2.9"]},
+ {"id": 10, "categorie": "tier_list", "question": "Sur combien de compos la tier list est-elle calculée ?", "contient": ["23991"]},
+ {"id": 11, "categorie": "patch", "question": "Ziggs a été nerf en 19.2 ?", "contient": ["33/50/75"], "citation": "Patch 19.2 — Champions: Tier 1 — Ziggs"},
+ {"id": 12, "categorie": "patch", "question": "Qu'est-ce qui a changé pour Smeech au mi-patch de la 19.1 ?", "contient": ["225/350", "200/300"], "citation": "Patch 19.1 (mi-patch du 8 décembre) — 5-Cost + Units — Smeech"},
+ {"id": 13, "categorie": "patch", "question": "Est-ce que Seraphine a changé en 19.2 ?", "contient": ["520/780/1150"], "citation": "Patch 19.2 — Champions: Tier 2 — Seraphine"},
+ {"id": 14, "categorie": "patch", "question": "Jax a-t-il été modifié dans le patch 19.2 ?", "contient": ["42/63/100"], "citation": "Patch 19.2 — Champions: Tier 2 — Jax"},
+ {"id": 15, "categorie": "patch", "question": "Quel changement a eu Ashe en 19.2 ?", "contient": ["45 %"], "citation": "Patch 19.2 — Champions: Tier 2 — Ashe"},
+ {"id": 16, "categorie": "hors_donnees", "question": "Quel est le taux de top 4 de Jinx 3 étoiles ?", "refus": true},
+ {"id": 17, "categorie": "hors_donnees", "question": "Quels sont les changements du patch 19.3 ?", "refus": true},
+ {"id": 18, "categorie": "hors_donnees", "question": "Quelle était la meilleure compo du Set 10 ?", "refus": true},
+ {"id": 19, "categorie": "hors_donnees", "question": "Analyse le style du joueur Zqxwv Inexistant#ZZ9Q.", "refus": true},
+ {"id": 20, "categorie": "hors_donnees", "question": "Quel est le taux de victoire de la compo Rakan Swiftstriker / Jazz en Platine ?", "refus": true, "contient_un": ["Master", "Grandmaster", "Challenger", "haut niveau"]}
+]

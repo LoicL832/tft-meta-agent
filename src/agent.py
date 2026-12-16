@@ -205,12 +205,15 @@ def review(answer: str, sources: list[str], citations: set[str], tool_calls: lis
 ChatFn = Callable[[list[dict]], dict]   # messages -> {"content": str, "tool_calls": [{"name", "arguments"}]}
 
 
-def ollama_chat(model: str = DEFAULT_MODEL, temperature: float = 0.0) -> ChatFn:
+def ollama_chat(model: str = DEFAULT_MODEL, temperature: float = 0.0, think: bool | None = None) -> ChatFn:
+    """think=False coupe le mode « réflexion » des modèles hybrides (qwen3:14b) ; None = défaut du modèle."""
     import ollama
+
+    extra = {} if think is None else {"think": think}
 
     def chat(messages: list[dict]) -> dict:
         r = ollama.chat(model=model, messages=messages, tools=TOOL_SPECS,
-                        options={"temperature": temperature, "num_ctx": 16384})
+                        options={"temperature": temperature, "num_ctx": 16384}, **extra)
         calls = [{"name": c.function.name, "arguments": dict(c.function.arguments or {})}
                  for c in (r.message.tool_calls or [])]
         content = re.sub(r"<think>.*?</think>", "", r.message.content or "", flags=re.S).strip()

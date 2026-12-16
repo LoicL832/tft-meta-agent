@@ -118,3 +118,15 @@ def test_patch_changes_without_patch_notes_are_sent_back():
     assert hint and "sans avoir consulté les patch notes" in hint
     *_, hint = agent.review("Seraphine est un bon carry.", [], set(), [])
     assert hint is None
+
+
+def test_eval_scoring():
+    from src.eval_agent import normalize, score
+    q = {"contient": ["2.47", "63 %"], "citation": "Patch 19.2 — Champions: Tier 1 — Ziggs"}
+    ok = agent.AgentResult("q", "Rakan : 2,47 de moyenne, 63% de top 4 (Patch 19.2 — Champions: Tier 1 — Ziggs)")
+    assert score(q, ok)["correct"]
+    assert not score(q, agent.AgentResult("q", "Rakan : 2,47 et 63 %"))["correct"]  # citation absente
+    assert normalize("23 991 compos") == "23991 compos"
+    refus = {"refus": True}
+    assert score(refus, agent.AgentResult("q", "Je n'ai pas de données sur le Set 10."))["correct"]
+    assert not score(refus, agent.AgentResult("q", "La meilleure compo était Jinx."))["correct"]
