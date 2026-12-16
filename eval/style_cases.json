@@ -1,0 +1,416 @@
+[
+ {
+  "id": 1,
+  "match_id": "EUW1_8073719462",
+  "placement": 2,
+  "niveau": 9,
+  "unites": [
+   "Jax*3 [Titan's Resolve, Bloodthirster, Spear of Shojin]",
+   "KSante*2 [Titan's Resolve, Dragon's Claw, Gargoyle Stoneplate]",
+   "Kennen*2",
+   "Leona*1",
+   "Lillia*2",
+   "Nasus*3 [Crownguard, Warmog's Armor, Ionic Spark]",
+   "Rell*1",
+   "Seraphine*3 [Blighting Jewel, Spear of Shojin, Morellonomicon]",
+   "Vi*1",
+   "Ziggs*2 [Tactician's Cape]"
+  ],
+  "annotation": {
+   "strategie": "",
+   "degats": ""
+  }
+ },
+ {
+  "id": 2,
+  "match_id": "EUW1_8076031949",
+  "placement": 2,
+  "niveau": 9,
+  "unites": [
+   "Alune*2",
+   "Dr Mundo*2 [Protector's Vow]",
+   "Janna*2 [Spear of Shojin, Red Buff, Guinsoo's Rageblade]",
+   "KSante*2",
+   "Lee Sin*1 [Sterak's Gage, Bloodthirster, Heavenscale Heavenly Prayer]",
+   "Leona*2 [Evenshroud]",
+   "Miss Fortune*1",
+   "Wukong*2 [Gargoyle Stoneplate, Spirit Visage, Spirit Visage]",
+   "Xayah*2 [Spear of Shojin, Infinity Edge, Deathblade]"
+  ],
+  "annotation": {
+   "strategie": "",
+   "degats": ""
+  }
+ },
+ {
+  "id": 3,
+  "match_id": "EUW1_8073182581",
+  "placement": 3,
+  "niveau": 9,
+  "unites": [
+   "Annie*2",
+   "Braum*2 [Ionic Spark, Frontman Emblem]",
+   "Galio*2",
+   "Jinx*2 [Guinsoo's Rageblade, Last Whisper, Demon Vision Emblem]",
+   "Lucian*1",
+   "Mel*1",
+   "Nunu*2 [Bloodthirster, Sterak's Gage]",
+   "Shyvana*2 [Gargoyle Stoneplate, Warmog's Armor, Steadfast Heart]",
+   "Yuumi*2 [Jeweled Gauntlet, Striker's Flail, Spear of Shojin]"
+  ],
+  "annotation": {
+   "strategie": "",
+   "degats": ""
+  }
+ },
+ {
+  "id": 4,
+  "match_id": "EUW1_8074436597",
+  "placement": 3,
+  "niveau": 9,
+  "unites": [
+   "Garen*2 [Sterak's Gage, Gargoyle Stoneplate, Bramble Vest]",
+   "Kobuko*3 [Ionic Spark, Gargoyle Stoneplate, Gargoyle Stoneplate]",
+   "Lulu*3",
+   "Nidalee*1",
+   "Seraphine*3 [Giant Slayer, Rabadon's Deathcap, Spear of Shojin]",
+   "Swain*2 [Chain Vest]",
+   "Teemo*1 [Morellonomicon, Adaptive Helm, Void Staff]",
+   "Tristana*3",
+   "Ziggs*3"
+  ],
+  "annotation": {
+   "strategie": "",
+   "degats": ""
+  }
+ },
+ {
+  "id": 5,
+  "match_id": "EUW1_8073137601",
+  "placement": 3,
+  "niveau": 8,
+  "unites": [
+   "Alistar*2 [Warmog's Armor, Protector's Vow, Crownguard]",
+   "Aurora*2 [Jeweled Gauntlet (radiant), Spear of Shojin, Striker's Flail]",
+   "Bard*2",
+   "Galio*2 [Titan's Resolve, Gargoyle Stoneplate, Sunfire Cape]",
+   "Locke*2 [Jeweled Gauntlet, Rabadon's Deathcap, Edge of Night]",
+   "Mel*2",
+   "Pyke*1 [Thief's Gloves, Giant Slayer, Kraken's Fury]",
+   "Swain*2 [Chain Vest]"
+  ],
+  "annotation": {
+   "strategie": "",
+   "degats": ""
+  }
+ },
+ {
+  "id": 6,
+  "match_id": "EUW1_8073800474",
+  "placement": 4,
+  "niveau": 7,
+  "unites": [
+   "Aurora*1 [Archangel's Staff, Morellonomicon, Spear of Shojin]",
+   "Ekko*2 [Renegade Emblem, Sunfire Cape]",
+   "Evelynn*3 [Hand Of Justice, Quicksilver, Rabadon's Deathcap]",
+   "Gragas*3 [Evenshroud, Gargoyle Stoneplate, Spirit Visage]",
+   "Graves*2 [Thief's Gloves, Evenshroud, Spirit Visage]",
+   "Kennen*2",
+   "Qiyana*3 [Fishbones, Hand Of Justice, Edge of Night]"
+  ],
+  "annotation": {
+   "strategie": "",
+   "degats": ""
+  }
+ },
+ {
+  "id": 7,
+  "match_id": "EUW1_8075051239",
+  "placement": 1,
+  "niveau": 8,
+  "unites": [
+   "Braum*3 [Warmog's Armor, Gargoyle Stoneplate, Protector's Vow]",
+   "Draven*3 [Last Whisper, Deathblade, Striker's Flail]",
+   "Illaoi*3 [Sunfire Cape, Negatron Cloak, Titan's Resolve]",
+   "Kaisa*3 [Guinsoo's Rageblade, Kraken's Fury, Gambler's Blade]",
+   "Olaf*2",
+   "Samira*1",
+   "Swain*2",
+   "Vayne*2"
+  ],
+  "annotation": {
+   "strategie": "",
+   "degats": ""
+  }
+ },
+ {
+  "id": 8,
+  "match_id": "EUW1_8069623764",
+  "placement": 3,
+  "niveau": 9,
+  "unites": [
+   "Annie*2",
+   "Braum*2 [Tear Of The Goddess]",
+   "Galio*2",
+   "Jinx*2 [Red Buff, Kraken's Fury, Infinity Edge]",
+   "Lucian*1",
+   "Mel*2",
+   "Shyvana*2 [Spirit Visage, Evenshroud, Gargoyle Stoneplate]",
+   "Smeech*1 [Quicksilver, Heartsteel Emblem, Bloodthirster]",
+   "Yuumi*2 [Thief's Gloves, Blue Buff, Kraken's Fury]"
+  ],
+  "annotation": {
+   "strategie": "",
+   "degats": ""
+  }
+ },
+ {
+  "id": 9,
+  "match_id": "EUW1_8075953432",
+  "placement": 3,
+  "niveau": 9,
+  "unites": [
+   "Annie*2",
+   "Braum*2",
+   "Galio*2",
+   "Jinx*2 [Kraken's Fury, Kraken's Fury, Infinity Edge]",
+   "Lucian*2",
+   "Mel*2 [Last Whisper]",
+   "Shyvana*2 [Gargoyle Stoneplate, Spirit Visage, Sunfire Cape]",
+   "Smeech*1",
+   "Yuumi*2 [Void Staff, Spear of Shojin, Jeweled Gauntlet]"
+  ],
+  "annotation": {
+   "strategie": "",
+   "degats": ""
+  }
+ },
+ {
+  "id": 10,
+  "match_id": "EUW1_8074992529",
+  "placement": 1,
+  "niveau": 8,
+  "unites": [
+   "Akali KDA*1 [Red Buff, Void Staff, Sterak's Gage]",
+   "Ekko*2",
+   "Evelynn*3 [Edge of Night, Giant Slayer, Rabadon's Deathcap]",
+   "Gragas*3 [Gargoyle Stoneplate, Crownguard, Warmog's Armor]",
+   "KSante*2",
+   "Lillia*3 [Thief's Gloves, Sterak's Gage, Bloodthirster]",
+   "Neeko*3 [Blue Buff]",
+   "Seraphine*3 [KDA Emblem, Rabadon's Deathcap, Spear of Shojin]"
+  ],
+  "annotation": {
+   "strategie": "",
+   "degats": ""
+  }
+ },
+ {
+  "id": 11,
+  "match_id": "EUW1_8074551188",
+  "placement": 4,
+  "niveau": 8,
+  "unites": [
+   "Braum*3 [Crownguard, Protector's Vow, Spirit Visage]",
+   "Draven*3 [Blue Buff, Infinity Edge, Deathblade (radiant)]",
+   "Illaoi*2 [Thief's Gloves, Titan's Resolve, Spirit Visage]",
+   "Kaisa*3 [Guinsoo's Rageblade, Kraken's Fury, Last Whisper]",
+   "Olaf*2",
+   "Swain*3 [Ill Beats Emblem]",
+   "Twisted Fate*1 [Blue Buff]",
+   "Vayne*1"
+  ],
+  "annotation": {
+   "strategie": "",
+   "degats": ""
+  }
+ },
+ {
+  "id": 12,
+  "match_id": "EUW1_8072749926",
+  "placement": 1,
+  "niveau": 10,
+  "unites": [
+   "Bard*2",
+   "Dr Mundo*2 [Spirit Visage, Crownguard, Spirit Visage]",
+   "Galio*1",
+   "Jax*2",
+   "Leona*2 [Negatron Cloak]",
+   "Nunu*2 [Thief's Gloves, Crownguard, Guinsoo's Rageblade]",
+   "Rell*2",
+   "Smeech*2 [Kraken's Fury, Frontman Emblem, Bloodthirster]",
+   "Vi*2 [Morellonomicon, Mosher Emblem]",
+   "Zeri*2 [Spear of Shojin, Last Whisper, Infinity Edge]"
+  ],
+  "annotation": {
+   "strategie": "",
+   "degats": ""
+  }
+ },
+ {
+  "id": 13,
+  "match_id": "EUW1_8076160469",
+  "placement": 4,
+  "niveau": 8,
+  "unites": [
+   "Akali True Damage*1 [Hand Of Justice, Giant Slayer, Bloodthirster]",
+   "Amumu*3 [Gargoyle Stoneplate, Crownguard, Protector's Vow]",
+   "Ekko*2 [Sunfire Cape, Giant's Belt]",
+   "Miss Fortune*1",
+   "Qiyana*2",
+   "Senna*3 [Last Whisper, Infinity Edge, Blue Buff (radiant)]",
+   "Yasuo*2 [Thief's Gloves, Infinity Edge, Red Buff]",
+   "Yone*2"
+  ],
+  "annotation": {
+   "strategie": "",
+   "degats": ""
+  }
+ },
+ {
+  "id": 14,
+  "match_id": "EUW1_8071958113",
+  "placement": 3,
+  "niveau": 10,
+  "unites": [
+   "Gnar*2",
+   "Graves*2 [Deathblade, Last Whisper, Striker's Flail]",
+   "Olaf*2",
+   "Pyke*1 [Thief's Gloves, Crownguard, Gargoyle Stoneplate]",
+   "Samira*1",
+   "Taric*2",
+   "Twisted Fate*1",
+   "Vayne*2 [Guinsoo's Rageblade, Infinity Edge, Striker's Flail]",
+   "Yorick*2 [Sunfire Cape, Dragon's Claw, Evenshroud]",
+   "Zac*2 [Warmog's Armor, Gargoyle Stoneplate, Spirit Visage]"
+  ],
+  "annotation": {
+   "strategie": "",
+   "degats": ""
+  }
+ },
+ {
+  "id": 15,
+  "match_id": "EUW1_8072510318",
+  "placement": 1,
+  "niveau": 9,
+  "unites": [
+   "Alistar*2 [Thief's Gloves, Adaptive Helm, Striker's Flail]",
+   "Aurora*2 [Arcanist Emblem, Blue Buff, Rabadon's Deathcap]",
+   "Bard*2 [Void Staff]",
+   "Galio*2",
+   "Locke*2 [Thief's Gloves, Warmog's Armor, Bramble Vest]",
+   "Mel*2 [Void Staff, Morellonomicon, Jeweled Gauntlet]",
+   "Pyke*2 [Hand Of Justice, Hand Of Justice, Edge of Night]",
+   "Swain*2",
+   "Vladimir*1 [Adaptive Helm, Adaptive Helm, Rabadon's Deathcap]"
+  ],
+  "annotation": {
+   "strategie": "",
+   "degats": ""
+  }
+ },
+ {
+  "id": 16,
+  "match_id": "EUW1_8073959289",
+  "placement": 3,
+  "niveau": 9,
+  "unites": [
+   "Gnar*2",
+   "Graves*2 [Sterak's Gage, Last Whisper, Striker's Flail]",
+   "Olaf*2",
+   "Pyke*1",
+   "Taric*2",
+   "Twisted Fate*2 [Guinsoo's Rageblade, Needlessly Large Rod, Jeweled Gauntlet]",
+   "Vayne*2 [Guinsoo's Rageblade, Deathblade, Kraken's Fury]",
+   "Yorick*2",
+   "Zac*2 [Gargoyle Stoneplate, Protector's Vow, Ionic Spark]"
+  ],
+  "annotation": {
+   "strategie": "",
+   "degats": ""
+  }
+ },
+ {
+  "id": 17,
+  "match_id": "EUW1_8073621433",
+  "placement": 3,
+  "niveau": 8,
+  "unites": [
+   "Galio*2 [Gargoyle Stoneplate, Titan's Resolve]",
+   "Jhin*2 [Infinity Edge, Deathblade, Last Whisper]",
+   "KSante*2",
+   "Lucian*2",
+   "Mel*2 [Red Buff, Void Staff, Spear of Shojin]",
+   "Nasus*2",
+   "Thresh*2 [Gargoyle Stoneplate (radiant), Crownguard, Spirit Visage]",
+   "Vladimir*1 [Blue Buff, Spear of Shojin, Rabadon's Deathcap]"
+  ],
+  "annotation": {
+   "strategie": "",
+   "degats": ""
+  }
+ },
+ {
+  "id": 18,
+  "match_id": "EUW1_8074136152",
+  "placement": 4,
+  "niveau": 8,
+  "unites": [
+   "Alistar*2 [Warmog's Armor, Protector's Vow, Spirit Visage]",
+   "Aurora*2 [Nashor's Tooth (radiant), Spear of Shojin, Jeweled Gauntlet]",
+   "Bard*2",
+   "Galio*2",
+   "Locke*2 [Nashor's Tooth, Jeweled Gauntlet, Void Staff]",
+   "Mel*2 [Morellonomicon]",
+   "Pyke*1",
+   "Swain*2"
+  ],
+  "annotation": {
+   "strategie": "",
+   "degats": ""
+  }
+ },
+ {
+  "id": 19,
+  "match_id": "EUW1_8074058176",
+  "placement": 1,
+  "niveau": 9,
+  "unites": [
+   "Akali True Damage*1 [Renegade Emblem]",
+   "Aurora*2 [Archangel's Staff, Void Staff, Spear of Shojin]",
+   "Ekko*2",
+   "Evelynn*3 [Bloodthirster, Hand Of Justice, Striker's Flail]",
+   "Gragas*3 [Warmog's Armor, Warmog's Armor, Gargoyle Stoneplate]",
+   "Graves*1 [Emblem CHANGEME]",
+   "KSante*1",
+   "Lillia*1",
+   "Qiyana*3 [Hand Of Justice, Edge of Night, Last Whisper]"
+  ],
+  "annotation": {
+   "strategie": "",
+   "degats": ""
+  }
+ },
+ {
+  "id": 20,
+  "match_id": "EUW1_8073835258",
+  "placement": 3,
+  "niveau": 9,
+  "unites": [
+   "Galio*2",
+   "Jhin*2 [Hitmaker Emblem, Gold Collector, Infinity Edge]",
+   "KSante*2 [Evenshroud]",
+   "Lucian*1",
+   "Mel*2 [Guinsoo's Rageblade]",
+   "Nasus*2",
+   "Smeech*1",
+   "Thresh*2 [Spirit Visage, Gargoyle Stoneplate, Spirit Visage]",
+   "Vladimir*1 [Red Buff, Striker's Flail, Jeweled Gauntlet]"
+  ],
+  "annotation": {
+   "strategie": "",
+   "degats": ""
+  }
+ }
+]
