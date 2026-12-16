@@ -61,6 +61,8 @@ def check_line(res: agent.AgentResult) -> str:
         issues.append("nombres absents des données : " + ", ".join(agent._fmt(x) for x in res.unverified))
     if res.bad_citations:
         issues.append("citations introuvables : " + " ; ".join(res.bad_citations))
+    if res.false_no_change:
+        issues.append("« aucun changement » contredit par les patch notes : " + ", ".join(res.false_no_change))
     return "⚠️ À vérifier — " + " · ".join(issues) + " · " + " · ".join(parts)
 
 

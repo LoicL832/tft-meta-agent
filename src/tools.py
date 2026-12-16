@@ -22,7 +22,7 @@ from statistics import mean
 from typing import Any
 from urllib.parse import quote
 
-from src.db import DEFAULT_DB, connect, load_raw
+from src.db import DEFAULT_DB, ROOT, connect, load_raw
 from src.features import VECTOR_NAMES, Unit, compute_style
 from src.static_data import load_traits, load_units
 from src.tierlist import TIERLIST_PATH
@@ -52,6 +52,43 @@ def _traits() -> dict[str, dict]:
 @lru_cache(maxsize=1)
 def _tierlist() -> dict:
     return json.loads(TIERLIST_PATH.read_text())
+
+
+PATCHES_PATH = ROOT / "data" / "patches.json"
+
+
+@lru_cache(maxsize=1)
+def _patch_starts() -> tuple[tuple[str, str], ...]:
+    """((date ISO de sortie, patch), ...) triés ; vide si data/patches.json manque."""
+    if not PATCHES_PATH.exists():
+        return ()
+    return tuple(sorted((d, p) for p, d in json.loads(PATCHES_PATH.read_text()).items()))
+
+
+def patch_at(day: str) -> str | None:
+    """Patch en ligne à une date ISO (AAAA-MM-JJ)."""
+    cur = None
+    for start, patch in _patch_starts():
+        if start <= day[:10]:
+            cur = patch
+    return cur
+
+
+def patch_context(today: str | None = None) -> dict:
+    """Patch actuel, patch des données de la tier list et patchs sortis depuis."""
+    from datetime import date
+
+    today = today or date.today().isoformat()
+    cur = patch_at(today)
+    m = re.search(r"(\d{2})/(\d{2})/(\d{4})\s*$", _tierlist().get("period", ""))
+    tl = patch_at(f"{m[3]}-{m[2]}-{m[1]}") if m else None
+    depuis = next((d for d, p in _patch_starts() if p == cur), None)
+    after = [p for d, p in _patch_starts() if tl and cur and _patch_key(tl) < _patch_key(p) <= _patch_key(cur)]
+    return {"patch_actuel": cur, "depuis": depuis, "patch_tier_list": tl, "patchs_depuis_tier_list": after}
+
+
+def _patch_key(p: str) -> tuple[int, ...]:
+    return tuple(int(x) for x in p.split("."))
 
 
 def _norm(s: str) -> str:
@@ -301,10 +338,20 @@ def style_from_participant(p: dict) -> tuple[Any, list[str]]:
     return compute_style(units, p.get("level", 0), traits), apis
 
 
-def _account(client, riot_id: str) -> dict | None:
-    name, _, tag = riot_id.partition("#")
-    if not name or not tag:
+DEFAULT_TAG = "EUW"
+
+
+def parse_riot_id(riot_id: str) -> tuple[str, str, bool]:
+    """(pseudo, tag, tag_ajouté). Sans #TAG, on suppose #EUW (serveur de la base)."""
+    name, _, tag = riot_id.strip().partition("#")
+    name, tag = name.strip(), tag.strip()
+    if not name:
         raise ValueError("Riot ID attendu au format Pseudo#TAG")
+    return name, tag or DEFAULT_TAG, not tag
+
+
+def _account(client, riot_id: str) -> dict | None:
+    name, tag, _ = parse_riot_id(riot_id)
     return client._get(client.region, f"/riot/account/v1/accounts/by-riot-id/{quote(name)}/{quote(tag)}",
                        "account-by-riot-id")
 
@@ -320,9 +367,11 @@ def style_joueur(riot_id: str, n_parties: int = 20, client=None, db=DEFAULT_DB) 
         from src.riot_client import RiotClient
         client = RiotClient()
     try:
+        name, tag, tag_added = parse_riot_id(riot_id)
         acc = _account(client, riot_id)
         if not acc:
-            return {"erreur": f"joueur introuvable : {riot_id}"}
+            return {"erreur": f"joueur introuvable : {name}#{tag}"
+                    + (f" (tag #{tag} ajouté par défaut : demande au joueur son tag exact)" if tag_added else "")}
         puuid = acc["puuid"]
         conn = connect(db)
         games = []
@@ -341,7 +390,8 @@ def style_joueur(riot_id: str, n_parties: int = 20, client=None, db=DEFAULT_DB) 
     if not games:
         return {"erreur": "aucune partie classée récente pour ce joueur"}
 
-    styles = [(style_from_participant(p)[0], p) for p, _ in games]
+    parsed = [style_from_participant(p) for p, _ in games]
+    styles = [(st, p) for (st, _), (p, _) in zip(parsed, games)]
     strat = Counter(s.strategy for s, _ in styles)
     dmg = Counter(s.carry_damage for s, _ in styles)
     carries = Counter(unit_name(s.carry) for s, _ in styles if s.carry)
@@ -363,7 +413,42 @@ def style_joueur(riot_id: str, n_parties: int = 20, client=None, db=DEFAULT_DB) 
         "placement_moyen": round(mean(p["placement"] for _, p in styles), 2),
         "top4": f"{round(100 * sum(p['placement'] <= 4 for _, p in styles) / n)} %",
         "sets": sorted({info.get("tft_set_number") for _, info in games}),
+        "parties_par_patch": dict(Counter(_game_patch(info) for _, info in games).most_common()),
+        "compos_jouees": played_archetypes([set(apis) for _, apis in parsed], [p["placement"] for p, _ in games]),
     }
+
+
+def _game_patch(info: dict) -> str:
+    from datetime import datetime, timezone
+
+    ts = info.get("game_datetime")
+    day = datetime.fromtimestamp(ts / 1000, timezone.utc).date().isoformat() if ts else ""
+    return patch_at(day) or "inconnu"
+
+
+MIN_ARCHETYPE_OVERLAP = 0.5  # part du noyau à avoir sur le plateau pour rattacher une partie à un archétype
+
+
+def played_archetypes(boards: list[set[str]], placements: list[int], k: int = 3) -> list[dict]:
+    """Archétypes de la tier list les plus joués par un joueur, avec ses résultats dessus."""
+    by_arch: dict[str, list[int]] = {}
+    archs = {a["id"]: a for a in _tierlist()["archetypes"]}
+    for units, place in zip(boards, placements):
+        best = max(archs.values(), key=lambda a: _overlap(units, a["core_units"]), default=None)
+        if best and _overlap(units, best["core_units"]) >= MIN_ARCHETYPE_OVERLAP:
+            by_arch.setdefault(best["id"], []).append(place)
+    out = []
+    for aid, places in sorted(by_arch.items(), key=lambda kv: -len(kv[1]))[:k]:
+        a = archs[aid]
+        summ = _archetype_summary(a)
+        out.append({
+            "compo": summ["compo"], "tier": summ["tier"], "strategie": summ["strategie"],
+            "carry_degats": summ["carry_degats"], "noyau": summ["noyau"],
+            "stats_de_l_archetype": {k2: summ[k2] for k2 in ("placement_moyen", "top4", "victoire", "nb_compos")},
+            "resultats_du_joueur": {"parties": len(places), "placement_moyen": round(mean(places), 2),
+                                    "top4": f"{round(100 * sum(x <= 4 for x in places) / len(places))} %"},
+        })
+    return out
 
 
 # --- patch notes (RAG) ------------------------------------------------------
@@ -397,9 +482,9 @@ TOOL_SPECS = [
             "niveau": {"type": "integer", "description": "niveau du joueur, si connu"}}}}},
     {"type": "function", "function": {
         "name": "style_joueur",
-        "description": "Style dominant d'un joueur sur ses dernières parties classées, à partir de son Riot ID.",
+        "description": "Style dominant d'un joueur sur ses dernières parties classées, à partir de son Riot ID. Renvoie aussi les compos de la tier list qu'il a le plus jouées (compos_jouees, avec ses résultats dessus) et le patch de ses parties (parties_par_patch).",
         "parameters": {"type": "object", "required": ["riot_id"], "properties": {
-            "riot_id": {"type": "string", "description": "format Pseudo#TAG"},
+            "riot_id": {"type": "string", "description": "format Pseudo#TAG ; sans tag, #EUW est ajouté"},
             "n_parties": {"type": "integer", "description": "nombre de parties (défaut 20)"}}}}},
     {"type": "function", "function": {
         "name": "compos_meta_proches",

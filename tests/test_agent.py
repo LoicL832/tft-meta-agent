@@ -90,3 +90,31 @@ def test_small_numbers_are_checked_when_they_look_like_stats():
     assert agent.unverified_numbers("Je te propose 3 compos, top 4 à 72 %.", sources) == []
     assert agent.unverified_numbers("Annie : +10 % de dégâts.", sources) == [10]
     assert agent.unverified_numbers("Victoire 9 %.", sources) == [9]
+
+
+def test_false_no_change_claims_are_flagged():
+    calls = [{"name": "chercher_patch_notes", "result": {"passages": [{"sujet": "Ziggs"}, {"sujet": "Ashe"}]}}]
+    answer = ("Seraphine — tier B\n→ Aucun changement pour les unités du noyau (Ziggs, Lulu, Teemo) en 19.2\n"
+              "Ashe a été nerf.")
+    assert agent.false_no_change(answer, calls) == ["Ziggs"]
+    assert agent.false_no_change("Aucun changement pour Lulu.", calls) == []
+    _, _, claims, hint = agent.review(answer, [answer], set(), calls)
+    assert claims == ["Ziggs"] and "Ziggs" in hint
+
+
+def test_prompt_knows_the_current_patch():
+    ctx = {"patch_actuel": "19.2", "depuis": "2026-12-15", "patch_tier_list": "19.1", "patchs_depuis_tier_list": ["19.2"]}
+    rule = agent.patch_rule(ctx)
+    assert "patch actuel est le 19.2 (sorti le 15/12/2026)" in rule and "méta 19.1" in rule
+    assert "{" not in agent.system_prompt(ctx)
+
+
+def test_patch_changes_without_patch_notes_are_sent_back():
+    calls = [{"name": "style_joueur", "result": {"compos_jouees": [
+        {"compo": "Seraphine — Hyperpop / Choreographer", "noyau": ["Lulu", "Ziggs"]}]}}]
+    *_, hint = agent.review("Ta compo Seraphine est en tier B.", ["B"], set(), calls)
+    assert hint and '"Lulu", "Ziggs", "Hyperpop", "Choreographer"' in hint
+    *_, hint = agent.review("Seraphine : +10 % de vitesse d'attaque.", ["10"], set(), [])
+    assert hint and "sans avoir consulté les patch notes" in hint
+    *_, hint = agent.review("Seraphine est un bon carry.", [], set(), [])
+    assert hint is None
