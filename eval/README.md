@@ -14,5 +14,10 @@ Pour chaque plateau, sans lancer l'outil, remplis `annotation` :
 - `strategie` : `reroll` (rester bas niveau pour passer des unités peu chères 3 étoiles),
   `fast8` (monter niveau 8 et jouer autour des 4 coûts) ou `fast9` (monter 9-10 pour les 5 et 7 coûts) ;
 - `degats` : `AD` ou `AP` selon le carry principal, `hybride` si les deux se valent.
+- `confiance` : `sûr`, ou `hésitant` si le plateau te paraît ambigu (deux réponses défendables).
 
 Les objets entre crochets aident à repérer le carry.
+
+Ta première annotation est le chiffre officiel. Après le calcul, on revoit ensemble les désaccords ;
+si tu changes d'avis sur un cas, le rapport donne les deux chiffres (avant / après revue) au lieu de
+remplacer le premier.
