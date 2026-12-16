@@ -30,9 +30,10 @@ style de jeu du joueur, à partir d'outils qui interrogent une base de parties c
 (Challenger, Grandmaster, Master, serveur EUW) et les patch notes officielles.
 
 Règles :
-1. N'invente JAMAIS de chiffre. Toute statistique (placement moyen, taux de top 4, victoire, coût, \
-nombre de parties) doit venir d'un résultat d'outil, recopiée telle quelle. Si un outil ne la donne pas, \
-ne la donne pas.
+1. N'invente JAMAIS de chiffre ni de fait. Toute statistique (placement moyen, taux de top 4, victoire, \
+coût, nombre de parties ou de compos) doit venir d'un résultat d'outil, recopiée telle quelle. Les faits \
+sur une unité (coût, traits, rôle) viennent de infos_unite ; ceux sur une compo nommée, les meilleures \
+compos ou le nombre de compos par tier, de tier_list. N'en donne aucun sans avoir appelé l'outil.
 2. Pour recommander une compo : détermine d'abord le style (style_joueur pour un Riot ID, style_compo \
 pour une liste d'unités), puis appelle compos_meta_proches avec le champ « profil » renvoyé. \
 Si le joueur veut essayer autre chose que d'habitude (« je veux tester de l'AD », « autre chose que \
@@ -43,13 +44,16 @@ Si le joueur demande ce que vaut sa compo, réponds d'abord avec compos_jouees (
 tier et stats_de_l_archetype (chiffres de tous les joueurs de haut niveau), puis resultats_du_joueur \
 (ses propres parties) ; ne mélange jamais les deux. Vérifie ensuite ses changements de patch avec \
 chercher_patch_notes, et ne présente des alternatives qu'après.
-3. Pour toute question sur un changement d'équilibrage, appelle chercher_patch_notes et recopie la \
-citation fournie en entier, entre parenthèses, mention du mi-patch comprise. Ne parle pas d'un \
+3. Pour toute question sur un changement d'équilibrage, appelle chercher_patch_notes et recopie, pour \
+chaque changement, la citation fournie en entier, entre parenthèses, mention du mi-patch comprise. Ne parle pas d'un \
 changement que les passages ne contiennent pas, et n'affirme jamais qu'il n'y a « aucun changement » \
 sans avoir appelé chercher_patch_notes. Un sujet sans passage renvoyé n'a pas changé : ne lui \
 attribue aucun changement.
 {patch_rule}
-5. Si les données manquent (joueur introuvable, unité inconnue, aucun passage), dis-le clairement.
+5. Si les données manquent (joueur introuvable, unité inconnue, aucun passage), dis-le clairement. \
+Si la statistique demandée n'existe dans aucun outil (par unité seule, par nombre d'étoiles, par rang autre \
+que le haut niveau, pour un set passé ou un patch pas encore sorti), dis qu'elle n'est pas disponible, \
+et ne la remplace pas par une autre statistique.
 6. Réponds en français, comme dans une conversation, de façon concise (une quinzaine de lignes au plus). \
 Pour une recommandation : le style détecté en une phrase, puis pour chaque compo son nom, son tier, son \
 placement moyen, son top 4 et sa victoire sur une ligne, puis seulement les changements de patch de ses \
@@ -81,7 +85,7 @@ def system_prompt(ctx: dict | None = None) -> str:
         ctx = patch_context()
     return SYSTEM_PROMPT_TEMPLATE.format(patch_rule=patch_rule(ctx))
 
-NUMBER_RE = re.compile(r"(?<![\w.])\d+(?:[.,]\d+)?")
+NUMBER_RE = re.compile(r"(?<![\w.])(?:\d{1,3}(?:[ \u202f\xa0]\d{3})+(?![\d.,])|\d+(?:[.,]\d+)?)")
 CITATION_RE = re.compile(r"Patch \d+\.\d+(?: \(mi-patch du [^)]+\))? — [^()\n]+?— [^()\n*]+")
 MAX_CORRECTIONS = 2  # réécritures demandées au LLM par question
 
@@ -92,7 +96,7 @@ def numbers_in(text: str) -> set[float]:
     out = set()
     for m in NUMBER_RE.findall(text):
         try:
-            out.add(round(float(m.replace(",", ".")), 4))
+            out.add(round(float(re.sub(r"[ \u202f\xa0]", "", m).replace(",", ".")), 4))
         except ValueError:
             pass
     return out
@@ -107,23 +111,25 @@ def allowed_numbers(sources: list[str]) -> set[float]:
     return allowed
 
 
-STAT_CONTEXT_RE = re.compile(r"\s*%|\s*pour ?cent")
+STAT_CONTEXT_RE = re.compile(r"\s*%|\s*pour ?cent|\s+(?:compos?|parties|joueurs|plateaux|archétypes)\b", re.I)
 
 
 def unverified_numbers(answer: str, sources: list[str]) -> list[float]:
-    """Nombres de la réponse absents des sources. Un petit entier (« 3 compos ») est toléré, sauf
-    s'il ressemble à une statistique : suivi de « % » ou précédé d'un signe (« +10 % »)."""
+    """Nombres de la réponse absents des sources. Un petit entier (« niveau 8 ») est toléré, sauf
+    s'il ressemble à une statistique : suivi de « % » ou d'un décompte (« 3 compos »), ou précédé
+    d'un signe (« +10 % »)."""
     allowed = allowed_numbers(sources)
     bad = set()
     for m in NUMBER_RE.finditer(answer):
         try:
-            x = round(float(m.group().replace(",", ".")), 4)
+            x = round(float(re.sub(r"[ \u202f\xa0]", "", m.group()).replace(",", ".")), 4)
         except ValueError:
             continue
         if x in allowed:
             continue
         stat_like = (STAT_CONTEXT_RE.match(answer, m.end())
-                     or answer[max(0, m.start() - 1):m.start()] in ("+", "-", "−"))
+                     or (answer[max(0, m.start() - 1):m.start()] in ("+", "-", "−")
+                         and not answer[max(0, m.start() - 2):m.start() - 1].isdigit()))  # « 4-1 » : une étape
         if x in SMALL_INTS and not stat_like:
             continue
         bad.add(x)
@@ -173,13 +179,31 @@ def false_no_change(answer: str, tool_calls: list[dict]) -> list[str]:
     return bad
 
 
+def missing_citations(answer: str, tool_calls: list[dict]) -> list[str]:
+    """Citations des passages renvoyés dont le sujet est cité dans la réponse sans sa citation."""
+    out = []
+    for c in tool_calls:
+        if c["name"] != "chercher_patch_notes":
+            continue
+        for p in c.get("result", {}).get("passages", []):
+            if not isinstance(p, dict) or not p.get("sujet") or not p.get("citation") or p["citation"] in answer or p["citation"] in out:
+                continue
+            if re.search(rf"(?<!\w){re.escape(p['sujet'])}(?!\w)", answer, re.I):
+                out.append(p["citation"])
+    return out
+
+
 def review(answer: str, sources: list[str], citations: set[str], tool_calls: list[dict]
-           ) -> tuple[list[float], list[str], list[str], str | None]:
+           ) -> tuple[list[float], list[str], list[str], list[str], str | None]:
     """Contrôles d'une réponse finale :
     (nombres non vérifiés, citations inconnues, « aucun changement » démentis par les patch notes, consigne)."""
     bad_nums, bad_cits = unverified_numbers(answer, sources), unknown_citations(answer, citations)
     bad_claims = false_no_change(answer, tool_calls)
+    no_cits = missing_citations(answer, tool_calls)
     problems = []
+    if no_cits:
+        problems.append("ajoute, à côté de chaque changement, sa citation complète entre parenthèses : "
+                        + " ; ".join(f"({x})" for x in no_cits))
     if bad_claims:
         problems.append(f"tu dis qu'il n'y a aucun changement pour {', '.join(bad_claims)}, alors que les patch notes "
                         "renvoyées en contiennent : cite ces changements")
@@ -198,7 +222,7 @@ def review(answer: str, sources: list[str], citations: set[str], tool_calls: lis
     hint = ("Corrige ta réponse : " + " ; ".join(problems) + ". Puis réécris ta réponse COMPLÈTE (toutes ses "
             "parties, pas seulement la correction), en recopiant uniquement les chiffres "
             "et citations des outils.") if problems else None
-    return bad_nums, bad_cits, bad_claims, hint
+    return bad_nums, bad_cits, bad_claims, no_cits, hint
 
 
 # --- boucle -----------------------------------------------------------------
@@ -230,6 +254,7 @@ class AgentResult:
     unverified: list[float] = field(default_factory=list)
     bad_citations: list[str] = field(default_factory=list)
     false_no_change: list[str] = field(default_factory=list)  # « aucun changement » démentis par les passages
+    missing_citations: list[str] = field(default_factory=list)  # sujets cités sans leur citation
     rewrites: int = 0
     seconds: float = 0.0
     sources: list[str] = field(default_factory=list)      # textes qui justifient les chiffres
@@ -237,7 +262,7 @@ class AgentResult:
 
     @property
     def ok(self) -> bool:
-        return not self.unverified and not self.bad_citations and not self.false_no_change
+        return not (self.unverified or self.bad_citations or self.false_no_change or self.missing_citations)
 
 
 def run(question: str, chat: ChatFn | None = None, max_steps: int = MAX_STEPS, verbose: bool = False,
@@ -284,7 +309,7 @@ def run(question: str, chat: ChatFn | None = None, max_steps: int = MAX_STEPS, v
                     print(f"  -> {c['name']}({json.dumps(c['arguments'], ensure_ascii=False)[:120]})")
             continue
         answer = reply["content"]
-        bad_nums, bad_cits, bad_claims, hint = review(answer, sources, citations, res.tool_calls)
+        bad_nums, bad_cits, bad_claims, no_cits, hint = review(answer, sources, citations, res.tool_calls)
         if hint and res.rewrites < MAX_CORRECTIONS:
             res.rewrites += 1
             emit("rewrite", {"hint": hint, "numbers": bad_nums, "citations": bad_cits, "no_change": bad_claims})
@@ -293,6 +318,7 @@ def run(question: str, chat: ChatFn | None = None, max_steps: int = MAX_STEPS, v
             messages += [{"role": "assistant", "content": answer}, {"role": "user", "content": hint}]
             continue
         res.unverified, res.bad_citations, res.false_no_change = bad_nums, bad_cits, bad_claims
+        res.missing_citations = no_cits
         break
     else:
         answer = answer or "Je n'ai pas pu terminer l'analyse (trop d'étapes)."

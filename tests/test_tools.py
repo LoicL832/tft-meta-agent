@@ -143,3 +143,17 @@ def test_compos_meta_proches_filters_without_profile_and_bad_values():
     assert out["compos"] and all(c["strategie"] == "reroll" for c in out["compos"])
     assert "erreur" in tools.compos_meta_proches(strategie="fast7")
     assert "erreur" in tools.compos_meta_proches(degats="magique")
+
+
+def test_tier_list_by_name_unit_and_tier():
+    out = tools.tier_list(nom="Pyke Juggernaut / Trickshot")
+    assert [c["compo"] for c in out["compos"]] == ["Pyke — Juggernaut / Trickshot"]
+    best = tools.tier_list(k=1)
+    tl = tools._tierlist()["archetypes"]
+    assert best["compos"][0]["placement_moyen"] == min(a["avg_placement"] for a in tl)
+    assert best["nb_compos_par_tier"]["S"] == sum(a["tier"] == "S" for a in tl)
+    assert all(c["tier"] == "S" for c in tools.tier_list(tier="s")["compos"])
+    assert all("Pyke" in " ".join(c["noyau"]) or c["compo"].startswith("Pyke")
+               for c in tools.tier_list(unite="pyke")["compos"])
+    assert "erreur" in tools.tier_list(unite="Zzzz") and "erreur" in tools.tier_list(tri="hasard")
+    assert tools.tier_list(nom="Garen Knight")["compos"] == []

@@ -68,7 +68,8 @@ def run_eval(name: str, model: str, think: bool | None, ids: list[int] | None = 
                      "outils": [c["name"] for c in res.tool_calls], "secondes": round(time.time() - t0, 1),
                      "reecritures": res.rewrites, "nombres_non_verifies": res.unverified,
                      "citations_inconnues": res.bad_citations,
-                     "aucun_changement_faux": getattr(res, "false_no_change", []), **sc})
+                     "aucun_changement_faux": res.false_no_change, "citations_manquantes": res.missing_citations,
+                     **sc})
         print(f"[{q['id']:2}] {'OK ' if sc['correct'] else 'NON'} {rows[-1]['secondes']:5.1f}s "
               f"{q['question'][:60]}" + (f"  manque {sc['manquant']}" if sc["manquant"] else ""))
     out = {"name": name, "model": model, "date": time.strftime("%Y-%m-%d %H:%M"), "rows": rows}

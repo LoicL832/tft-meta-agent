@@ -22,6 +22,7 @@ TOOL_LABELS = {
     "compos_meta_proches": "Recherche des compos méta les plus proches",
     "chercher_patch_notes": "Lecture des patch notes",
     "infos_unite": "Fiche d'une unité",
+    "tier_list": "Lecture de la tier list",
 }
 EXAMPLES = [
     "Je joue souvent Annie*3, Zac, Taric, Leona. Quelle compo me conseilles-tu ?",
@@ -61,6 +62,8 @@ def check_line(res: agent.AgentResult) -> str:
         issues.append("nombres absents des données : " + ", ".join(agent._fmt(x) for x in res.unverified))
     if res.bad_citations:
         issues.append("citations introuvables : " + " ; ".join(res.bad_citations))
+    if res.missing_citations:
+        issues.append("citations manquantes : " + " ; ".join(res.missing_citations))
     if res.false_no_change:
         issues.append("« aucun changement » contredit par les patch notes : " + ", ".join(res.false_no_change))
     return "⚠️ À vérifier — " + " · ".join(issues) + " · " + " · ".join(parts)
@@ -86,8 +89,9 @@ def show_details(res: agent.AgentResult) -> None:
                     line += f" · {out['parties_analysees']} parties"
                 st.markdown(line)
                 if out.get("inconnues"):
-                    st.caption("Unités non reconnues : " + ", ".join(out["inconnues"]))
-            elif call["name"] == "compos_meta_proches":
+                    st.caption("Unités non reconnues : " + ", ".join(
+                        x["nom"] if isinstance(x, dict) else str(x) for x in out["inconnues"]))
+            elif call["name"] in ("compos_meta_proches", "tier_list"):
                 rows = [{"Tier": c["tier"], "Compo": c["compo"], "Placement": c["placement_moyen"],
                          "Top 4": c["top4"], "IC 95 % du top 4": f"{c['top4_ic95'][0]} – {c['top4_ic95'][1]}",
                          "Victoire": c["victoire"], "Compos": c["nb_compos"]} for c in out.get("compos", [])]
