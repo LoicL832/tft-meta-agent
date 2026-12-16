@@ -107,7 +107,9 @@ def allowed_numbers(sources: list[str]) -> set[float]:
     allowed: set[float] = set()
     for s in sources:
         for x in numbers_in(s):
-            allowed |= {x, round(x * 100, 1), float(round(x * 100)), float(round(x)), round(x, 1)}
+            allowed |= {x, float(round(x)), round(x, 1)}
+            if 0 < x < 1:  # une fraction peut être écrite en pourcentage ; « 1. » d'une liste ne donne pas 100
+                allowed |= {round(x * 100, 1), float(round(x * 100))}
     return allowed
 
 

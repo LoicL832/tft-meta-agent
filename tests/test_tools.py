@@ -157,3 +157,8 @@ def test_tier_list_by_name_unit_and_tier():
                for c in tools.tier_list(unite="pyke")["compos"])
     assert "erreur" in tools.tier_list(unite="Zzzz") and "erreur" in tools.tier_list(tri="hasard")
     assert tools.tier_list(nom="Garen Knight")["compos"] == []
+
+
+def test_tier_list_rejects_ranks_as_tiers():
+    out = tools.tier_list(tier="Platine")
+    assert "erreur" in out and "Master" in out["niveau_des_joueurs"]

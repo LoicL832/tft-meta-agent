@@ -65,7 +65,8 @@ def run_eval(name: str, model: str, think: bool | None, ids: list[int] | None = 
             res = agent.AgentResult(q["question"], f"ERREUR : {type(e).__name__}: {e}")
         sc = score(q, res)
         rows.append({"id": q["id"], "categorie": q["categorie"], "question": q["question"], "reponse": res.answer,
-                     "outils": [c["name"] for c in res.tool_calls], "secondes": round(time.time() - t0, 1),
+                     "outils": [c["name"] for c in res.tool_calls],
+                     "appels": [{"outil": c["name"], "arguments": c["arguments"]} for c in res.tool_calls], "secondes": round(time.time() - t0, 1),
                      "reecritures": res.rewrites, "nombres_non_verifies": res.unverified,
                      "citations_inconnues": res.bad_citations,
                      "aucun_changement_faux": res.false_no_change, "citations_manquantes": res.missing_citations,

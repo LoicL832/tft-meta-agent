@@ -146,3 +146,8 @@ def test_missing_citations():
     assert agent.missing_citations(f"Ziggs : 33/50/75 ({cit}).", calls) == []
     *_, hint = agent.review("Ziggs : 37/56/84 → 33/50/75.", ["37/56/84 33/50/75"], {cit}, calls)
     assert hint and cit in hint
+
+
+def test_list_markers_do_not_whitelist_hundreds():
+    assert agent.unverified_numbers("calculée sur 100 compos", ["1. N'invente jamais"]) == [100]
+    assert agent.unverified_numbers("top 4 à 92 %", ['"top4_rate": 0.919']) == []

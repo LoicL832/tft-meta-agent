@@ -326,6 +326,7 @@ def compos_meta_proches(profil: dict | None = None, k: int = 3, tier_min: str = 
 
 
 # --- tier list --------------------------------------------------------------
+PLAYER_LEVEL = "Challenger, Grandmaster et Master (EUW) uniquement"
 TRIS = {"placement": lambda a: a["avg_placement"], "top4": lambda a: -a["top4_rate"],
         "victoire": lambda a: -a["win_rate"], "popularite": lambda a: -a["n"]}
 
@@ -343,6 +344,8 @@ def tier_list(tier: str | None = None, unite: str | None = None, nom: str | None
         return {"erreur": f"tri inconnu : {tri}", "valeurs": list(TRIS)}
     filtres = {}
     if tier:
+        if tier.strip().upper() not in ("S", "A", "B", "C", "D"):
+            return {"erreur": f"tier inconnu : {tier} (S, A, B, C ou D)", "niveau_des_joueurs": PLAYER_LEVEL}
         archs = [a for a in archs if a["tier"] == tier.strip().upper()]
         filtres["tier"] = tier.strip().upper()
     if unite:
@@ -362,6 +365,7 @@ def tier_list(tier: str | None = None, unite: str | None = None, nom: str | None
     return {
         "source": f"tier list maison, Set {tl['set']}, {tl['n_boards']} compos ({tl['period']})",
         "patch_des_donnees": patch_context().get("patch_tier_list"),
+        "niveau_des_joueurs": PLAYER_LEVEL,
         "nb_compos_par_tier": {t: tiers[t] for t in sorted(tiers)},
         "nb_archetypes": len(tl["archetypes"]),
         "filtres": filtres, "tri": tri, "nb_resultats": len(ranked),
