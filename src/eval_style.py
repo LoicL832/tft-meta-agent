@@ -26,6 +26,12 @@ RESULTS_PATH = ROOT / "eval" / "style_results.md"
 QUOTAS = {("reroll", "AP"): 4, ("reroll", "AD"): 3, ("reroll", "hybride"): 1,
           ("fast8", "AP"): 3, ("fast8", "AD"): 3, ("fast9", "AP"): 3, ("fast9", "AD"): 3}
 SEED = 19
+# 10 plateaux de contrôle, tirés après la correction du carry (17/12/2026) pour vérifier qu'elle
+# ne marche pas seulement sur les 20 plateaux qui l'ont motivée.
+HOLDOUT_PATH = ROOT / "eval" / "style_cases_holdout.json"
+HOLDOUT_QUOTAS = {("reroll", "AP"): 2, ("reroll", "AD"): 2, ("fast8", "AP"): 2, ("fast8", "AD"): 1,
+                  ("fast9", "AP"): 1, ("fast9", "AD"): 2}
+HOLDOUT_SEED = 2026
 
 
 def _items(conn: sqlite3.Connection, match_id: str, puuid: str) -> dict[str, list[str]]:
@@ -38,11 +44,13 @@ def _item_name(api: str) -> str:
     return (load_items().get(api) or {}).get("name") or api
 
 
-def make_cases(df: pd.DataFrame, conn: sqlite3.Connection) -> list[dict]:
+def make_cases(df: pd.DataFrame, conn: sqlite3.Connection, quotas: dict = QUOTAS, seed: int = SEED,
+               exclude: set[tuple[str, int]] = frozenset()) -> list[dict]:
     pool = df[df["top4"] & (df["units"].map(len) >= 7)]
+    pool = pool[[(m, int(pl)) not in exclude for m, pl in zip(pool["match_id"], pool["placement"])]]
     cases = []
-    for (strat, dmg), n in QUOTAS.items():
-        sample = pool[(pool["strategy"] == strat) & (pool["carry_damage"] == dmg)].sample(n, random_state=SEED)
+    for (strat, dmg), n in quotas.items():
+        sample = pool[(pool["strategy"] == strat) & (pool["carry_damage"] == dmg)].sample(n, random_state=seed)
         for _, r in sample.iterrows():
             items = _items(conn, r["match_id"], r["puuid"])
             stars = dict(conn.execute("SELECT character_id, tier FROM units WHERE match_id=? AND puuid=?",
@@ -56,7 +64,7 @@ def make_cases(df: pd.DataFrame, conn: sqlite3.Connection) -> list[dict]:
                 units.append(spec + (f" [{', '.join(its)}]" if its else ""))
             cases.append({"match_id": r["match_id"], "placement": int(r["placement"]), "niveau": int(r["level"]),
                           "unites": units, "annotation": {"strategie": "", "degats": "", "confiance": ""}})
-    order = pd.Series(range(len(cases))).sample(frac=1, random_state=SEED).tolist()  # mélange les styles
+    order = pd.Series(range(len(cases))).sample(frac=1, random_state=seed).tolist()  # mélange les styles
     return [{"id": i + 1, **cases[j]} for i, j in enumerate(order)]
 
 
@@ -141,21 +149,31 @@ def evaluate(cases: list[dict], df: pd.DataFrame) -> str:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", choices=["make", "run"])
+    ap.add_argument("--out", type=Path, default=RESULTS_PATH, help="fichier du rapport")
+    ap.add_argument("--holdout", action="store_true", help="10 plateaux de contrôle (eval/style_cases_holdout.json)")
+    ap.add_argument("--titre", default="", help="précision ajoutée au titre (ex. « v2 »)")
     args = ap.parse_args()
+    path = HOLDOUT_PATH if args.holdout else CASES_PATH
     if args.cmd == "make":
-        if CASES_PATH.exists():
-            raise SystemExit(f"{CASES_PATH} existe déjà : supprime-le pour retirer de nouveaux plateaux")
-        cases = make_cases(load_features(), connect(DEFAULT_DB))
-        CASES_PATH.write_text(json.dumps(cases, ensure_ascii=False, indent=1) + "\n")
-        print(f"{len(cases)} compos -> {CASES_PATH}")
+        if path.exists():
+            raise SystemExit(f"{path} existe déjà : supprime-le pour retirer de nouveaux plateaux")
+        if args.holdout:
+            seen = {(c["match_id"], c["placement"]) for c in json.loads(CASES_PATH.read_text())}
+            cases = make_cases(load_features(), connect(DEFAULT_DB), HOLDOUT_QUOTAS, HOLDOUT_SEED, seen)
+        else:
+            cases = make_cases(load_features(), connect(DEFAULT_DB))
+        path.write_text(json.dumps(cases, ensure_ascii=False, indent=1) + "\n")
+        print(f"{len(cases)} compos -> {path}")
     else:
-        cases = json.loads(CASES_PATH.read_text())
+        cases = json.loads(path.read_text())
         missing = [c["id"] for c in cases if not c["annotation"].get("strategie") or not c["annotation"].get("degats")
                    or c["annotation"].get("confiance", "").strip().lower() not in ("sûr", "sur", "hésitant", "hesitant")]
         if missing:
             raise SystemExit(f"compos non annotées (strategie, degats et confiance) : {missing}")
         report = evaluate(cases, load_features())
-        RESULTS_PATH.write_text(report)
+        if args.titre:
+            report = report.replace("# Évaluation du style et de la méta", f"# Évaluation du style et de la méta — {args.titre}", 1)
+        args.out.write_text(report)
         print(report)
 
 

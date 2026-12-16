@@ -3,6 +3,9 @@
 | fichier | contenu | commande |
 |---|---|---|
 | `style_cases.json` | 20 plateaux du Set 19 annotés à la main | `python -m src.eval_style run` → `style_results.md` |
+| | v2 : même annotation, carry choisi selon les objets offensifs (corrigé après revue) | `python -m src.eval_style run --out eval/style_results_v2.md --titre "v2 …"` |
+| `style_cases_holdout.json` | 10 plateaux de contrôle, tirés après la correction | `python -m src.eval_style run --holdout --out eval/style_results_holdout.md` |
+| `agent_questions.json` | 20 questions de référence pour l'agent | `python -m src.eval_agent --name <nom>` → `agent_results.md` |
 | `tierlist_methods.md` | comparaison des méthodes de tier list | `python -m src.tierlist` |
 | `tierlist_public_comparison.md` | tier list maison contre une tier list publique (à la main) | — |
 | `rag_embeddings.md` | choix du modèle d'embeddings | `python -m src.rag compare` |

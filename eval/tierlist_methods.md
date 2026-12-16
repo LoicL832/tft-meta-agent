@@ -51,7 +51,7 @@ Accord règle / KMeans top 4 (ARI) : **0.272**.
 |---|---|---|---|---|---|
 | S | Smeech — Classical / Jazz | 164 | 1.9 | 94% (90%–97%) | fast9 |
 | S | Nasus — Bodyguard / EDM | 172 | 2.19 | 90% (85%–94%) | reroll |
-| S | Smeech — Swiftstriker / Jazz | 206 | 2.4 | 93% (88%–96%) | fast9 |
+| S | Smeech — Swiftstriker / Jazz | 206 | 2.4 | 93% (88%–96%) | fast8 |
 | S | Vladimir — Classical / Jazz | 230 | 2.57 | 90% (86%–94%) | fast9 |
 | S | Jax — EDM / Bodyguard | 654 | 2.58 | 83% (80%–86%) | reroll |
 | S | Evelynn — K/DA / Bodyguard | 273 | 2.88 | 80% (74%–84%) | reroll |
