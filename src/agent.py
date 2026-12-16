@@ -25,7 +25,7 @@ DEFAULT_MODEL = os.environ.get("TFT_AGENT_MODEL", "qwen3:30b-a3b-instruct-2507-q
 MAX_STEPS = 8          # appels au LLM par question (outils compris)
 SMALL_INTS = set(range(0, 11))  # « top 4 », « 3 compos », « niveau 8 » : pas des statistiques
 
-SYSTEM_PROMPT = """Tu es un coach de Teamfight Tactics (TFT), Set 19. Tu recommandes des compos adaptées au \
+SYSTEM_PROMPT_TEMPLATE = """Tu es un coach de Teamfight Tactics (TFT), Set 19. Tu recommandes des compos adaptées au \
 style de jeu du joueur, à partir d'outils qui interrogent une base de parties classées de haut niveau \
 (Challenger, Grandmaster, Master, serveur EUW) et les patch notes officielles.
 
@@ -37,16 +37,49 @@ ne la donne pas.
 pour une liste d'unités), puis appelle compos_meta_proches avec le champ « profil » renvoyé. \
 Si le joueur veut essayer autre chose que d'habitude (« je veux tester de l'AD », « autre chose que \
 du reroll »), passe aussi strategie (reroll, fast8, fast9) et/ou degats (AD, AP) à compos_meta_proches ; \
-sans Riot ID ni unités, appelle-le directement avec ces filtres.
+sans Riot ID ni unités, appelle-le directement avec ces filtres. Un Riot ID sans #TAG reste valable : \
+appelle style_joueur avec ce que le joueur a écrit (#EUW est ajouté). \
+Si le joueur demande ce que vaut sa compo, réponds d'abord avec compos_jouees (renvoyé par style_joueur) : \
+tier et stats_de_l_archetype (chiffres de tous les joueurs de haut niveau), puis resultats_du_joueur \
+(ses propres parties) ; ne mélange jamais les deux. Vérifie ensuite ses changements de patch avec \
+chercher_patch_notes, et ne présente des alternatives qu'après.
 3. Pour toute question sur un changement d'équilibrage, appelle chercher_patch_notes et recopie la \
 citation fournie en entier, entre parenthèses, mention du mi-patch comprise. Ne parle pas d'un \
 changement que les passages ne contiennent pas, et n'affirme jamais qu'il n'y a « aucun changement » \
-sans avoir appelé chercher_patch_notes.
-4. La tier list décrit le patch 19.1. Quand tu recommandes une compo, vérifie avec chercher_patch_notes \
-(unités du noyau et traits, patch 19.2) si elle a été modifiée depuis, et dis-le.
+sans avoir appelé chercher_patch_notes. Un sujet sans passage renvoyé n'a pas changé : ne lui \
+attribue aucun changement.
+{patch_rule}
 5. Si les données manquent (joueur introuvable, unité inconnue, aucun passage), dis-le clairement.
-6. Réponds en français, de façon concise : style détecté, puis les compos recommandées avec leurs \
-statistiques, puis les changements de patch qui les concernent."""
+6. Réponds en français, comme dans une conversation, de façon concise (une quinzaine de lignes au plus). \
+Pour une recommandation : le style détecté en une phrase, puis pour chaque compo son nom, son tier, son \
+placement moyen, son top 4 et sa victoire sur une ligne, puis seulement les changements de patch de ses \
+unités et traits (pas les sujets inchangés). Ne recopie pas les champs techniques des outils (distance, \
+intervalle de confiance, part du noyau) : l'interface les affiche à part.
+7. C'est une conversation : appuie-toi sur les échanges précédents. Pour une question de suivi, ne rappelle \
+un outil que si l'information n'a pas déjà été obtenue."""
+
+
+def patch_rule(ctx: dict) -> str:
+    """Règle 4 du prompt : le patch actuel et celui de la tier list, lus dans data/patches.json."""
+    cur, tl, after = ctx.get("patch_actuel"), ctx.get("patch_tier_list"), ctx.get("patchs_depuis_tier_list") or []
+    if not cur or not tl:
+        return ("4. La tier list peut dater d'un patch précédent : quand tu recommandes une compo, vérifie "
+                "avec chercher_patch_notes si elle a été modifiée depuis, et dis-le.")
+    since = "/".join(reversed(ctx["depuis"].split("-"))) if ctx.get("depuis") else "?"
+    rule = f"4. Le patch actuel est le {cur} (sorti le {since}). La tier list a été calculée sur des parties du patch {tl}"
+    if not after:
+        return rule + ". Vérifie quand même avec chercher_patch_notes les changements de mi-patch des compos que tu recommandes."
+    return (rule + f" : présente-la comme la méta {tl}. Quand tu recommandes une compo, vérifie avec chercher_patch_notes "
+            f"(unités du noyau et traits, patch{'s' if len(after) > 1 else ''} {', '.join(after)}) ce qui a changé depuis, et dis-le. "
+            f"Les parties d'un joueur peuvent dater d'un patch précédent (parties_par_patch) : ne lui reproche pas "
+            f"un choix qui était bon à ce patch, dis plutôt ce que le patch {cur} change pour lui.")
+
+
+def system_prompt(ctx: dict | None = None) -> str:
+    if ctx is None:
+        from src.tools import patch_context
+        ctx = patch_context()
+    return SYSTEM_PROMPT_TEMPLATE.format(patch_rule=patch_rule(ctx))
 
 NUMBER_RE = re.compile(r"(?<![\w.])\d+(?:[.,]\d+)?")
 CITATION_RE = re.compile(r"Patch \d+\.\d+(?: \(mi-patch du [^)]+\))? — [^()\n]+?— [^()\n*]+")
@@ -67,16 +100,34 @@ def numbers_in(text: str) -> set[float]:
 
 def allowed_numbers(sources: list[str]) -> set[float]:
     """Nombres autorisés : ceux des sources, plus leurs formes en pourcentage (0.919 -> 91.9, 92)."""
-    allowed = set(SMALL_INTS)
+    allowed: set[float] = set()
     for s in sources:
         for x in numbers_in(s):
             allowed |= {x, round(x * 100, 1), float(round(x * 100)), float(round(x)), round(x, 1)}
     return allowed
 
 
+STAT_CONTEXT_RE = re.compile(r"\s*%|\s*pour ?cent")
+
+
 def unverified_numbers(answer: str, sources: list[str]) -> list[float]:
+    """Nombres de la réponse absents des sources. Un petit entier (« 3 compos ») est toléré, sauf
+    s'il ressemble à une statistique : suivi de « % » ou précédé d'un signe (« +10 % »)."""
     allowed = allowed_numbers(sources)
-    return sorted(x for x in numbers_in(answer) if x not in allowed)
+    bad = set()
+    for m in NUMBER_RE.finditer(answer):
+        try:
+            x = round(float(m.group().replace(",", ".")), 4)
+        except ValueError:
+            continue
+        if x in allowed:
+            continue
+        stat_like = (STAT_CONTEXT_RE.match(answer, m.end())
+                     or answer[max(0, m.start() - 1):m.start()] in ("+", "-", "−"))
+        if x in SMALL_INTS and not stat_like:
+            continue
+        bad.add(x)
+    return sorted(bad)
 
 
 def unknown_citations(answer: str, citations: set[str]) -> list[str]:
@@ -86,11 +137,20 @@ def unknown_citations(answer: str, citations: set[str]) -> list[str]:
     return [c.strip() for c in CITATION_RE.findall(answer) if norm(c) not in known]
 
 
+COMPO_TOOLS = ("compos_meta_proches", "style_joueur")
+CHANGE_RE = re.compile(r"\bnerf|\bbuff|\brenforc|\baffaibli|[→⇒]|->|[+−-]\s?\d", re.I)
+
+
+def _compos_of(call: dict) -> list[dict]:
+    r = call.get("result", {})
+    return r.get("compos", []) if call["name"] == "compos_meta_proches" else r.get("compos_jouees", [])
+
+
 def _subjects_to_check(tool_calls: list[dict]) -> list[str]:
-    """Unités du noyau et traits des compos recommandées (dernier appel à compos_meta_proches)."""
-    last = next((c for c in reversed(tool_calls) if c["name"] == "compos_meta_proches"), None)
+    """Unités du noyau et traits des compos présentées (dernier appel qui renvoie des compos)."""
+    last = next((c for c in reversed(tool_calls) if c["name"] in COMPO_TOOLS and _compos_of(c)), None)
     subjects: list[str] = []
-    for compo in (last or {}).get("result", {}).get("compos", []):
+    for compo in _compos_of(last) if last else []:
         traits = compo["compo"].split(" — ", 1)[-1].split(" / ")
         for x in compo.get("noyau", [])[:5] + traits:
             if x not in subjects:
@@ -98,22 +158,47 @@ def _subjects_to_check(tool_calls: list[dict]) -> list[str]:
     return subjects
 
 
-def review(answer: str, sources: list[str], citations: set[str], tool_calls: list[dict]) -> tuple[list[float], list[str], str | None]:
-    """Contrôles d'une réponse finale : (nombres non vérifiés, citations inconnues, consigne de correction)."""
+NO_CHANGE_RE = re.compile(r"aucun changement|pas de changement|inchangé|pas été (?:modifié|touché)|n'a pas changé", re.I)
+
+
+def false_no_change(answer: str, tool_calls: list[dict]) -> list[str]:
+    """Sujets dits « sans changement » alors que chercher_patch_notes a renvoyé un passage sur eux."""
+    sujets = {p["sujet"] for c in tool_calls if c["name"] == "chercher_patch_notes"
+              for p in c.get("result", {}).get("passages", []) if isinstance(p, dict) and p.get("sujet")}
+    bad = []
+    for sentence in re.split(r"[\n.;]", answer):
+        if NO_CHANGE_RE.search(sentence):
+            bad += [s for s in sorted(sujets) if len(s) > 2 and s not in bad
+                    and re.search(rf"(?<!\w){re.escape(s)}(?!\w)", sentence, re.I)]
+    return bad
+
+
+def review(answer: str, sources: list[str], citations: set[str], tool_calls: list[dict]
+           ) -> tuple[list[float], list[str], list[str], str | None]:
+    """Contrôles d'une réponse finale :
+    (nombres non vérifiés, citations inconnues, « aucun changement » démentis par les patch notes, consigne)."""
     bad_nums, bad_cits = unverified_numbers(answer, sources), unknown_citations(answer, citations)
+    bad_claims = false_no_change(answer, tool_calls)
     problems = []
+    if bad_claims:
+        problems.append(f"tu dis qu'il n'y a aucun changement pour {', '.join(bad_claims)}, alors que les patch notes "
+                        "renvoyées en contiennent : cite ces changements")
     if bad_nums:
         problems.append(f"ces nombres n'apparaissent dans aucun résultat d'outil : {', '.join(map(_fmt, bad_nums))}")
     if bad_cits:
         problems.append(f"ces citations ne correspondent à aucun passage renvoyé : {'; '.join(bad_cits)}")
     called = [c["name"] for c in tool_calls]
-    if "compos_meta_proches" in called and "chercher_patch_notes" not in called[called.index("compos_meta_proches"):]:
-        problems.append("tu recommandes des compos sans avoir vérifié les patch notes : appelle chercher_patch_notes "
+    first_compo = next((i for i, c in enumerate(tool_calls) if c["name"] in COMPO_TOOLS and _compos_of(c)), None)
+    if first_compo is not None and "chercher_patch_notes" not in called[first_compo:]:
+        problems.append("tu présentes des compos sans avoir vérifié les patch notes : appelle chercher_patch_notes "
                         f"avec unites={json.dumps(_subjects_to_check(tool_calls), ensure_ascii=False)}")
-    hint = ("Corrige ta réponse : " + " ; ".join(problems) + ". Puis réécris ta réponse COMPLÈTE (style, compos "
-            "recommandées avec leurs statistiques, changements de patch), en recopiant uniquement les chiffres "
+    elif "chercher_patch_notes" not in called and not citations and CHANGE_RE.search(answer):
+        problems.append("tu parles de changements d'équilibrage sans avoir consulté les patch notes : appelle "
+                        "chercher_patch_notes, ou retire ces changements")
+    hint = ("Corrige ta réponse : " + " ; ".join(problems) + ". Puis réécris ta réponse COMPLÈTE (toutes ses "
+            "parties, pas seulement la correction), en recopiant uniquement les chiffres "
             "et citations des outils.") if problems else None
-    return bad_nums, bad_cits, hint
+    return bad_nums, bad_cits, bad_claims, hint
 
 
 # --- boucle -----------------------------------------------------------------
@@ -141,25 +226,42 @@ class AgentResult:
     tool_calls: list[dict] = field(default_factory=list)   # {"name", "arguments", "result"}
     unverified: list[float] = field(default_factory=list)
     bad_citations: list[str] = field(default_factory=list)
+    false_no_change: list[str] = field(default_factory=list)  # « aucun changement » démentis par les passages
     rewrites: int = 0
     seconds: float = 0.0
+    sources: list[str] = field(default_factory=list)      # textes qui justifient les chiffres
+    citations: set[str] = field(default_factory=set)       # citations des passages renvoyés
 
     @property
     def ok(self) -> bool:
-        return not self.unverified and not self.bad_citations
+        return not self.unverified and not self.bad_citations and not self.false_no_change
 
 
 def run(question: str, chat: ChatFn | None = None, max_steps: int = MAX_STEPS, verbose: bool = False,
-        on_event: Callable[[str, dict], None] | None = None) -> AgentResult:
+        on_event: Callable[[str, dict], None] | None = None,
+        history: list[AgentResult] | None = None) -> AgentResult:
     """Boucle de l'agent. on_event(type, données) est appelé à chaque étape (« tool_start »,
-    « tool_end », « rewrite »), pour un affichage en direct (démo Streamlit)."""
+    « tool_end », « rewrite »), pour un affichage en direct (démo Streamlit).
+
+    history : tours précédents de la conversation. Leurs questions et réponses sont rejouées
+    au modèle, et leurs résultats d'outils restent des sources valides pour les chiffres et
+    les citations (on peut reparler d'une compo sans rappeler l'outil).
+    """
     emit = on_event or (lambda kind, data: None)
     chat = chat or ollama_chat()
     t0 = time.time()
-    messages = [{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": question}]
+    history = history or []
+    prompt = system_prompt()
+    messages = [{"role": "system", "content": prompt}]
+    for turn in history:
+        messages += [{"role": "user", "content": turn.question}, {"role": "assistant", "content": turn.answer}]
+    messages.append({"role": "user", "content": question})
     res = AgentResult(question, "")
-    sources = [SYSTEM_PROMPT, question]  # « patch 19.1 », « Set 19 » viennent du prompt
+    sources = [prompt, question]  # « patch 19.1 », « Set 19 » viennent du prompt
     citations: set[str] = set()
+    for turn in history:
+        sources += turn.sources
+        citations |= turn.citations
     answer = ""
     for _ in range(max_steps):
         reply = chat(messages)
@@ -179,19 +281,20 @@ def run(question: str, chat: ChatFn | None = None, max_steps: int = MAX_STEPS, v
                     print(f"  -> {c['name']}({json.dumps(c['arguments'], ensure_ascii=False)[:120]})")
             continue
         answer = reply["content"]
-        bad_nums, bad_cits, hint = review(answer, sources, citations, res.tool_calls)
+        bad_nums, bad_cits, bad_claims, hint = review(answer, sources, citations, res.tool_calls)
         if hint and res.rewrites < MAX_CORRECTIONS:
             res.rewrites += 1
-            emit("rewrite", {"hint": hint, "numbers": bad_nums, "citations": bad_cits})
+            emit("rewrite", {"hint": hint, "numbers": bad_nums, "citations": bad_cits, "no_change": bad_claims})
             if verbose:
                 print(f"  !! {hint[:200]}")
             messages += [{"role": "assistant", "content": answer}, {"role": "user", "content": hint}]
             continue
-        res.unverified, res.bad_citations = bad_nums, bad_cits
+        res.unverified, res.bad_citations, res.false_no_change = bad_nums, bad_cits, bad_claims
         break
     else:
         answer = answer or "Je n'ai pas pu terminer l'analyse (trop d'étapes)."
     res.answer, res.seconds = answer, round(time.time() - t0, 1)
+    res.sources, res.citations = sources, citations
     return res
 
 

@@ -71,7 +71,7 @@ class FakeClient:
         fast9 = [("DA_Rakan19", 2, 3), ("DA_Kayle19", 2, 0)]
         units = fast9 if mid == "EUW1_3" else reroll
         queue = 1100 if mid != "EUW1_2" else 1090  # la 2e partie n'est pas classée
-        return {"info": {"queue_id": queue, "tft_set_number": 19,
+        return {"info": {"queue_id": queue, "tft_set_number": 19, "game_datetime": 1797465600000,  # 17/12/2026
                          "participants": [_participant("P1", 2, units), _participant("P2", 5, units)]}}
 
 
@@ -85,7 +85,41 @@ def test_style_joueur_with_fake_client(tmp_path):
 
 
 def test_style_joueur_rejects_bad_riot_id():
-    assert "erreur" in tools.call_tool("style_joueur", {"riot_id": "sans-tag"})
+    assert "erreur" in tools.call_tool("style_joueur", {"riot_id": "#EUW"})
+
+
+def test_riot_id_without_tag_defaults_to_euw(tmp_path):
+    assert tools.parse_riot_id("Test") == ("Test", "EUW", True)
+    assert tools.parse_riot_id(" Foo Bar # EUW1 ") == ("Foo Bar", "EUW1", False)
+    db = tmp_path / "t.db"
+    connect(db).close()
+    client = FakeClient()
+    out = tools.style_joueur("Test", n_parties=5, client=client, db=db)
+    assert client.calls[0].endswith("/Test/EUW") and out["joueur"] == "Test#EUW"
+
+
+def test_style_joueur_reports_patches_and_played_comps(tmp_path):
+    db = tmp_path / "t.db"
+    connect(db).close()
+    out = tools.style_joueur("Test#EUW", n_parties=5, client=FakeClient(), db=db)
+    assert out["parties_par_patch"] == {"19.2": 2}
+    assert isinstance(out["compos_jouees"], list)
+
+
+def test_played_archetypes_matches_boards_to_the_tier_list():
+    a = max(tools._tierlist()["archetypes"], key=lambda x: x["n"])
+    board = set(a["core_units"])
+    out = tools.played_archetypes([board, board, {"DA_Inconnu19"}], [1, 3, 8])
+    assert out[0]["compo"] == a["name"] and out[0]["tier"] == a["tier"]
+    assert out[0]["resultats_du_joueur"] == {"parties": 2, "placement_moyen": 2, "top4": "100 %"}
+    assert out[0]["stats_de_l_archetype"]["nb_compos"] == a["n"]
+
+
+def test_patch_context_reads_release_dates():
+    ctx = tools.patch_context("2026-12-16")
+    assert ctx["patch_actuel"] == "19.2" and ctx["patch_tier_list"] == "19.1"
+    assert ctx["patchs_depuis_tier_list"] == ["19.2"]
+    assert tools.patch_at("2026-12-14") == "19.1"
 
 
 def test_call_tool_handles_json_and_errors():
