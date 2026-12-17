@@ -81,7 +81,7 @@ def split_halves(df: pd.DataFrame, seed: int = 0) -> np.ndarray:
 
 # --- méthodes d'assignation --------------------------------------------------
 def rule_labels(df: pd.DataFrame) -> np.ndarray:
-    keys = df["carry"].fillna("?") + "|" + df["main_traits"].map(lambda t: "+".join(sorted(t)))
+    keys = df["anchor"].fillna("?") + "|" + df["main_traits"].map(lambda t: "+".join(sorted(t)))
     return pd.factorize(keys)[0]
 
 
@@ -103,7 +103,7 @@ def merge_variants(df: pd.DataFrame, labels: np.ndarray, min_jaccard: float = ME
         ref = g[g["top4"]] if g["top4"].sum() >= 10 else g
         presence = Counter(u for us in ref["units"] for u in us)
         core = {u for u, n in presence.items() if n / len(ref) >= CORE_MIN_PRESENCE}
-        info[c] = (ref["carry"].value_counts().index[0], core)
+        info[c] = (ref["anchor"].value_counts().index[0], core)
     parent = {c: c for c in info}
 
     def find(c):
@@ -201,7 +201,7 @@ def describe(df: pd.DataFrame, labels: np.ndarray, method: str, unique_traits: s
         trait_counts = Counter(
             t for ts in ref["active_traits"] for t, s in ts.items() if t not in unique_traits and s >= 2
         )
-        carry = ref["carry"].value_counts().index[0]
+        carry = ref["anchor"].value_counts().index[0]  # unité phare : nom de la compo
         main_traits = [t for t, _ in trait_counts.most_common(2)]
         top4 = float(g["top4"].mean())
         avg = float(g["placement"].mean())
@@ -211,7 +211,7 @@ def describe(df: pd.DataFrame, labels: np.ndarray, method: str, unique_traits: s
                 "id": f"{method}-{c}",
                 "name": f"{load_units().get(carry, {}).get('name') or pretty(carry)} — " + " / ".join(trait_name(t) for t in main_traits),
                 "carry": carry,
-                "carry_share": round(float((ref["carry"] == carry).mean()), 3),
+                "carry_share": round(float((ref["anchor"] == carry).mean()), 3),
                 "main_traits": main_traits,
                 "core_units": core,
                 "n": int(len(g)),

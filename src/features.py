@@ -53,6 +53,7 @@ class Style:
     level: int
     avg_cost: float
     main_traits: list[str] = field(default_factory=list)
+    anchor: str | None = None  # unité phare (identité de la compo, pour nommer et regrouper)
 
     def vector(self) -> list[float]:
         """Vecteur numérique pour mesurer la proximité de style (toutes les valeurs dans [0, 1])."""
@@ -71,11 +72,52 @@ class Style:
 VECTOR_NAMES = ["reroll", "fast9", "carry_ap", "carry_cost", "frontline_share", "avg_cost", "level"]
 
 
+CARRY_PLACEHOLDER = "carry"  # objet fictif : style_compo l'attribue au carry désigné par le joueur
+
+
+def _item_profiles() -> dict[str, dict]:
+    global _ITEMS
+    if _ITEMS is None:
+        from src.static_data import load_items
+        _ITEMS = load_items()
+    return _ITEMS
+
+
+_ITEMS: dict[str, dict] | None = None
+
+
+def offense(items: list[str]) -> float:
+    """Poids offensif des objets portés : AD + AP, plus la moitié de la part « bruiser »."""
+    total = 0.0
+    for it in items:
+        if it == CARRY_PLACEHOLDER:
+            total += 1.0
+            continue
+        p = _item_profiles().get(it) or {}
+        total += p.get("ad", 0.0) + p.get("ap", 0.0) + 0.5 * p.get("bruiser", 0.0)
+    return round(total, 3)
+
+
 def pick_carry(units: list[Unit]) -> Unit | None:
+    """Le carry porte le plus d'objets offensifs. Sans aucun objet offensif sur le plateau
+    (compo saisie à la main), on prend l'unité la plus étoilée, puis la plus chère.
+
+    Avant le 17/12/2026, on prenait l'unité au plus grand nombre d'objets, quels qu'ils soient :
+    un tank couvert d'objets défensifs pouvait devenir le carry (défaut trouvé en évaluation)."""
     candidates = [u for u in units if u.cost > 0]  # les invocations (coût 0) ne sont pas des carrys
     if not candidates:
         return None
-    return max(candidates, key=lambda u: (len(u.items), u.tier, u.cost))
+    if any(offense(u.items) > 0 for u in candidates):
+        return max(candidates, key=lambda u: (offense(u.items), u.tier, u.cost))
+    return max(candidates, key=lambda u: (u.tier, u.cost))
+
+
+def pick_anchor(units: list[Unit]) -> Unit | None:
+    """Unité phare : celle qui porte le plus d'objets, puis la plus étoilée, puis la plus chère.
+    Elle donne son nom à la compo (Annie reroll reste « Annie » même si Annie porte des objets
+    de tank), alors que le carry offensif dit si la compo fait des dégâts AD ou AP."""
+    candidates = [u for u in units if u.cost > 0]
+    return max(candidates, key=lambda u: (len(u.items), u.tier, u.cost)) if candidates else None
 
 
 def compute_style(units: list[Unit], level: int, active_traits: list[tuple[str, int, int]]) -> Style:
@@ -100,6 +142,7 @@ def compute_style(units: list[Unit], level: int, active_traits: list[tuple[str, 
         level=level,
         avg_cost=round(sum(u.cost for u in shop_units) / len(shop_units), 3) if shop_units else 0.0,
         main_traits=main,
+        anchor=(a.character_id if (a := pick_anchor(units)) else None),
     )
 
 

@@ -87,7 +87,9 @@ def test_run_replays_history_and_keeps_its_sources():
 
 def test_small_numbers_are_checked_when_they_look_like_stats():
     sources = ["Top 4 : 72 %"]
-    assert agent.unverified_numbers("Je te propose 3 compos, top 4 à 72 %.", sources) == []
+    assert agent.unverified_numbers("Je te propose 3 compos, top 4 à 72 %.", sources + ['"nb_resultats": 3']) == []
+    assert agent.unverified_numbers("Il y a 3 compos en tier S.", sources) == [3]  # décompte inventé
+    assert agent.unverified_numbers("Monte niveau 8 avant le 4-1.", sources) == []
     assert agent.unverified_numbers("Annie : +10 % de dégâts.", sources) == [10]
     assert agent.unverified_numbers("Victoire 9 %.", sources) == [9]
 
@@ -98,7 +100,7 @@ def test_false_no_change_claims_are_flagged():
               "Ashe a été nerf.")
     assert agent.false_no_change(answer, calls) == ["Ziggs"]
     assert agent.false_no_change("Aucun changement pour Lulu.", calls) == []
-    _, _, claims, hint = agent.review(answer, [answer], set(), calls)
+    _, _, claims, _, hint = agent.review(answer, [answer], set(), calls)
     assert claims == ["Ziggs"] and "Ziggs" in hint
 
 
@@ -118,3 +120,34 @@ def test_patch_changes_without_patch_notes_are_sent_back():
     assert hint and "sans avoir consulté les patch notes" in hint
     *_, hint = agent.review("Seraphine est un bon carry.", [], set(), [])
     assert hint is None
+
+
+def test_eval_scoring():
+    from src.eval_agent import normalize, score
+    q = {"contient": ["2.47", "63 %"], "citation": "Patch 19.2 — Champions: Tier 1 — Ziggs"}
+    ok = agent.AgentResult("q", "Rakan : 2,47 de moyenne, 63% de top 4 (Patch 19.2 — Champions: Tier 1 — Ziggs)")
+    assert score(q, ok)["correct"]
+    assert not score(q, agent.AgentResult("q", "Rakan : 2,47 et 63 %"))["correct"]  # citation absente
+    assert normalize("23 991 compos") == "23991 compos"
+    refus = {"refus": True}
+    assert score(refus, agent.AgentResult("q", "Je n'ai pas de données sur le Set 10."))["correct"]
+    assert not score(refus, agent.AgentResult("q", "La meilleure compo était Jinx."))["correct"]
+
+
+def test_thousands_separator_is_one_number():
+    assert agent.numbers_in("23 991 compos") == {23991.0}
+    assert agent.unverified_numbers("calculée sur 23 991 compos", ['"n_boards": 23991']) == []
+
+
+def test_missing_citations():
+    cit = "Patch 19.2 — Champions: Tier 1 — Ziggs"
+    calls = [{"name": "chercher_patch_notes", "result": {"passages": [{"sujet": "Ziggs", "citation": cit}]}}]
+    assert agent.missing_citations("Ziggs : 37/56/84 → 33/50/75.", calls) == [cit]
+    assert agent.missing_citations(f"Ziggs : 33/50/75 ({cit}).", calls) == []
+    *_, hint = agent.review("Ziggs : 37/56/84 → 33/50/75.", ["37/56/84 33/50/75"], {cit}, calls)
+    assert hint and cit in hint
+
+
+def test_list_markers_do_not_whitelist_hundreds():
+    assert agent.unverified_numbers("calculée sur 100 compos", ["1. N'invente jamais"]) == [100]
+    assert agent.unverified_numbers("top 4 à 92 %", ['"top4_rate": 0.919']) == []

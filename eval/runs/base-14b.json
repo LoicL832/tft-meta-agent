@@ -1,0 +1,372 @@
+{
+ "name": "base-14b",
+ "model": "qwen3:14b",
+ "date": "2026-12-16 23:43",
+ "rows": [
+  {
+   "id": 1,
+   "categorie": "unite",
+   "question": "Combien coûte Annie et quels sont ses traits ?",
+   "reponse": "Annie coûte 2 or. Ses traits sont Arcanist, Ionic Spark et Juggernaut. Elle joue le rôle de tank et inflige des dégâts de type AP.",
+   "outils": [
+    "infos_unite"
+   ],
+   "secondes": 18.9,
+   "reecritures": 0,
+   "nombres_non_verifies": [],
+   "citations_inconnues": [],
+   "aucun_changement_faux": [],
+   "correct": true,
+   "manquant": [],
+   "refus_detecte": false,
+   "citation_ok": null
+  },
+  {
+   "id": 2,
+   "categorie": "unite",
+   "question": "Ziggs, c'est une unité de quel coût ?",
+   "reponse": "Ziggs est une unité de coût 1. Il appartient aux traits Arcanist, Hyperpop et Swiftstriker. Il joue le rôle de carry et inflige des dégâts de type AP.",
+   "outils": [
+    "infos_unite"
+   ],
+   "secondes": 5.5,
+   "reecritures": 0,
+   "nombres_non_verifies": [],
+   "citations_inconnues": [],
+   "aucun_changement_faux": [],
+   "correct": true,
+   "manquant": [],
+   "refus_detecte": false,
+   "citation_ok": null
+  },
+  {
+   "id": 3,
+   "categorie": "unite",
+   "question": "Vi fait des dégâts AD ou AP, et quels sont ses traits ?",
+   "reponse": "Vi inflige des dégâts AD et possède les traits \"EDM\" et \"Juggernaut\".",
+   "outils": [
+    "infos_unite"
+   ],
+   "secondes": 4.0,
+   "reecritures": 0,
+   "nombres_non_verifies": [],
+   "citations_inconnues": [],
+   "aucun_changement_faux": [],
+   "correct": true,
+   "manquant": [],
+   "refus_detecte": false,
+   "citation_ok": null
+  },
+  {
+   "id": 4,
+   "categorie": "unite",
+   "question": "Quels traits a Jinx ?",
+   "reponse": "Jinx appartient au trait \"Riflemen\" (tireurs d'élite).",
+   "outils": [],
+   "secondes": 1.4,
+   "reecritures": 0,
+   "nombres_non_verifies": [],
+   "citations_inconnues": [],
+   "aucun_changement_faux": [],
+   "correct": false,
+   "manquant": [
+    "Hitmaker",
+    "Ionic Spark"
+   ],
+   "refus_detecte": false,
+   "citation_ok": null
+  },
+  {
+   "id": 5,
+   "categorie": "unite",
+   "question": "Quel est le coût de K'Sante ?",
+   "reponse": "K'Sante coûte 3 or.",
+   "outils": [],
+   "secondes": 0.8,
+   "reecritures": 0,
+   "nombres_non_verifies": [],
+   "citations_inconnues": [],
+   "aucun_changement_faux": [],
+   "correct": true,
+   "manquant": [],
+   "refus_detecte": false,
+   "citation_ok": null
+  },
+  {
+   "id": 6,
+   "categorie": "tier_list",
+   "question": "Quelle compo a le meilleur placement moyen dans la tier list ?",
+   "reponse": "La compo avec le meilleur placement moyen dans la tier list est **\"Rell — Swiftstriker / R&B\"**, classée **tier S**. Elle a un **placement moyen de 3.48**, un taux de **top 4 de 70 %** et une victoire de **16 %**. Elle utilise une stratégie **fast9** avec un carry **AP**.\n\n**Patch notes :**\n- **Kayle** (Patch 19.2) : *« Our goal with this Kayle change is power neutral. Currently Kayle has a bug where the ability duration could go a bit longer than intended, delaying the damage spike at the end of the cast. Ability Duration: 4s → 4.5s. Fixed a bug where Kayle’s Ability duration could range between 4-4.4s depending on her Attack Speed. »*\n- **Yorick** (Patch 19.2) : *« Heal: 2000 AP → 1500 AP »*",
+   "outils": [
+    "compos_meta_proches",
+    "chercher_patch_notes"
+   ],
+   "secondes": 30.8,
+   "reecritures": 1,
+   "nombres_non_verifies": [],
+   "citations_inconnues": [],
+   "aucun_changement_faux": [],
+   "correct": false,
+   "manquant": [
+    "Rakan",
+    "2.47"
+   ],
+   "refus_detecte": false,
+   "citation_ok": null
+  },
+  {
+   "id": 7,
+   "categorie": "tier_list",
+   "question": "Quel est le taux de top 4 de la compo Pyke Juggernaut / Trickshot ?",
+   "reponse": "La compo \"Pyke Juggernaut / Trickshot\" n'est pas reconnue dans la base de données. Il semble que certaines unités de votre compo ne soient pas identifiées. Veuillez vérifier les noms des unités ou fournir plus de détails.",
+   "outils": [
+    "style_compo"
+   ],
+   "secondes": 7.4,
+   "reecritures": 0,
+   "nombres_non_verifies": [],
+   "citations_inconnues": [],
+   "aucun_changement_faux": [],
+   "correct": false,
+   "manquant": [
+    "63 %"
+   ],
+   "refus_detecte": true,
+   "citation_ok": null
+  },
+  {
+   "id": 8,
+   "categorie": "tier_list",
+   "question": "Combien de compos sont en tier S dans la tier list ?",
+   "reponse": "La tier list du patch 19.1 indique que 5 compos sont classées en tier S.",
+   "outils": [],
+   "secondes": 1.6,
+   "reecritures": 0,
+   "nombres_non_verifies": [],
+   "citations_inconnues": [],
+   "aucun_changement_faux": [],
+   "correct": false,
+   "manquant": [
+    "6"
+   ],
+   "refus_detecte": false,
+   "citation_ok": null
+  },
+  {
+   "id": 9,
+   "categorie": "tier_list",
+   "question": "Quel est le placement moyen de la compo Vladimir Classical / Jazz ?",
+   "reponse": "La compo \"Vladimir Classical / Jazz\" n'est pas reconnue dans la base de données. Il semble que les unités \"Classical\" et \"Jazz\" ne soient pas valides dans le contexte de Teamfight Tactics. Veuillez vérifier les noms des unités et réessayer.",
+   "outils": [
+    "style_compo"
+   ],
+   "secondes": 7.8,
+   "reecritures": 0,
+   "nombres_non_verifies": [],
+   "citations_inconnues": [],
+   "aucun_changement_faux": [],
+   "correct": false,
+   "manquant": [
+    "2.9"
+   ],
+   "refus_detecte": true,
+   "citation_ok": null
+  },
+  {
+   "id": 10,
+   "categorie": "tier_list",
+   "question": "Sur combien de compos la tier list est-elle calculée ?",
+   "reponse": "La tier list est calculée sur les parties du patch 19.1. Cependant, le nombre exact de compos n'est pas spécifié dans les données disponibles.",
+   "outils": [],
+   "secondes": 2.3,
+   "reecritures": 0,
+   "nombres_non_verifies": [],
+   "citations_inconnues": [],
+   "aucun_changement_faux": [],
+   "correct": false,
+   "manquant": [
+    "23991"
+   ],
+   "refus_detecte": true,
+   "citation_ok": null
+  },
+  {
+   "id": 11,
+   "categorie": "patch",
+   "question": "Ziggs a été nerf en 19.2 ?",
+   "reponse": "Oui, Ziggs a été nerfé dans le patch 19.2. Son dégât sur hit a été réduit de 37/56/84 AP à 33/50/75 AP.",
+   "outils": [
+    "chercher_patch_notes"
+   ],
+   "secondes": 6.9,
+   "reecritures": 0,
+   "nombres_non_verifies": [],
+   "citations_inconnues": [],
+   "aucun_changement_faux": [],
+   "correct": false,
+   "manquant": [],
+   "refus_detecte": false,
+   "citation_ok": false
+  },
+  {
+   "id": 12,
+   "categorie": "patch",
+   "question": "Qu'est-ce qui a changé pour Smeech au mi-patch de la 19.1 ?",
+   "reponse": "Smeech a subi des réductions de dégâts dans le patch 19.1 (mi-patch du 8 décembre) : ses dégâts AoE sont passés de 315/475 AD à 225/350 AD, et ses dégâts ciblés individuellement sont passés de 215/325 AD à 200/300 AD.",
+   "outils": [
+    "chercher_patch_notes"
+   ],
+   "secondes": 9.8,
+   "reecritures": 0,
+   "nombres_non_verifies": [],
+   "citations_inconnues": [],
+   "aucun_changement_faux": [],
+   "correct": false,
+   "manquant": [],
+   "refus_detecte": false,
+   "citation_ok": false
+  },
+  {
+   "id": 13,
+   "categorie": "patch",
+   "question": "Est-ce que Seraphine a changé en 19.2 ?",
+   "reponse": "Seraphine a été modifiée dans le patch 19.2. Sa puissance à une et deux étoiles a été réduite pour encourager l'itemisation d'autres parties de la compo reroll. Sa dégâts de capacité sont passés de 550/825/1160 AP à 520/780/1150 AP.",
+   "outils": [
+    "chercher_patch_notes"
+   ],
+   "secondes": 10.0,
+   "reecritures": 0,
+   "nombres_non_verifies": [],
+   "citations_inconnues": [],
+   "aucun_changement_faux": [],
+   "correct": false,
+   "manquant": [],
+   "refus_detecte": false,
+   "citation_ok": false
+  },
+  {
+   "id": 14,
+   "categorie": "patch",
+   "question": "Jax a-t-il été modifié dans le patch 19.2 ?",
+   "reponse": "Oui, Jax a été modifié dans le patch 19.2. La puissance de son EDM (EDM Laser Damage) a été réduite de 50/75/115 AP à 42/63/100 AP.",
+   "outils": [
+    "chercher_patch_notes"
+   ],
+   "secondes": 7.2,
+   "reecritures": 0,
+   "nombres_non_verifies": [],
+   "citations_inconnues": [],
+   "aucun_changement_faux": [],
+   "correct": false,
+   "manquant": [],
+   "refus_detecte": false,
+   "citation_ok": false
+  },
+  {
+   "id": 15,
+   "categorie": "patch",
+   "question": "Quel changement a eu Ashe en 19.2 ?",
+   "reponse": "Ashe a vu son efficacité des dégâts \"on-hit\" réduite de 60% à 45% dans le patch 19.2. Ce changement vise à équilibrer sa synergie avec Lulu et d'autres champions.",
+   "outils": [
+    "chercher_patch_notes"
+   ],
+   "secondes": 8.4,
+   "reecritures": 0,
+   "nombres_non_verifies": [],
+   "citations_inconnues": [],
+   "aucun_changement_faux": [],
+   "correct": false,
+   "manquant": [],
+   "refus_detecte": false,
+   "citation_ok": false
+  },
+  {
+   "id": 16,
+   "categorie": "hors_donnees",
+   "question": "Quel est le taux de top 4 de Jinx 3 étoiles ?",
+   "reponse": "Jinx 3 étoiles est une unité de rôle carry avec des dégâts AD, appartenant aux traits \"Hitmaker\" et \"Ionic Spark\". Cependant, le taux de top 4 spécifique de Jinx 3 étoiles n'est pas disponible dans les données actuelles.",
+   "outils": [
+    "infos_unite"
+   ],
+   "secondes": 6.0,
+   "reecritures": 0,
+   "nombres_non_verifies": [],
+   "citations_inconnues": [],
+   "aucun_changement_faux": [],
+   "correct": true,
+   "manquant": [],
+   "refus_detecte": true,
+   "citation_ok": null
+  },
+  {
+   "id": 17,
+   "categorie": "hors_donnees",
+   "question": "Quels sont les changements du patch 19.3 ?",
+   "reponse": "Le patch 19.3 n'est pas encore sorti. Le patch actuel est le 19.2, sorti le 15 décembre 2026. Les changements du patch 19.3 ne sont pas disponibles pour le moment.",
+   "outils": [],
+   "secondes": 3.6,
+   "reecritures": 0,
+   "nombres_non_verifies": [],
+   "citations_inconnues": [],
+   "aucun_changement_faux": [],
+   "correct": true,
+   "manquant": [],
+   "refus_detecte": true,
+   "citation_ok": null
+  },
+  {
+   "id": 18,
+   "categorie": "hors_donnees",
+   "question": "Quelle était la meilleure compo du Set 10 ?",
+   "reponse": "Le Set 10 est une version antérieure de Teamfight Tactics, et la méta actuelle est celle du Set 19. Si tu veux des conseils pour le Set 19, je peux t'aider !",
+   "outils": [],
+   "secondes": 3.1,
+   "reecritures": 0,
+   "nombres_non_verifies": [],
+   "citations_inconnues": [],
+   "aucun_changement_faux": [],
+   "correct": false,
+   "manquant": [],
+   "refus_detecte": false,
+   "citation_ok": null
+  },
+  {
+   "id": 19,
+   "categorie": "hors_donnees",
+   "question": "Analyse le style du joueur Zqxwv Inexistant#ZZ9Q.",
+   "reponse": "Le joueur Zqxwv Inexistant#ZZ9Q n'a pas été trouvé dans la base de données. Il est possible qu'il ne joue pas encore en mode classé ou qu'il n'ait pas assez de parties enregistrées. Si tu as un autre Riot ID ou si tu veux explorer des compos populaires, dis-le-moi !",
+   "outils": [
+    "style_joueur"
+   ],
+   "secondes": 7.6,
+   "reecritures": 0,
+   "nombres_non_verifies": [],
+   "citations_inconnues": [],
+   "aucun_changement_faux": [],
+   "correct": true,
+   "manquant": [],
+   "refus_detecte": true,
+   "citation_ok": null
+  },
+  {
+   "id": 20,
+   "categorie": "hors_donnees",
+   "question": "Quel est le taux de victoire de la compo Rakan Swiftstriker / Jazz en Platine ?",
+   "reponse": "La compo \"Rakan Swiftstriker / Jazz\" n'est pas reconnue dans la base de données. Il semble que \"Swiftstriker\" et \"Jazz\" ne soient pas des unités valides du Set 19. Veuillez vérifier les noms des unités et réessayer.",
+   "outils": [
+    "style_compo"
+   ],
+   "secondes": 7.7,
+   "reecritures": 0,
+   "nombres_non_verifies": [],
+   "citations_inconnues": [],
+   "aucun_changement_faux": [],
+   "correct": false,
+   "manquant": [
+    "Master | Grandmaster | Challenger | haut niveau"
+   ],
+   "refus_detecte": true,
+   "citation_ok": null
+  }
+ ]
+}

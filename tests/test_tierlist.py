@@ -20,7 +20,7 @@ def test_oos_r2_perfect_and_useless():
 
 
 def _df(rows):
-    return pd.DataFrame(rows, columns=["carry", "units", "top4"])
+    return pd.DataFrame(rows, columns=["anchor", "units", "top4"])
 
 
 def test_merge_variants_joins_same_comp_only():

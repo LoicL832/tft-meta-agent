@@ -1,0 +1,70 @@
+# Résultats de l'évaluation
+
+Synthèse des 5 points d'évaluation. Le détail et les commandes pour reproduire sont dans les fichiers cités.
+
+## 1. Fiabilité de l'agent — [agent_results.md](agent_results.md)
+
+20 questions de référence : unités, tier list, patch notes (citation complète exigée) et questions hors données
+(l'agent doit dire que l'information manque). Les réponses attendues ont été relevées dans les données
+statiques, la tier list et le texte des patch notes, pas dans les réponses des outils.
+
+| | justes | chiffres non vérifiés | latence médiane |
+|---|---|---|---|
+| Qwen3 30B-A3B, avant les contrôles et l'outil `tier_list` | 12/20 | 2 (faux positifs du contrôle) | 3,6 s |
+| **Qwen3 30B-A3B, après** | **19/20** | **0** | 4,4 s |
+| Qwen3 14B, avant | 7/20 | 0 | 7,2 s |
+| Qwen3 14B, après | 18/20 | 0 | 7,5 s |
+
+Ce que l'évaluation a fait corriger : un outil `tier_list` (aucun moyen de chercher une compo par son nom),
+un contrôle des citations manquantes, un contrôle des décomptes inventés (« 3 compos en tier S » au lieu de 6),
+et deux trous du contrôle des nombres trouvés en relisant les réponses (« 23 991 » lu comme deux nombres ;
+le « 1. » d'une liste du prompt qui autorisait « 100 »).
+
+**Modèle retenu : Qwen3 30B-A3B**, un peu plus juste et environ deux fois plus rapide que Qwen3 14B.
+
+## 2. Style détecté — [style_results.md](style_results.md), [v2](style_results_v2.md), [contrôle](style_results_holdout.md)
+
+Plateaux du Set 19 annotés à la main (stratégie reroll / fast8 / fast9, carry AD / AP / hybride), sans voir
+le style calculé. « Les deux » = stratégie et type de carry justes.
+
+| plateau complet (unités, étoiles, objets, niveau) | stratégie | type de carry | les deux |
+|---|---|---|---|
+| v1, 20 plateaux (chiffres officiels) | 85 % | 35 % | 30 % |
+| v2, mêmes 20 plateaux (corrigé après revue) | 85 % | 45 % | 35 % |
+| **v2, 10 plateaux de contrôle tirés après la correction** | **90 %** | **90 %** | **80 %** |
+
+La revue des désaccords a trouvé un défaut : le carry était l'unité au plus grand nombre d'objets, quels
+qu'ils soient, si bien qu'un tank couvert d'objets défensifs pouvait devenir le carry. La v2 prend l'unité
+qui porte le plus d'objets offensifs. Les 10 plateaux de contrôle, jamais vus, montrent que la correction
+ne marche pas seulement sur les cas qui l'ont motivée.
+
+**Limite principale** : une compo saisie sans objets (« Annie*3, Zac, Taric ») ne permet pas de deviner le
+type de carry (20 à 30 % de justes), alors que la stratégie reste bonne (70 à 80 %).
+
+## 3. Méta — mêmes fichiers
+
+Compos recommandées à partir de la saisie du joueur :
+
+| | 1re compo du même style | top 3 avec un top 4 > 50 % | top 4 moyen de la 1re compo |
+|---|---|---|---|
+| v1, 20 plateaux | 15 % | 62 % | 54 % |
+| v2, 20 plateaux | 35 % | 63 % | 54 % |
+| v2, 10 plateaux de contrôle | 30 % | 50 % | 57 % |
+
+Un joueur au hasard fait 50 % de top 4. Les recommandations partent de la saisie sans objets : leur
+faiblesse vient surtout de celle du type de carry ci-dessus.
+
+## 4. Tier list — [tierlist_methods.md](tierlist_methods.md), [comparaison publique](tierlist_public_comparison.md)
+
+43 archétypes sur 23 991 compos (Challenger à Master, EUW, patch 19.1). Le choix de compo explique environ
+7 % de la variance du placement sur des parties non vues (R² = 0,072) : le reste dépend du joueur et du lobby.
+La comparaison avec une tier list publique est à remplir à la main (pas de scraping).
+
+## Limites
+
+- Un seul annotateur, 20 + 10 plateaux : un plateau vaut 5 à 10 points.
+- « Hybride » n'a pas le même sens pour l'annotateur (deux carrys, un AD et un AP) et pour l'outil (un seul
+  carry aux dégâts mixtes) : ces plateaux comptent comme des erreurs de type de carry.
+- Les plateaux de contrôle ont été tirés en répartissant les styles selon le calcul de la v2.
+- Données du seul haut niveau (biais du survivant) ; tier list calculée sur la 19.1, patch actuel 19.2.
+- 20 questions pour l'agent : un bon ordre de grandeur, pas une mesure fine.

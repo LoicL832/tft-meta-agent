@@ -314,6 +314,7 @@ def compos_meta_proches(profil: dict | None = None, k: int = 3, tier_min: str = 
         "source": f"tier list maison, Set {tl['set']}, {tl['n_boards']} compos ({tl['period']})",
         "tiers_retenus": list(allowed),
         "filtres": {k: v for k, v in (("strategie", strategie), ("degats", degats)) if v},
+        "nb_resultats": len(scored[: max(1, int(k))]),
         "compos": [
             {**_archetype_summary(a), "distance_style": round(style_distance(target, a["style"]["vector"]), 3),
              "unites_du_noyau_deja_jouees": round(_overlap(units, a["core_units"]), 2)}
@@ -321,6 +322,55 @@ def compos_meta_proches(profil: dict | None = None, k: int = 3, tier_min: str = 
         ],
         **({"note": "aucune compo de la tier list ne respecte ces filtres à ce tier : "
                     "essaie un tier_min plus bas"} if not scored else {}),
+    }
+
+
+# --- tier list --------------------------------------------------------------
+PLAYER_LEVEL = "Challenger, Grandmaster et Master (EUW) uniquement"
+TRIS = {"placement": lambda a: a["avg_placement"], "top4": lambda a: -a["top4_rate"],
+        "victoire": lambda a: -a["win_rate"], "popularite": lambda a: -a["n"]}
+
+
+def _tokens(s: str) -> set[str]:
+    return {t for t in re.split(r"[^a-z0-9&]+", s.lower()) if len(t) > 1}
+
+
+def tier_list(tier: str | None = None, unite: str | None = None, nom: str | None = None,
+              tri: str = "placement", k: int = 10) -> dict:
+    """Compos de la tier list maison, filtrées par tier, par unité ou par nom, avec leurs stats."""
+    tl = _tierlist()
+    archs = list(tl["archetypes"])
+    if tri not in TRIS:
+        return {"erreur": f"tri inconnu : {tri}", "valeurs": list(TRIS)}
+    filtres = {}
+    if tier:
+        if tier.strip().upper() not in ("S", "A", "B", "C", "D"):
+            return {"erreur": f"tier inconnu : {tier} (S, A, B, C ou D)", "niveau_des_joueurs": PLAYER_LEVEL}
+        archs = [a for a in archs if a["tier"] == tier.strip().upper()]
+        filtres["tier"] = tier.strip().upper()
+    if unite:
+        api, sugg = resolve_unit(unite)
+        if api is None:
+            return {"erreur": f"unité inconnue : {unite}", "suggestions": sugg}
+        archs = [a for a in archs if a["carry"] == api or api in a["core_units"]]
+        filtres["unite"] = unit_name(api)
+    ranked = sorted(archs, key=TRIS[tri])
+    if nom:
+        q = _tokens(nom)
+        scored = [(len(q & _tokens(a["name"])) / len(q), a) for a in ranked] if q else []
+        best = max((x for x, _ in scored), default=0)
+        ranked = [a for x, a in scored if x == best and best >= 0.5]
+        filtres["nom"] = nom
+    tiers = Counter(a["tier"] for a in tl["archetypes"])
+    return {
+        "source": f"tier list maison, Set {tl['set']}, {tl['n_boards']} compos ({tl['period']})",
+        "patch_des_donnees": patch_context().get("patch_tier_list"),
+        "niveau_des_joueurs": PLAYER_LEVEL,
+        "nb_compos_par_tier": {t: tiers[t] for t in sorted(tiers)},
+        "nb_archetypes": len(tl["archetypes"]),
+        "filtres": filtres, "tri": tri, "nb_resultats": len(ranked),
+        "compos": [_archetype_summary(a) for a in ranked[: max(1, int(k))]],
+        **({"note": "aucune compo de la tier list ne correspond"} if not ranked else {}),
     }
 
 
@@ -466,6 +516,17 @@ def chercher_patch_notes(question: str = "", unites: list[str] | None = None,
 # --- description pour Ollama ------------------------------------------------
 TOOL_SPECS = [
     {"type": "function", "function": {
+        "name": "tier_list",
+        "description": "Compos de la tier list maison avec leurs stats (tier, placement moyen, top 4, victoire, "
+                       "nombre de compos), et le nombre de compos par tier. Pour une question sur une compo "
+                       "nommée, sur une unité dans la méta ou sur les meilleures compos.",
+        "parameters": {"type": "object", "properties": {
+            "tier": {"type": "string", "enum": ["S", "A", "B", "C", "D"]},
+            "unite": {"type": "string", "description": "unité présente dans le noyau ou carry de la compo"},
+            "nom": {"type": "string", "description": "nom de la compo, ex. « Pyke Juggernaut / Trickshot »"},
+            "tri": {"type": "string", "enum": list(TRIS), "description": "défaut : placement moyen"},
+            "k": {"type": "integer", "description": "nombre de compos (défaut 10)"}}}}},
+    {"type": "function", "function": {
         "name": "infos_unite",
         "description": "Coût, traits, rôle (carry/bruiser/tank) et type de dégâts (AP/AD) d'une unité du set courant.",
         "parameters": {"type": "object", "required": ["nom"], "properties": {
@@ -515,7 +576,8 @@ TOOL_SPECS = [
 ]
 
 TOOLS = {"infos_unite": infos_unite, "style_compo": style_compo, "style_joueur": style_joueur,
-         "compos_meta_proches": compos_meta_proches, "chercher_patch_notes": chercher_patch_notes}
+         "compos_meta_proches": compos_meta_proches, "chercher_patch_notes": chercher_patch_notes,
+         "tier_list": tier_list}
 
 
 def call_tool(name: str, arguments: dict | str | None) -> dict:

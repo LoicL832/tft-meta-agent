@@ -48,13 +48,13 @@
    "tier": "S",
    "style": {
     "strategy": "fast9",
-    "strategy_share": 0.766,
+    "strategy_share": 0.677,
     "carry_damage": "AP",
     "vector": {
      "reroll": 0.008,
-     "fast9": 0.766,
-     "carry_ap": 0.774,
-     "carry_cost": 0.81,
+     "fast9": 0.677,
+     "carry_ap": 1.0,
+     "carry_cost": 0.66,
      "frontline_share": 0.489,
      "avg_cost": 0.559,
      "level": 0.939
@@ -93,13 +93,13 @@
    "tier": "S",
    "style": {
     "strategy": "fast9",
-    "strategy_share": 0.989,
+    "strategy_share": 0.998,
     "carry_damage": "AP",
     "vector": {
-     "reroll": 0.009,
-     "fast9": 0.989,
-     "carry_ap": 0.614,
-     "carry_cost": 0.765,
+     "reroll": 0.0,
+     "fast9": 0.998,
+     "carry_ap": 0.519,
+     "carry_cost": 0.661,
      "frontline_share": 0.544,
      "avg_cost": 0.544,
      "level": 0.923
@@ -137,13 +137,13 @@
    "tier": "S",
    "style": {
     "strategy": "fast9",
-    "strategy_share": 0.898,
+    "strategy_share": 0.913,
     "carry_damage": "AD",
     "vector": {
-     "reroll": 0.094,
-     "fast9": 0.898,
-     "carry_ap": 0.433,
-     "carry_cost": 0.669,
+     "reroll": 0.079,
+     "fast9": 0.913,
+     "carry_ap": 0.276,
+     "carry_cost": 0.598,
      "frontline_share": 0.551,
      "avg_cost": 0.496,
      "level": 0.939
@@ -182,13 +182,13 @@
    "tier": "S",
    "style": {
     "strategy": "fast9",
-    "strategy_share": 0.732,
+    "strategy_share": 0.58,
     "carry_damage": "AP",
     "vector": {
      "reroll": 0.0,
-     "fast9": 0.732,
-     "carry_ap": 0.741,
-     "carry_cost": 0.717,
+     "fast9": 0.58,
+     "carry_ap": 0.973,
+     "carry_cost": 0.577,
      "frontline_share": 0.574,
      "avg_cost": 0.518,
      "level": 0.943
@@ -226,12 +226,12 @@
    "style": {
     "strategy": "reroll",
     "strategy_share": 1.0,
-    "carry_damage": "AP",
+    "carry_damage": "AD",
     "vector": {
      "reroll": 1.0,
      "fast9": 0.0,
-     "carry_ap": 0.615,
-     "carry_cost": 0.288,
+     "carry_ap": 0.34,
+     "carry_cost": 0.297,
      "frontline_share": 0.483,
      "avg_cost": 0.351,
      "level": 0.825
@@ -273,10 +273,10 @@
     "strategy_share": 0.972,
     "carry_damage": "AD",
     "vector": {
-     "reroll": 0.004,
+     "reroll": 0.001,
      "fast9": 0.972,
-     "carry_ap": 0.296,
-     "carry_cost": 0.652,
+     "carry_ap": 0.157,
+     "carry_cost": 0.596,
      "frontline_share": 0.662,
      "avg_cost": 0.477,
      "level": 0.922
@@ -313,13 +313,13 @@
    "tier": "A",
    "style": {
     "strategy": "fast9",
-    "strategy_share": 0.749,
+    "strategy_share": 0.697,
     "carry_damage": "AP",
     "vector": {
-     "reroll": 0.011,
-     "fast9": 0.749,
-     "carry_ap": 0.966,
-     "carry_cost": 0.649,
+     "reroll": 0.002,
+     "fast9": 0.697,
+     "carry_ap": 0.979,
+     "carry_cost": 0.602,
      "frontline_share": 0.52,
      "avg_cost": 0.561,
      "level": 0.9
@@ -357,13 +357,13 @@
    "tier": "A",
    "style": {
     "strategy": "reroll",
-    "strategy_share": 0.998,
-    "carry_damage": "hybride",
+    "strategy_share": 0.976,
+    "carry_damage": "AP",
     "vector": {
-     "reroll": 0.998,
-     "fast9": 0.001,
-     "carry_ap": 0.655,
-     "carry_cost": 0.292,
+     "reroll": 0.976,
+     "fast9": 0.019,
+     "carry_ap": 0.85,
+     "carry_cost": 0.32,
      "frontline_share": 0.794,
      "avg_cost": 0.383,
      "level": 0.851
@@ -398,13 +398,13 @@
    "tier": "A",
    "style": {
     "strategy": "fast9",
-    "strategy_share": 0.918,
+    "strategy_share": 0.934,
     "carry_damage": "AD",
     "vector": {
-     "reroll": 0.082,
-     "fast9": 0.918,
-     "carry_ap": 0.475,
-     "carry_cost": 0.686,
+     "reroll": 0.066,
+     "fast9": 0.934,
+     "carry_ap": 0.279,
+     "carry_cost": 0.632,
      "frontline_share": 0.506,
      "avg_cost": 0.604,
      "level": 0.941
@@ -448,8 +448,8 @@
     "vector": {
      "reroll": 0.0,
      "fast9": 0.992,
-     "carry_ap": 0.402,
-     "carry_cost": 0.71,
+     "carry_ap": 0.262,
+     "carry_cost": 0.639,
      "frontline_share": 0.553,
      "avg_cost": 0.624,
      "level": 0.92
@@ -488,13 +488,13 @@
    "tier": "A",
    "style": {
     "strategy": "fast9",
-    "strategy_share": 0.976,
+    "strategy_share": 0.984,
     "carry_damage": "AD",
     "vector": {
-     "reroll": 0.024,
-     "fast9": 0.976,
-     "carry_ap": 0.319,
-     "carry_cost": 0.801,
+     "reroll": 0.016,
+     "fast9": 0.984,
+     "carry_ap": 0.101,
+     "carry_cost": 0.721,
      "frontline_share": 0.663,
      "avg_cost": 0.61,
      "level": 0.952
@@ -531,13 +531,13 @@
    "tier": "A",
    "style": {
     "strategy": "fast9",
-    "strategy_share": 0.732,
+    "strategy_share": 0.668,
     "carry_damage": "AP",
     "vector": {
-     "reroll": 0.052,
-     "fast9": 0.732,
-     "carry_ap": 0.504,
-     "carry_cost": 0.679,
+     "reroll": 0.044,
+     "fast9": 0.668,
+     "carry_ap": 0.848,
+     "carry_cost": 0.589,
      "frontline_share": 0.575,
      "avg_cost": 0.499,
      "level": 0.908
@@ -576,13 +576,13 @@
    "tier": "B",
    "style": {
     "strategy": "fast9",
-    "strategy_share": 0.94,
+    "strategy_share": 0.964,
     "carry_damage": "AD",
     "vector": {
-     "reroll": 0.06,
-     "fast9": 0.94,
-     "carry_ap": 0.331,
-     "carry_cost": 0.85,
+     "reroll": 0.036,
+     "fast9": 0.964,
+     "carry_ap": 0.367,
+     "carry_cost": 0.711,
      "frontline_share": 0.603,
      "avg_cost": 0.582,
      "level": 0.942
@@ -619,14 +619,14 @@
    "win_rate": 0.11,
    "tier": "B",
    "style": {
-    "strategy": "fast9",
-    "strategy_share": 0.547,
+    "strategy": "fast8",
+    "strategy_share": 0.549,
     "carry_damage": "AP",
     "vector": {
-     "reroll": 0.007,
-     "fast9": 0.547,
-     "carry_ap": 0.76,
-     "carry_cost": 0.615,
+     "reroll": 0.002,
+     "fast9": 0.448,
+     "carry_ap": 0.979,
+     "carry_cost": 0.573,
      "frontline_share": 0.501,
      "avg_cost": 0.545,
      "level": 0.883
@@ -664,13 +664,13 @@
    "tier": "B",
    "style": {
     "strategy": "fast8",
-    "strategy_share": 0.68,
+    "strategy_share": 0.874,
     "carry_damage": "AP",
     "vector": {
-     "reroll": 0.005,
-     "fast9": 0.314,
-     "carry_ap": 0.722,
-     "carry_cost": 0.673,
+     "reroll": 0.003,
+     "fast9": 0.122,
+     "carry_ap": 0.952,
+     "carry_cost": 0.579,
      "frontline_share": 0.532,
      "avg_cost": 0.504,
      "level": 0.894
@@ -704,13 +704,13 @@
    "tier": "B",
    "style": {
     "strategy": "reroll",
-    "strategy_share": 0.806,
-    "carry_damage": "AP",
+    "strategy_share": 0.776,
+    "carry_damage": "AD",
     "vector": {
-     "reroll": 0.806,
-     "fast9": 0.179,
-     "carry_ap": 0.716,
-     "carry_cost": 0.45,
+     "reroll": 0.776,
+     "fast9": 0.194,
+     "carry_ap": 0.493,
+     "carry_cost": 0.439,
      "frontline_share": 0.706,
      "avg_cost": 0.454,
      "level": 0.863
@@ -748,13 +748,13 @@
    "tier": "B",
    "style": {
     "strategy": "fast9",
-    "strategy_share": 0.795,
-    "carry_damage": "AP",
+    "strategy_share": 0.799,
+    "carry_damage": "AD",
     "vector": {
-     "reroll": 0.141,
-     "fast9": 0.795,
-     "carry_ap": 0.671,
-     "carry_cost": 0.629,
+     "reroll": 0.08,
+     "fast9": 0.799,
+     "carry_ap": 0.357,
+     "carry_cost": 0.596,
      "frontline_share": 0.509,
      "avg_cost": 0.527,
      "level": 0.914
@@ -793,13 +793,13 @@
    "tier": "B",
    "style": {
     "strategy": "fast9",
-    "strategy_share": 0.979,
+    "strategy_share": 0.993,
     "carry_damage": "AD",
     "vector": {
-     "reroll": 0.021,
-     "fast9": 0.979,
-     "carry_ap": 0.215,
-     "carry_cost": 0.838,
+     "reroll": 0.007,
+     "fast9": 0.993,
+     "carry_ap": 0.106,
+     "carry_cost": 0.719,
      "frontline_share": 0.65,
      "avg_cost": 0.618,
      "level": 0.939
@@ -836,13 +836,13 @@
    "tier": "B",
    "style": {
     "strategy": "reroll",
-    "strategy_share": 0.853,
+    "strategy_share": 0.804,
     "carry_damage": "AD",
     "vector": {
-     "reroll": 0.853,
-     "fast9": 0.049,
-     "carry_ap": 0.158,
-     "carry_cost": 0.45,
+     "reroll": 0.804,
+     "fast9": 0.054,
+     "carry_ap": 0.022,
+     "carry_cost": 0.474,
      "frontline_share": 0.724,
      "avg_cost": 0.447,
      "level": 0.807
@@ -879,13 +879,13 @@
    "tier": "B",
    "style": {
     "strategy": "reroll",
-    "strategy_share": 0.927,
+    "strategy_share": 0.866,
     "carry_damage": "AP",
     "vector": {
-     "reroll": 0.927,
-     "fast9": 0.049,
-     "carry_ap": 0.963,
-     "carry_cost": 0.446,
+     "reroll": 0.866,
+     "fast9": 0.061,
+     "carry_ap": 0.976,
+     "carry_cost": 0.453,
      "frontline_share": 0.635,
      "avg_cost": 0.439,
      "level": 0.812
@@ -924,13 +924,13 @@
    "tier": "B",
    "style": {
     "strategy": "fast8",
-    "strategy_share": 0.658,
+    "strategy_share": 0.826,
     "carry_damage": "AD",
     "vector": {
-     "reroll": 0.019,
-     "fast9": 0.323,
-     "carry_ap": 0.349,
-     "carry_cost": 0.678,
+     "reroll": 0.005,
+     "fast9": 0.169,
+     "carry_ap": 0.288,
+     "carry_cost": 0.589,
      "frontline_share": 0.54,
      "avg_cost": 0.516,
      "level": 0.903
@@ -968,13 +968,13 @@
    "tier": "B",
    "style": {
     "strategy": "reroll",
-    "strategy_share": 1.0,
+    "strategy_share": 0.997,
     "carry_damage": "AP",
     "vector": {
-     "reroll": 1.0,
-     "fast9": 0.0,
-     "carry_ap": 0.971,
-     "carry_cost": 0.286,
+     "reroll": 0.997,
+     "fast9": 0.003,
+     "carry_ap": 0.994,
+     "carry_cost": 0.328,
      "frontline_share": 0.352,
      "avg_cost": 0.394,
      "level": 0.881
@@ -1007,13 +1007,13 @@
    "tier": "B",
    "style": {
     "strategy": "fast9",
-    "strategy_share": 0.509,
-    "carry_damage": "AD",
+    "strategy_share": 0.582,
+    "carry_damage": "AP",
     "vector": {
-     "reroll": 0.291,
-     "fast9": 0.509,
-     "carry_ap": 0.455,
-     "carry_cost": 0.566,
+     "reroll": 0.182,
+     "fast9": 0.582,
+     "carry_ap": 0.545,
+     "carry_cost": 0.574,
      "frontline_share": 0.728,
      "avg_cost": 0.539,
      "level": 0.9
@@ -1050,13 +1050,13 @@
    "tier": "B",
    "style": {
     "strategy": "fast9",
-    "strategy_share": 0.856,
+    "strategy_share": 0.742,
     "carry_damage": "AP",
     "vector": {
-     "reroll": 0.01,
-     "fast9": 0.856,
-     "carry_ap": 0.763,
-     "carry_cost": 0.77,
+     "reroll": 0.0,
+     "fast9": 0.742,
+     "carry_ap": 0.938,
+     "carry_cost": 0.654,
      "frontline_share": 0.639,
      "avg_cost": 0.581,
      "level": 0.929
@@ -1094,13 +1094,13 @@
    "tier": "C",
    "style": {
     "strategy": "reroll",
-    "strategy_share": 1.0,
+    "strategy_share": 0.974,
     "carry_damage": "AP",
     "vector": {
-     "reroll": 1.0,
-     "fast9": 0.0,
-     "carry_ap": 0.874,
-     "carry_cost": 0.409,
+     "reroll": 0.974,
+     "fast9": 0.006,
+     "carry_ap": 0.802,
+     "carry_cost": 0.445,
      "frontline_share": 0.716,
      "avg_cost": 0.405,
      "level": 0.82
@@ -1135,13 +1135,13 @@
    "tier": "C",
    "style": {
     "strategy": "reroll",
-    "strategy_share": 0.968,
+    "strategy_share": 0.935,
     "carry_damage": "AP",
     "vector": {
-     "reroll": 0.968,
-     "fast9": 0.032,
-     "carry_ap": 0.992,
-     "carry_cost": 0.438,
+     "reroll": 0.935,
+     "fast9": 0.04,
+     "carry_ap": 0.976,
+     "carry_cost": 0.462,
      "frontline_share": 0.485,
      "avg_cost": 0.474,
      "level": 0.824
@@ -1178,13 +1178,13 @@
    "tier": "C",
    "style": {
     "strategy": "reroll",
-    "strategy_share": 0.915,
+    "strategy_share": 0.906,
     "carry_damage": "AD",
     "vector": {
-     "reroll": 0.915,
-     "fast9": 0.067,
-     "carry_ap": 0.308,
-     "carry_cost": 0.447,
+     "reroll": 0.906,
+     "fast9": 0.071,
+     "carry_ap": 0.036,
+     "carry_cost": 0.46,
      "frontline_share": 0.629,
      "avg_cost": 0.505,
      "level": 0.856
@@ -1220,13 +1220,13 @@
    "tier": "C",
    "style": {
     "strategy": "reroll",
-    "strategy_share": 0.969,
+    "strategy_share": 0.961,
     "carry_damage": "AD",
     "vector": {
-     "reroll": 0.969,
-     "fast9": 0.022,
-     "carry_ap": 0.286,
-     "carry_cost": 0.436,
+     "reroll": 0.961,
+     "fast9": 0.025,
+     "carry_ap": 0.053,
+     "carry_cost": 0.448,
      "frontline_share": 0.481,
      "avg_cost": 0.433,
      "level": 0.839
@@ -1265,13 +1265,13 @@
    "tier": "C",
    "style": {
     "strategy": "fast8",
-    "strategy_share": 0.497,
+    "strategy_share": 0.594,
     "carry_damage": "AP",
     "vector": {
-     "reroll": 0.015,
-     "fast9": 0.487,
-     "carry_ap": 0.924,
-     "carry_cost": 0.631,
+     "reroll": 0.01,
+     "fast9": 0.396,
+     "carry_ap": 0.959,
+     "carry_cost": 0.585,
      "frontline_share": 0.641,
      "avg_cost": 0.55,
      "level": 0.905
@@ -1309,13 +1309,13 @@
    "tier": "C",
    "style": {
     "strategy": "fast9",
-    "strategy_share": 0.847,
+    "strategy_share": 0.871,
     "carry_damage": "AD",
     "vector": {
-     "reroll": 0.047,
-     "fast9": 0.847,
-     "carry_ap": 0.353,
-     "carry_cost": 0.723,
+     "reroll": 0.024,
+     "fast9": 0.871,
+     "carry_ap": 0.247,
+     "carry_cost": 0.632,
      "frontline_share": 0.545,
      "avg_cost": 0.545,
      "level": 0.922
@@ -1353,13 +1353,13 @@
    "tier": "C",
    "style": {
     "strategy": "reroll",
-    "strategy_share": 0.998,
+    "strategy_share": 0.995,
     "carry_damage": "AP",
     "vector": {
-     "reroll": 0.998,
+     "reroll": 0.995,
      "fast9": 0.0,
-     "carry_ap": 0.995,
-     "carry_cost": 0.378,
+     "carry_ap": 0.945,
+     "carry_cost": 0.357,
      "frontline_share": 0.586,
      "avg_cost": 0.379,
      "level": 0.825
@@ -1396,13 +1396,13 @@
    "tier": "C",
    "style": {
     "strategy": "fast9",
-    "strategy_share": 0.747,
+    "strategy_share": 0.788,
     "carry_damage": "AP",
     "vector": {
-     "reroll": 0.124,
-     "fast9": 0.747,
-     "carry_ap": 0.77,
-     "carry_cost": 0.627,
+     "reroll": 0.088,
+     "fast9": 0.788,
+     "carry_ap": 0.724,
+     "carry_cost": 0.631,
      "frontline_share": 0.614,
      "avg_cost": 0.472,
      "level": 0.899
@@ -1437,13 +1437,13 @@
    "tier": "C",
    "style": {
     "strategy": "fast9",
-    "strategy_share": 0.925,
+    "strategy_share": 1.0,
     "carry_damage": "AD",
     "vector": {
-     "reroll": 0.075,
-     "fast9": 0.925,
-     "carry_ap": 0.396,
-     "carry_cost": 0.771,
+     "reroll": 0.0,
+     "fast9": 1.0,
+     "carry_ap": 0.264,
+     "carry_cost": 0.717,
      "frontline_share": 0.519,
      "avg_cost": 0.604,
      "level": 0.947
@@ -1480,13 +1480,13 @@
    "tier": "C",
    "style": {
     "strategy": "reroll",
-    "strategy_share": 0.983,
+    "strategy_share": 0.931,
     "carry_damage": "AD",
     "vector": {
-     "reroll": 0.983,
-     "fast9": 0.017,
-     "carry_ap": 0.276,
-     "carry_cost": 0.318,
+     "reroll": 0.931,
+     "fast9": 0.034,
+     "carry_ap": 0.052,
+     "carry_cost": 0.31,
      "frontline_share": 0.693,
      "avg_cost": 0.396,
      "level": 0.829
@@ -1521,13 +1521,13 @@
    "tier": "D",
    "style": {
     "strategy": "fast9",
-    "strategy_share": 0.603,
+    "strategy_share": 0.586,
     "carry_damage": "AD",
     "vector": {
-     "reroll": 0.138,
-     "fast9": 0.603,
-     "carry_ap": 0.345,
-     "carry_cost": 0.626,
+     "reroll": 0.103,
+     "fast9": 0.586,
+     "carry_ap": 0.138,
+     "carry_cost": 0.547,
      "frontline_share": 0.469,
      "avg_cost": 0.49,
      "level": 0.893
@@ -1564,13 +1564,13 @@
    "tier": "D",
    "style": {
     "strategy": "fast9",
-    "strategy_share": 0.622,
+    "strategy_share": 0.733,
     "carry_damage": "AD",
     "vector": {
-     "reroll": 0.256,
-     "fast9": 0.622,
-     "carry_ap": 0.389,
-     "carry_cost": 0.544,
+     "reroll": 0.133,
+     "fast9": 0.733,
+     "carry_ap": 0.3,
+     "carry_cost": 0.59,
      "frontline_share": 0.535,
      "avg_cost": 0.468,
      "level": 0.886
@@ -1601,13 +1601,13 @@
    "tier": "D",
    "style": {
     "strategy": "fast9",
-    "strategy_share": 0.639,
-    "carry_damage": "AD",
+    "strategy_share": 0.721,
+    "carry_damage": "AP",
     "vector": {
-     "reroll": 0.328,
-     "fast9": 0.639,
-     "carry_ap": 0.492,
-     "carry_cost": 0.674,
+     "reroll": 0.262,
+     "fast9": 0.721,
+     "carry_ap": 0.607,
+     "carry_cost": 0.651,
      "frontline_share": 0.51,
      "avg_cost": 0.54,
      "level": 0.949
@@ -1646,7 +1646,7 @@
      "reroll": 0.433,
      "fast9": 0.373,
      "carry_ap": 0.657,
-     "carry_cost": 0.484,
+     "carry_cost": 0.461,
      "frontline_share": 0.697,
      "avg_cost": 0.462,
      "level": 0.867
@@ -1680,13 +1680,13 @@
    "tier": "D",
    "style": {
     "strategy": "fast9",
-    "strategy_share": 0.769,
-    "carry_damage": "AP",
+    "strategy_share": 0.731,
+    "carry_damage": "AD",
     "vector": {
-     "reroll": 0.019,
-     "fast9": 0.769,
-     "carry_ap": 0.519,
-     "carry_cost": 0.651,
+     "reroll": 0.0,
+     "fast9": 0.731,
+     "carry_ap": 0.096,
+     "carry_cost": 0.591,
      "frontline_share": 0.504,
      "avg_cost": 0.542,
      "level": 0.896
@@ -1721,14 +1721,14 @@
    "win_rate": 0.034,
    "tier": "D",
    "style": {
-    "strategy": "fast9",
-    "strategy_share": 0.533,
+    "strategy": "fast8",
+    "strategy_share": 0.488,
     "carry_damage": "AD",
     "vector": {
-     "reroll": 0.041,
-     "fast9": 0.533,
-     "carry_ap": 0.323,
-     "carry_cost": 0.628,
+     "reroll": 0.033,
+     "fast9": 0.478,
+     "carry_ap": 0.1,
+     "carry_cost": 0.583,
      "frontline_share": 0.644,
      "avg_cost": 0.454,
      "level": 0.884
@@ -1765,12 +1765,12 @@
    "style": {
     "strategy": "reroll",
     "strategy_share": 1.0,
-    "carry_damage": "AP",
+    "carry_damage": "AD",
     "vector": {
      "reroll": 1.0,
      "fast9": 0.0,
-     "carry_ap": 0.548,
-     "carry_cost": 0.29,
+     "carry_ap": 0.403,
+     "carry_cost": 0.293,
      "frontline_share": 0.376,
      "avg_cost": 0.329,
      "level": 0.768
@@ -1808,13 +1808,13 @@
    "tier": "D",
    "style": {
     "strategy": "fast8",
-    "strategy_share": 0.921,
+    "strategy_share": 0.974,
     "carry_damage": "AP",
     "vector": {
-     "reroll": 0.01,
-     "fast9": 0.068,
-     "carry_ap": 0.864,
-     "carry_cost": 0.588,
+     "reroll": 0.005,
+     "fast9": 0.021,
+     "carry_ap": 0.963,
+     "carry_cost": 0.572,
      "frontline_share": 0.598,
      "avg_cost": 0.525,
      "level": 0.84
@@ -1852,13 +1852,13 @@
    "tier": "D",
    "style": {
     "strategy": "fast9",
-    "strategy_share": 0.527,
-    "carry_damage": "AP",
+    "strategy_share": 0.546,
+    "carry_damage": "AD",
     "vector": {
-     "reroll": 0.01,
-     "fast9": 0.527,
-     "carry_ap": 0.873,
-     "carry_cost": 0.643,
+     "reroll": 0.0,
+     "fast9": 0.546,
+     "carry_ap": 0.395,
+     "carry_cost": 0.618,
      "frontline_share": 0.478,
      "avg_cost": 0.496,
      "level": 0.867
