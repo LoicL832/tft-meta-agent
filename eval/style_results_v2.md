@@ -19,7 +19,7 @@
 
 ## Limites
 
-- Un seul annotateur et 20 plateaux : à 20 cas, un écart de 5 points correspond à un seul plateau.
+- Un seul annotateur et 20 plateaux : un écart de 5 points correspond à un seul plateau.
 - L'annotation est un jugement humain : sur un plateau ambigu (niveau 9 avec plusieurs 3 étoiles, carry hybride), deux joueurs peuvent répondre différemment. Le score « sûrs » isole ces cas.
 - Chiffre officiel : première annotation, avant toute revue des désaccords.
 

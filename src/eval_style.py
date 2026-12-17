@@ -137,7 +137,7 @@ def evaluate(cases: list[dict], df: pd.DataFrame) -> str:
         f"- top 4 moyen de la 1re compo recommandée : {round(sum(r['rates'][0] for r in res) / n)} % "
         "(un joueur au hasard fait 50 %)", "",
         "## Limites", "",
-        f"- Un seul annotateur et {n} plateaux : à 20 cas, un écart de 5 points correspond à un seul plateau.",
+        f"- Un seul annotateur et {n} plateaux : un écart de {round(100 / n)} points correspond à un seul plateau.",
         "- L'annotation est un jugement humain : sur un plateau ambigu (niveau 9 avec plusieurs 3 étoiles, "
         "carry hybride), deux joueurs peuvent répondre différemment. Le score « sûrs » isole ces cas.",
         "- Chiffre officiel : première annotation, avant toute revue des désaccords.", "",

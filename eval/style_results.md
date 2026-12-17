@@ -1,4 +1,6 @@
-# Évaluation du style et de la méta
+# Évaluation du style et de la méta — v1 (chiffres officiels)
+
+> Calculés avec le choix du carry d'origine (commit `b582c73`). Le code actuel choisit le carry selon les objets offensifs : `python -m src.eval_style run` donne désormais la v2 (`style_results_v2.md`).
 
 20 plateaux du Set 19 (top 4, 7 unités ou plus) tirés de la base, annotés à la main sans voir le style calculé ; 14 annotés « sûr », 6 « hésitant ». Reproduire : `python -m src.eval_style run`.
 
@@ -19,7 +21,7 @@
 
 ## Limites
 
-- Un seul annotateur et 20 plateaux : à 20 cas, un écart de 5 points correspond à un seul plateau.
+- Un seul annotateur et 20 plateaux : un écart de 5 points correspond à un seul plateau.
 - L'annotation est un jugement humain : sur un plateau ambigu (niveau 9 avec plusieurs 3 étoiles, carry hybride), deux joueurs peuvent répondre différemment. Le score « sûrs » isole ces cas.
 - Chiffre officiel : première annotation, avant toute revue des désaccords.
 

@@ -1,5 +1,7 @@
 # Évaluation
 
+Synthèse : [results.md](results.md).
+
 | fichier | contenu | commande |
 |---|---|---|
 | `style_cases.json` | 20 plateaux du Set 19 annotés à la main | `python -m src.eval_style run` → `style_results.md` |

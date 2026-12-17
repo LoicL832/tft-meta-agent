@@ -16,9 +16,9 @@
    "Swain*2"
   ],
   "annotation": {
-   "strategie": "",
-   "degats": "",
-   "confiance": ""
+   "strategie": "fast9",
+   "degats": "AP",
+   "confiance": "hésitant"
   }
  },
  {
@@ -37,9 +37,9 @@
    "Yasuo*2 [Thief's Gloves, Nashor's Tooth, Striker's Flail]"
   ],
   "annotation": {
-   "strategie": "",
-   "degats": "",
-   "confiance": ""
+   "strategie": "reroll",
+   "degats": "AD",
+   "confiance": "sûr"
   }
  },
  {
@@ -60,9 +60,9 @@
    "Zac*2 [Protector's Vow, Sunfire Cape]"
   ],
   "annotation": {
-   "strategie": "",
-   "degats": "",
-   "confiance": ""
+   "strategie": "fast8",
+   "degats": "AD",
+   "confiance": "sûr"
   }
  },
  {
@@ -84,9 +84,9 @@
    "Zeri*2 [Infinity Edge, Spear of Shojin, Hextech Gunblade]"
   ],
   "annotation": {
-   "strategie": "",
-   "degats": "",
-   "confiance": ""
+   "strategie": "fast9",
+   "degats": "AD",
+   "confiance": "sûr"
   }
  },
  {
@@ -106,9 +106,9 @@
    "Swain*1"
   ],
   "annotation": {
-   "strategie": "",
-   "degats": "",
-   "confiance": ""
+   "strategie": "fast8",
+   "degats": "AP",
+   "confiance": "sûr"
   }
  },
  {
@@ -128,9 +128,9 @@
    "Yone*2 [Thief's Gloves, Evenshroud, Hand Of Justice]"
   ],
   "annotation": {
-   "strategie": "",
-   "degats": "",
-   "confiance": ""
+   "strategie": "fast8",
+   "degats": "AP",
+   "confiance": "sûr"
   }
  },
  {
@@ -149,9 +149,9 @@
    "Ziggs*3 [Giant Slayer]"
   ],
   "annotation": {
-   "strategie": "",
-   "degats": "",
-   "confiance": ""
+   "strategie": "reroll",
+   "degats": "hybride",
+   "confiance": "sûr"
   }
  },
  {
@@ -169,9 +169,9 @@
    "Yorick*1"
   ],
   "annotation": {
-   "strategie": "",
-   "degats": "",
-   "confiance": ""
+   "strategie": "reroll",
+   "degats": "AD",
+   "confiance": "hésitant"
   }
  },
  {
@@ -190,9 +190,9 @@
    "Yone*2 [Edge of Night (radiant), Titan's Resolve, Giant Slayer]"
   ],
   "annotation": {
-   "strategie": "",
-   "degats": "",
-   "confiance": ""
+   "strategie": "fast8",
+   "degats": "AD",
+   "confiance": "hésitant"
   }
  },
  {
@@ -210,9 +210,9 @@
    "Seraphine*3 [Rabadon's Deathcap, Morellonomicon, Void Staff]"
   ],
   "annotation": {
-   "strategie": "",
-   "degats": "",
-   "confiance": ""
+   "strategie": "reroll",
+   "degats": "AP",
+   "confiance": "sûr"
   }
  }
 ]
