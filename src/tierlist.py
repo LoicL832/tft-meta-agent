@@ -325,6 +325,34 @@ def write_report(results: dict, k_scores: dict, extra: dict) -> None:
     REPORT_PATH.write_text("\n".join(lines))
 
 
+COMPARISON_PATH = ROOT / "eval" / "tierlist_public_comparison.md"
+
+
+def write_public_comparison(tl: dict, path: Path = COMPARISON_PATH, top: int = 15) -> None:
+    """Grille à remplir à la main : nos meilleures compos face à une tier list publique (pas de scraping)."""
+    units = load_units()
+
+    def unit_name(api: str) -> str:
+        return units.get(api, {}).get("name", api)
+
+    best = sorted(tl["archetypes"], key=lambda a: a["avg_placement"])[:top]
+    rows = [f"| {i} | {a['tier']} | {a['name']} | {', '.join(unit_name(u) for u in a['core_units'][:5])} | "
+            f"{round(a['top4_rate'] * 100)}% |  |  |" for i, a in enumerate(best, 1)]
+    path.write_text("\n".join([
+        "# Validation de la tier list : comparaison avec une tier list publique", "",
+        f"Tier list maison : méthode `{tl['method']}`, {tl['n_boards']} compos "
+        f"(Set {tl['set']}, patch {tl.get('patch') or '?'}, {tl['period']}).", "",
+        "**À remplir à la main** (pas de scraping) : ouvre une tier list publique (Blitz, MetaTFT,",
+        "tactics.tools, tftanalytics…) du même patch et, pour chacune de nos "
+        f"{top} meilleures compos, note son tier", "chez eux (S / A / B / C, ou « absente »).", "",
+        "Source consultée : _______  — date : _______  — patch : _______", "",
+        "| # | notre tier | archétype (unité phare — traits) | noyau | top 4 | tier public | remarque |",
+        "|---|---|---|---|---|---|---|", *rows, "", "## Résultat", "",
+        "- Parmi nos 10 meilleures compos, ___ sont en tier S ou A dans la tier list publique.",
+        f"- Compos fortes chez eux mais absentes de notre top {top} : ___", "",
+        "Phrase pour le README : « ___ de nos 10 meilleures compos sont en tier S/A chez ___ ».", ""]))
+
+
 def _patch_key(p: str) -> tuple[int, ...]:
     return tuple(int(x) for x in p.split("."))
 
@@ -413,6 +441,7 @@ def main() -> None:
         (REPORT_PATH.parent / f"tierlist_methods_{patch}.md").write_text(REPORT_PATH.read_text())
     if not args.no_current:
         TIERLIST_PATH.write_text(payload)
+        write_public_comparison(json.loads(payload))
     for name in METHODS:
         print(f"{name:<12}", results[name]["metrics"], "k =", results[name].get("k"))
     print("k_scores top4:", k_scores["kmeans_top4"])

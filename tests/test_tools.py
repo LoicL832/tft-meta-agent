@@ -117,8 +117,9 @@ def test_played_archetypes_matches_boards_to_the_tier_list():
 
 def test_patch_context_reads_release_dates():
     ctx = tools.patch_context("2026-12-16")
-    assert ctx["patch_actuel"] == "19.2" and ctx["patch_tier_list"] == "19.1"
-    assert ctx["patchs_depuis_tier_list"] == ["19.2"]
+    tl_patch = tools._tierlist()["patch"]
+    assert ctx["patch_actuel"] == "19.2" and ctx["patch_tier_list"] == tl_patch
+    assert ctx["patchs_depuis_tier_list"] == ([] if tl_patch == "19.2" else ["19.2"])
     assert tools.patch_at("2026-12-14") == "19.1"
 
 
@@ -153,8 +154,9 @@ def test_tier_list_by_name_unit_and_tier():
     assert best["compos"][0]["placement_moyen"] == min(a["avg_placement"] for a in tl)
     assert best["nb_compos_par_tier"]["S"] == sum(a["tier"] == "S" for a in tl)
     assert all(c["tier"] == "S" for c in tools.tier_list(tier="s")["compos"])
-    assert all("Pyke" in " ".join(c["noyau"]) or c["compo"].startswith("Pyke")
-               for c in tools.tier_list(unite="pyke")["compos"])
+    with_pyke = {a["name"] for a in tl if a["carry"] == "DA_Pyke19" or "DA_Pyke19" in a["core_units"]}
+    got = {c["compo"] for c in tools.tier_list(unite="pyke", k=50)["compos"]}
+    assert got and got == with_pyke
     assert "erreur" in tools.tier_list(unite="Zzzz") and "erreur" in tools.tier_list(tri="hasard")
     assert tools.tier_list(nom="Garen Knight")["compos"] == []
 

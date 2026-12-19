@@ -151,3 +151,9 @@ def test_missing_citations():
 def test_list_markers_do_not_whitelist_hundreds():
     assert agent.unverified_numbers("calculée sur 100 compos", ["1. N'invente jamais"]) == [100]
     assert agent.unverified_numbers("top 4 à 92 %", ['"top4_rate": 0.919']) == []
+
+
+def test_prompt_when_tier_list_is_on_the_current_patch():
+    ctx = {"patch_actuel": "19.2", "depuis": "2026-12-15", "patch_tier_list": "19.2", "patchs_depuis_tier_list": []}
+    rule = agent.patch_rule(ctx)
+    assert "déjà compte des changements du patch 19.2" in rule and "evolution_meta" in rule

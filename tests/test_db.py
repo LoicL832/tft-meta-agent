@@ -52,3 +52,14 @@ def test_assign_patches(tmp_path):
     f.write_text(json.dumps({"x.1": "2023-11-01", "x.2": "2023-11-20"}))
     assert assign_patches(conn, f) == 1
     assert conn.execute("SELECT patch FROM matches").fetchone()[0] == "x.1"
+
+
+def test_patch_of_skips_release_day():
+    from src.db import patch_of
+    day = 24 * 3600 * 1000
+    starts = [(0, "19.1"), (10 * day, "19.2")]
+    assert patch_of(5 * day, starts) == "19.1"
+    assert patch_of(10 * day + 3600_000, starts) == "19.2"
+    assert patch_of(10 * day + 3600_000, starts, skip_release_day=True) is None
+    assert patch_of(11 * day + 1, starts, skip_release_day=True) == "19.2"
+    assert patch_of(3600_000, starts, skip_release_day=True) == "19.1"  # premier patch connu : pas de coupure

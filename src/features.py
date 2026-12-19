@@ -188,7 +188,8 @@ def build_features(conn: sqlite3.Connection, set_number: int | None = None) -> p
                 "placement": placement,
                 "top4": placement <= 4,
                 "win": placement == 1,
-                "patch": patch or patch_of(dt, starts),  # déduit de la date (data/patches.json)
+                # déduit de la date (data/patches.json) ; jour de sortie d'un patch exclu (mélange des deux)
+                "patch": patch_of(dt, starts, skip_release_day=True),
                 "set_number": set_n,
                 "game_datetime": dt,
                 **asdict(s),

@@ -74,7 +74,10 @@ def patch_rule(ctx: dict) -> str:
     since = "/".join(reversed(ctx["depuis"].split("-"))) if ctx.get("depuis") else "?"
     rule = f"4. Le patch actuel est le {cur} (sorti le {since}). La tier list a été calculée sur des parties du patch {tl}"
     if not after:
-        return rule + ". Vérifie quand même avec chercher_patch_notes les changements de mi-patch des compos que tu recommandes."
+        return (rule + f" : ses chiffres tiennent déjà compte des changements du patch {cur}. Vérifie quand même avec "
+                "chercher_patch_notes les changements des compos que tu recommandes, en précisant qu'ils sont déjà "
+                "intégrés aux chiffres, sauf un mi-patch postérieur aux données. Pour comparer avec le patch précédent, "
+                "appelle evolution_meta.")
     return (rule + f" : présente-la comme la méta {tl}. Quand tu recommandes une compo, vérifie avec chercher_patch_notes "
             f"(unités du noyau et traits, patch{'s' if len(after) > 1 else ''} {', '.join(after)}) ce qui a changé depuis, et dis-le. "
             f"Les parties d'un joueur peuvent dater d'un patch précédent (parties_par_patch) : ne lui reproche pas "

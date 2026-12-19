@@ -215,12 +215,18 @@ def patch_starts(patches_file: Path | str = PATCHES_FILE) -> list[tuple[int, str
                   for p, d in json.loads(patches_file.read_text()).items())
 
 
-def patch_of(ts_ms: int | None, starts: list[tuple[int, str]]) -> str | None:
-    """Patch en ligne à un instant (ms UTC)."""
-    cur = None
+RELEASE_DAY_MS = 24 * 3600 * 1000
+
+
+def patch_of(ts_ms: int | None, starts: list[tuple[int, str]], skip_release_day: bool = False) -> str | None:
+    """Patch en ligne à un instant (ms UTC). Avec skip_release_day, une partie jouée le jour de sortie
+    d'un patch renvoie None : l'heure de mise à jour n'est pas connue, ce jour mélange les deux patchs."""
+    cur, cur_start = None, None
     for start, patch in starts:
         if ts_ms is not None and ts_ms >= start:
-            cur = patch
+            cur, cur_start = patch, start
+    if skip_release_day and cur_start is not None and ts_ms - cur_start < RELEASE_DAY_MS and cur != starts[0][1]:
+        return None
     return cur
 
 
