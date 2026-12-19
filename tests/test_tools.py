@@ -117,8 +117,9 @@ def test_played_archetypes_matches_boards_to_the_tier_list():
 
 def test_patch_context_reads_release_dates():
     ctx = tools.patch_context("2026-12-16")
-    assert ctx["patch_actuel"] == "19.2" and ctx["patch_tier_list"] == "19.1"
-    assert ctx["patchs_depuis_tier_list"] == ["19.2"]
+    tl_patch = tools._tierlist()["patch"]
+    assert ctx["patch_actuel"] == "19.2" and ctx["patch_tier_list"] == tl_patch
+    assert ctx["patchs_depuis_tier_list"] == ([] if tl_patch == "19.2" else ["19.2"])
     assert tools.patch_at("2026-12-14") == "19.1"
 
 
@@ -153,8 +154,9 @@ def test_tier_list_by_name_unit_and_tier():
     assert best["compos"][0]["placement_moyen"] == min(a["avg_placement"] for a in tl)
     assert best["nb_compos_par_tier"]["S"] == sum(a["tier"] == "S" for a in tl)
     assert all(c["tier"] == "S" for c in tools.tier_list(tier="s")["compos"])
-    assert all("Pyke" in " ".join(c["noyau"]) or c["compo"].startswith("Pyke")
-               for c in tools.tier_list(unite="pyke")["compos"])
+    with_pyke = {a["name"] for a in tl if a["carry"] == "DA_Pyke19" or "DA_Pyke19" in a["core_units"]}
+    got = {c["compo"] for c in tools.tier_list(unite="pyke", k=50)["compos"]}
+    assert got and got == with_pyke
     assert "erreur" in tools.tier_list(unite="Zzzz") and "erreur" in tools.tier_list(tri="hasard")
     assert tools.tier_list(nom="Garen Knight")["compos"] == []
 
@@ -162,3 +164,34 @@ def test_tier_list_by_name_unit_and_tier():
 def test_tier_list_rejects_ranks_as_tiers():
     out = tools.tier_list(tier="Platine")
     assert "erreur" in out and "Master" in out["niveau_des_joueurs"]
+
+
+def _arch(name, carry, core, n, place, top4, tier="B"):
+    return {"name": name, "carry": carry, "core_units": core, "n": n, "avg_placement": place,
+            "top4_rate": top4, "tier": tier}
+
+
+def test_evolution_meta_matches_comps_across_patches(tmp_path, monkeypatch):
+    old = [_arch("Annie — A", "DA_Annie19", ["DA_Annie19", "DA_Zac19", "DA_Ashe19"], 300, 3.5, 0.72, "S"),
+           _arch("Jinx — B", "DA_Jinx19", ["DA_Jinx19", "DA_Braum19"], 200, 4.5, 0.49)]
+    new = [_arch("Annie — A", "DA_Annie19", ["DA_Annie19", "DA_Zac19", "DA_Lulu19"], 250, 4.3, 0.55, "B"),
+           _arch("Vi — C", "DA_Vi19", ["DA_Vi19", "DA_Jax19"], 100, 3.0, 0.75, "S")]
+    for patch, archs in (("19.1", old), ("19.2", new)):
+        (tmp_path / f"{patch}.json").write_text(json.dumps(
+            {"n_boards": 1000, "period": "x", "archetypes": archs}))
+    monkeypatch.setattr(tools, "ARCHIVE_DIR", tmp_path)
+    out = tools.evolution_meta()
+    rows = {r["compo"]: r for r in out["compos"]}
+    assert out["patchs"] == ["19.1", "19.2"]
+    assert rows["Annie — A"]["statut"] == "baisse" and rows["Annie — A"]["evolution_placement"] == 0.8
+    assert rows["Annie — A"]["evolution_top4_points"] == -17
+    assert rows["Vi — C"]["statut"] == "nouvelle" and rows["Jinx — B"]["statut"] == "disparue"
+    assert [r["compo"] for r in tools.evolution_meta(unite="Annie")["compos"]] == ["Annie — A"]
+
+
+def test_select_patch_takes_latest_with_enough_boards():
+    import pandas as pd
+    from src.tierlist import MIN_BOARDS_PER_PATCH, select_patch
+    df = pd.DataFrame({"patch": ["19.1"] * MIN_BOARDS_PER_PATCH + ["19.2"] * 10})
+    assert select_patch(df, "latest") == "19.1"     # 19.2 trop jeune
+    assert select_patch(df, "19.2") == "19.2" and select_patch(df, "all") is None

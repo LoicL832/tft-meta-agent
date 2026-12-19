@@ -14,11 +14,23 @@ statiques, la tier list et le texte des patch notes, pas dans les réponses des 
 | **Qwen3 30B-A3B, après** | **19/20** | **0** | 4,4 s |
 | Qwen3 14B, avant | 7/20 | 0 | 7,2 s |
 | Qwen3 14B, après | 18/20 | 0 | 7,5 s |
+| Qwen3 30B-A3B, tier list 19.2 | **20/20** | 0 | 6,7 s |
+| Qwen3 14B, tier list 19.2 | 18/20 | 0 | non mesurée* |
+
+Les deux dernières lignes reprennent les mêmes questions après le passage de la tier list au patch 19.2
+(réponses attendues des 5 questions de tier list recalculées), avec un mécanisme de plus : quand le modèle
+cite un changement de patch sans sa citation complète malgré deux corrections, le code ajoute en fin de
+réponse les citations des passages réellement renvoyés (« Sources : … »). C'est arrivé 2 fois sur 20 pour le
+30B, 0 pour le 14B ; c'était la principale cause d'erreur restante. Sans ce mécanisme, d'un run à l'autre le
+30B faisait entre 16 et 19/20 sur les mêmes questions : un seul run ne suffit pas à départager deux réglages.
+
+\* Latence du 14B non représentative sur ce run (63 s de médiane) : les deux modèles étaient chargés en
+mémoire en même temps. Sur les runs précédents elle était de 6 à 7,5 s.
 
 Ce que l'évaluation a fait corriger : un outil `tier_list` (aucun moyen de chercher une compo par son nom),
 un contrôle des citations manquantes, un contrôle des décomptes inventés (« 3 compos en tier S » au lieu de 6),
-et deux trous du contrôle des nombres trouvés en relisant les réponses (« 23 991 » lu comme deux nombres ;
-le « 1. » d'une liste du prompt qui autorisait « 100 »).
+et trois trous du contrôle des nombres trouvés en relisant les réponses (« 23 991 » lu comme deux nombres ;
+les numéros de règles du prompt, « 1. » ou « 3. », qui autorisaient « 100 » ou « 3 compos »).
 
 **Modèle retenu : Qwen3 30B-A3B**, un peu plus juste et environ deux fois plus rapide que Qwen3 14B.
 
@@ -56,9 +68,31 @@ faiblesse vient surtout de celle du type de carry ci-dessus.
 
 ## 4. Tier list — [tierlist_methods.md](tierlist_methods.md), [comparaison publique](tierlist_public_comparison.md)
 
-43 archétypes sur 23 991 compos (Challenger à Master, EUW, patch 19.1). Le choix de compo explique environ
-7 % de la variance du placement sur des parties non vues (R² = 0,072) : le reste dépend du joueur et du lobby.
-La comparaison avec une tier list publique est à remplir à la main (pas de scraping).
+Une tier list par patch (`data/tierlists/`), sur les parties Challenger à Master (EUW) :
+
+| patch | parties | compos (plateaux) | archétypes | dont tier S | R² du placement hors échantillon |
+|---|---|---|---|---|---|
+| 19.1 | 3 000 (06 au 14/12) | 23 991 | 43 | 6 | 0,072 |
+| 19.2 | 3 000 (16 au 19/12) | 23 995 | 42 | 9 | 0,058 |
+
+Le choix de compo explique 6 à 7 % de la variance du placement sur des parties non vues : le reste dépend
+du joueur et du lobby. Les parties du jour de sortie d'un patch sont exclues (l'heure de mise à jour n'est
+pas connue). La comparaison avec une tier list publique est à remplir à la main (pas de scraping).
+
+**Effet du patch 19.2 mesuré sur les parties** (`evolution_meta`) : les compos visées par les nerfs
+baissent vraiment, celle du buff de Smeech monte.
+
+| compo | 19.1 | 19.2 | placement moyen |
+|---|---|---|---|
+| Annie — Juggernaut / Beach Pop (nerfs Ziggs, Ashe, Zac) | S, 72 % de top 4 | B, 50 % | 3,53 → 4,56 |
+| Seraphine — Hyperpop / Choreographer (nerf Seraphine) | B, 49 % | D, 39 % | 4,56 → 4,93 |
+| Smeech — Jazz / Choreographer (dégâts de Smeech rétablis) | B, 46 % | S, 81 % | 4,59 → 2,95 |
+| Pyke — Juggernaut / Trickshot | S, 63 % | S, 75 % | 3,93 → 3,41 |
+| Vladimir — Classical / Jazz | S, 81 % | B, 48 % | 2,90 → 4,54 |
+
+Sur les 56 archétypes des deux patchs, 29 ont un équivalent d'un patch à l'autre (7 montent, 9 baissent,
+13 stables) ; 14 disparaissent et 13 apparaissent, souvent de petits archétypes de quelques centaines de
+plateaux dont le découpage varie d'un clustering à l'autre.
 
 ## Limites
 
@@ -66,5 +100,6 @@ La comparaison avec une tier list publique est à remplir à la main (pas de scr
 - « Hybride » n'a pas le même sens pour l'annotateur (deux carrys, un AD et un AP) et pour l'outil (un seul
   carry aux dégâts mixtes) : ces plateaux comptent comme des erreurs de type de carry.
 - Les plateaux de contrôle ont été tirés en répartissant les styles selon le calcul de la v2.
-- Données du seul haut niveau (biais du survivant) ; tier list calculée sur la 19.1, patch actuel 19.2.
+- Données du seul haut niveau (biais du survivant), sur 3 à 4 jours de jeu par patch.
+- Les évaluations du style (points 2 et 3) ont été calculées avec la tier list 19.1.
 - 20 questions pour l'agent : un bon ordre de grandeur, pas une mesure fine.

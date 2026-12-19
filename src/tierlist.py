@@ -38,7 +38,9 @@ from src.db import ROOT
 from src.features import VECTOR_NAMES, load_features
 from src.static_data import load_traits, load_units, pretty, trait_name
 
-TIERLIST_PATH = ROOT / "data" / "tierlist.json"
+TIERLIST_PATH = ROOT / "data" / "tierlist.json"          # tier list du patch courant (celle de l'agent)
+ARCHIVE_DIR = ROOT / "data" / "tierlists"                 # une tier list par patch : 19.1.json, 19.2.json…
+MIN_BOARDS_PER_PATCH = 8000  # ~1 000 parties : en dessous, un patch est trop jeune pour une tier list
 REPORT_PATH = ROOT / "eval" / "tierlist_methods.md"
 MIN_SHARE = 0.005          # un archétype doit représenter ≥ 0,5 % des compos
 TIERS = [("S", 4.0), ("A", 4.3), ("B", 4.6), ("C", 4.9)]  # placement moyen max ; au-delà : D
@@ -323,15 +325,70 @@ def write_report(results: dict, k_scores: dict, extra: dict) -> None:
     REPORT_PATH.write_text("\n".join(lines))
 
 
+COMPARISON_PATH = ROOT / "eval" / "tierlist_public_comparison.md"
+
+
+def write_public_comparison(tl: dict, path: Path = COMPARISON_PATH, top: int = 15) -> None:
+    """Grille à remplir à la main : nos meilleures compos face à une tier list publique (pas de scraping)."""
+    units = load_units()
+
+    def unit_name(api: str) -> str:
+        return units.get(api, {}).get("name", api)
+
+    best = sorted(tl["archetypes"], key=lambda a: a["avg_placement"])[:top]
+    rows = [f"| {i} | {a['tier']} | {a['name']} | {', '.join(unit_name(u) for u in a['core_units'][:5])} | "
+            f"{round(a['top4_rate'] * 100)}% |  |  |" for i, a in enumerate(best, 1)]
+    path.write_text("\n".join([
+        "# Validation de la tier list : comparaison avec une tier list publique", "",
+        f"Tier list maison : méthode `{tl['method']}`, {tl['n_boards']} compos "
+        f"(Set {tl['set']}, patch {tl.get('patch') or '?'}, {tl['period']}).", "",
+        "**À remplir à la main** (pas de scraping) : ouvre une tier list publique (Blitz, MetaTFT,",
+        "tactics.tools, tftanalytics…) du même patch et, pour chacune de nos "
+        f"{top} meilleures compos, note son tier", "chez eux (S / A / B / C, ou « absente »).", "",
+        "Source consultée : _______  — date : _______  — patch : _______", "",
+        "| # | notre tier | archétype (unité phare — traits) | noyau | top 4 | tier public | remarque |",
+        "|---|---|---|---|---|---|---|", *rows, "", "## Résultat", "",
+        "- Parmi nos 10 meilleures compos, ___ sont en tier S ou A dans la tier list publique.",
+        f"- Compos fortes chez eux mais absentes de notre top {top} : ___", "",
+        "Phrase pour le README : « ___ de nos 10 meilleures compos sont en tier S/A chez ___ ».", ""]))
+
+
+def _patch_key(p: str) -> tuple[int, ...]:
+    return tuple(int(x) for x in p.split("."))
+
+
+def select_patch(df: pd.DataFrame, wanted: str) -> str | None:
+    """Patch à analyser : celui demandé, ou le plus récent qui a au moins MIN_BOARDS_PER_PATCH compos."""
+    if wanted == "all" or "patch" not in df or df["patch"].isna().all():
+        return None
+    counts = df["patch"].value_counts()
+    if wanted != "latest":
+        if wanted not in counts:
+            raise SystemExit(f"aucune compo pour le patch {wanted} (patchs : {dict(counts)})")
+        return wanted
+    ok = [p for p, n in counts.items() if n >= MIN_BOARDS_PER_PATCH]
+    if not ok:
+        raise SystemExit(f"aucun patch n'a {MIN_BOARDS_PER_PATCH} compos : {dict(counts)}")
+    return max(ok, key=_patch_key)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--ks", default="20,30,40,50,60,80")
+    ap.add_argument("--patch", default="latest",
+                    help="patch à analyser ; 'latest' = le plus récent avec assez de compos ; 'all' = tout le set")
+    ap.add_argument("--no-current", action="store_true",
+                    help="archiver seulement (data/tierlists/<patch>.json), sans remplacer la tier list de l'agent")
     args = ap.parse_args()
     ks = [int(x) for x in args.ks.split(",")]
 
     df = load_features()
     set_n = int(df["set_number"].max())
     df = df[df["set_number"] == set_n].reset_index(drop=True)
+    patch = select_patch(df, args.patch)
+    if patch:
+        df = df[df["patch"] == patch].reset_index(drop=True)
+    print(f"Set {set_n}, patch {patch or 'tous'} : {len(df)} compos")
     unique = {t for t, v in load_traits().items() if v.get("unique")}
 
     X = board_matrix(df)
@@ -374,10 +431,17 @@ def main() -> None:
     write_report(results, k_scores["kmeans_top4"], extra)
 
     chosen = results["kmeans_top4_merged"]
-    TIERLIST_PATH.write_text(json.dumps(
-        {"method": "kmeans_top4_merged", "k": chosen["k"], "set": set_n, "n_boards": len(df),
+    payload = json.dumps(
+        {"method": "kmeans_top4_merged", "k": chosen["k"], "set": set_n, "patch": patch, "n_boards": len(df),
          "period": extra["period"], "metrics": chosen["metrics"], "archetypes": chosen["archetypes"]},
-        indent=1, ensure_ascii=False) + "\n")
+        indent=1, ensure_ascii=False) + "\n"
+    if patch:
+        ARCHIVE_DIR.mkdir(parents=True, exist_ok=True)
+        (ARCHIVE_DIR / f"{patch}.json").write_text(payload)
+        (REPORT_PATH.parent / f"tierlist_methods_{patch}.md").write_text(REPORT_PATH.read_text())
+    if not args.no_current:
+        TIERLIST_PATH.write_text(payload)
+        write_public_comparison(json.loads(payload))
     for name in METHODS:
         print(f"{name:<12}", results[name]["metrics"], "k =", results[name].get("k"))
     print("k_scores top4:", k_scores["kmeans_top4"])

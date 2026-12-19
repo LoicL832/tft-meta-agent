@@ -23,6 +23,7 @@ TOOL_LABELS = {
     "chercher_patch_notes": "Lecture des patch notes",
     "infos_unite": "Fiche d'une unité",
     "tier_list": "Lecture de la tier list",
+    "evolution_meta": "Comparaison de la méta entre deux patchs",
 }
 EXAMPLES = [
     "Je joue souvent Annie*3, Zac, Taric, Leona. Quelle compo me conseilles-tu ?",
@@ -55,6 +56,9 @@ def check_line(res: agent.AgentResult) -> str:
     parts = [f"{len(res.tool_calls)} outil{'s' if len(res.tool_calls) > 1 else ''}", f"{res.seconds} s"]
     if res.rewrites:
         parts.append(f"{res.rewrites} réécriture{'s' if res.rewrites > 1 else ''}")
+    if res.added_citations:
+        parts.append(f"{len(res.added_citations)} citation{'s' if len(res.added_citations) > 1 else ''} "
+                     "ajoutée(s) par le code")
     if res.ok:
         return "✅ Chiffres et citations vérifiés · " + " · ".join(parts)
     issues = []

@@ -27,7 +27,8 @@ REPORT_PATH = ROOT / "eval" / "agent_results.md"
 REFUSAL_RE = re.compile(
     r"pas de donnée|pas d'information|pas d'info|ne (?:dispose|sais|connais|trouve|peux|contient|couvre)|n'ai pas|"
     r"n'(?:est|existe) pas|aucun(?:e)? (?:donnée|passage|information|partie|statistique|résultat)|introuvable|"
-    r"(?:pas|non) disponible|indisponible|pas encore|uniquement|seulement",
+    r"(?:pas|non) disponible|indisponible|pas encore|uniquement|seulement|n'a (?:pas )?été trouvé|"
+    r"(?:pas|aucun\w*) (?:encore )?(?:été )?publié",
     re.I)
 
 
@@ -70,10 +71,11 @@ def run_eval(name: str, model: str, think: bool | None, ids: list[int] | None = 
                      "reecritures": res.rewrites, "nombres_non_verifies": res.unverified,
                      "citations_inconnues": res.bad_citations,
                      "aucun_changement_faux": res.false_no_change, "citations_manquantes": res.missing_citations,
-                     **sc})
+                     "citations_ajoutees": res.added_citations, **sc})
         print(f"[{q['id']:2}] {'OK ' if sc['correct'] else 'NON'} {rows[-1]['secondes']:5.1f}s "
               f"{q['question'][:60]}" + (f"  manque {sc['manquant']}" if sc["manquant"] else ""))
-    out = {"name": name, "model": model, "date": time.strftime("%Y-%m-%d %H:%M"), "rows": rows}
+    out = {"name": name, "model": model, "date": time.strftime("%Y-%m-%d %H:%M"), "rows": rows,
+           "questions": {str(q["id"]): q for q in questions}}
     RUNS_DIR.mkdir(parents=True, exist_ok=True)
     (RUNS_DIR / f"{name}.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n")
     return out
@@ -92,28 +94,33 @@ def summary(run: dict) -> dict:
         "citations_fausses": sum(len(r["citations_inconnues"]) for r in rows),
         "citations_attendues_ok": f"{sum(r['citation_ok'] is True for r in rows)}/{sum(r['citation_ok'] is not None for r in rows)}",
         "reecritures": sum(r["reecritures"] for r in rows),
+        "citations_ajoutees": sum(len(r.get("citations_ajoutees", [])) for r in rows),
         "latence_mediane": secs[n // 2] if n else 0, "latence_max": secs[-1] if n else 0,
     }
 
 
 def report() -> str:
-    runs = [json.loads(p.read_text()) for p in sorted(RUNS_DIR.glob("*.json"), key=lambda p: p.stat().st_mtime)]
+    runs = sorted((json.loads(p.read_text()) for p in RUNS_DIR.glob("*.json")), key=lambda r: r["date"])
     lines = ["# Fiabilité de l'agent", "",
              "20 questions de référence (`eval/agent_questions.json`) : 5 sur les unités, 5 sur la tier list, "
              "5 sur les patch notes (citation complète exigée) et 5 hors données (l'agent doit dire que "
              "l'information manque). Reproduire : `python -m src.eval_agent --name <nom>` puis `--report`.", "",
              "Chiffres non vérifiés : nombres de la réponse finale absents des résultats d'outils, après les "
-             "réécritures demandées par les contrôles.", "",
+             "réécritures demandées par les contrôles. Citations ajoutées par le code : citations de passages "
+             "réellement renvoyés que le modèle a omises malgré deux corrections, ajoutées en fin de réponse "
+             "(« Sources : … ») ; « - » pour les runs d'avant ce mécanisme.", "",
              "| run | modèle | justes | unités | tier list | patch | hors données | citations attendues | "
-             "chiffres non vérifiés | citations fausses | réécritures | latence médiane / max |",
-             "|---|---|---|---|---|---|---|---|---|---|---|---|"]
+             "chiffres non vérifiés | citations fausses | réécritures | citations ajoutées par le code | "
+             "latence médiane / max |",
+             "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for r in runs:
         s = summary(r)
         c = s["par_categorie"]
         lines.append(f"| {r['name']} | `{r['model']}` | **{s['justes']}/{s['n']}** | {c.get('unite', '-')} | "
                      f"{c.get('tier_list', '-')} | {c.get('patch', '-')} | {c.get('hors_donnees', '-')} | "
                      f"{s['citations_attendues_ok']} | {s['chiffres_non_verifies']} | {s['citations_fausses']} | "
-                     f"{s['reecritures']} | {s['latence_mediane']} s / {s['latence_max']} s |")
+                     f"{s['reecritures']} | {s['citations_ajoutees'] if 'citations_ajoutees' in r['rows'][0] else '-'} | "
+                     f"{s['latence_mediane']} s / {s['latence_max']} s |")
     for r in runs:
         lines += ["", f"## {r['name']} — réponses fausses", ""]
         bad = [x for x in r["rows"] if not x["correct"]]
@@ -131,10 +138,23 @@ def main() -> None:
     ap.add_argument("--no-think", action="store_true", help="coupe le mode réflexion (qwen3:14b)")
     ap.add_argument("--ids", type=int, nargs="*")
     ap.add_argument("--report", action="store_true")
+    ap.add_argument("--rescore", action="store_true",
+                    help="renote les réponses enregistrées (eval/runs) avec la notation actuelle, sans relancer le modèle")
     args = ap.parse_args()
     if args.name:
         run_eval(args.name, args.model, False if args.no_think else None, args.ids)
-    if args.report or args.name:
+    if args.rescore:
+        questions = {q["id"]: q for q in json.loads(QUESTIONS_PATH.read_text())}
+        for path in RUNS_DIR.glob("*.json"):
+            run = json.loads(path.read_text())
+            snapshot = run.get("questions")  # réponses attendues au moment du run
+            for row in run["rows"]:
+                if not snapshot and row["categorie"] == "tier_list":
+                    continue  # anciens runs : leurs réponses attendues (tier list 19.1) ne sont plus dans le fichier
+                q = snapshot[str(row["id"])] if snapshot else questions[row["id"]]
+                row.update(score(q, agent.AgentResult(row["question"], row["reponse"])))
+            path.write_text(json.dumps(run, ensure_ascii=False, indent=1) + "\n")
+    if args.report or args.name or args.rescore:
         REPORT_PATH.write_text(report())
         print(f"-> {REPORT_PATH}")
 

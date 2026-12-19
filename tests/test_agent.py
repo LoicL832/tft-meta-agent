@@ -151,3 +151,53 @@ def test_missing_citations():
 def test_list_markers_do_not_whitelist_hundreds():
     assert agent.unverified_numbers("calculée sur 100 compos", ["1. N'invente jamais"]) == [100]
     assert agent.unverified_numbers("top 4 à 92 %", ['"top4_rate": 0.919']) == []
+
+
+def test_prompt_when_tier_list_is_on_the_current_patch():
+    ctx = {"patch_actuel": "19.2", "depuis": "2026-12-15", "patch_tier_list": "19.2", "patchs_depuis_tier_list": []}
+    rule = agent.patch_rule(ctx)
+    assert "déjà compte des changements du patch 19.2" in rule and "evolution_meta" in rule
+
+
+def test_prompt_rule_numbers_do_not_whitelist_counts():
+    calls = []
+    res = agent.run("Combien de compos en tier S ?", lambda m: {"content": "Il y a 3 compos en tier S.", "tool_calls": calls})
+    assert res.unverified == [3]
+
+
+def test_refusal_wordings():
+    from src.eval_agent import REFUSAL_RE
+    assert REFUSAL_RE.search("Aucun changement n'a été trouvé pour le patch 19.3.")
+    assert REFUSAL_RE.search("Le patch 19.3 n'a pas encore été publié.")
+
+
+def test_no_change_claim_needs_patch_notes_and_evolution_counts_as_compos():
+    *_, hint = agent.review("Aucune modification sur Annie en 19.2.", [], set(), [])
+    assert hint and "patch notes" in hint
+    calls = [{"name": "evolution_meta", "result": {"compos": [
+        {"compo": "Annie — Juggernaut / Beach Pop", "noyau": ["Ashe", "Lulu", "Zac"]}]}}]
+    *_, hint = agent.review("Annie a baissé de S à B.", ["S B"], set(), calls)
+    assert hint and '"Ashe", "Lulu", "Zac", "Juggernaut", "Beach Pop"' in hint
+
+
+def test_missing_citation_is_added_by_code_after_corrections(monkeypatch):
+    cit = "Patch 19.2 — Champions: Tier 2 — Jax"
+    fake = {"passages": [{"sujet": "Jax", "citation": cit, "lignes": ["Laser: 50 → 42"]}]}
+    monkeypatch.setattr(agent, "call_tool", lambda name, args: fake)
+    replies = iter([{"content": "", "tool_calls": [{"name": "chercher_patch_notes", "arguments": {"unites": ["Jax"]}}]}]
+                   + [{"content": "Oui, Jax a été modifié : 50 → 42.", "tool_calls": []}] * 5)
+    res = agent.run("Jax a-t-il changé ?", lambda m: next(replies))
+    assert res.rewrites == agent.MAX_CORRECTIONS
+    assert res.answer.endswith(f"Sources : ({cit})")
+    assert res.added_citations == [cit] and res.ok
+
+
+def test_refusal_not_found_wording():
+    from src.eval_agent import REFUSAL_RE
+    assert REFUSAL_RE.search("Le joueur Zqxwv#ZZ9Q n'a pas été trouvé dans les données.")
+
+
+def test_prompt_lists_known_patches():
+    ctx = {"patch_actuel": "19.2", "depuis": "2026-12-15", "patch_tier_list": "19.2",
+           "patchs_depuis_tier_list": [], "patchs_connus": ["19.1", "19.2"]}
+    assert "couverts par les données : 19.1, 19.2" in agent.patch_rule(ctx)

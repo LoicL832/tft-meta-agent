@@ -25,7 +25,7 @@ from urllib.parse import quote
 from src.db import DEFAULT_DB, ROOT, connect, load_raw
 from src.features import VECTOR_NAMES, Unit, compute_style
 from src.static_data import load_traits, load_units
-from src.tierlist import TIERLIST_PATH
+from src.tierlist import ARCHIVE_DIR, TIERLIST_PATH
 
 RANKED_QUEUE = 1100
 UNIT_OVERLAP_WEIGHT = 1.0  # poids des unités en commun avec le noyau, quand le profil les donne
@@ -80,11 +80,14 @@ def patch_context(today: str | None = None) -> dict:
 
     today = today or date.today().isoformat()
     cur = patch_at(today)
-    m = re.search(r"(\d{2})/(\d{2})/(\d{4})\s*$", _tierlist().get("period", ""))
-    tl = patch_at(f"{m[3]}-{m[2]}-{m[1]}") if m else None
+    tl = _tierlist().get("patch")
+    if not tl:  # tier list d'avant le filtre par patch : patch déduit de la fin de la période
+        m = re.search(r"(\d{2})/(\d{2})/(\d{4})\s*$", _tierlist().get("period", ""))
+        tl = patch_at(f"{m[3]}-{m[2]}-{m[1]}") if m else None
     depuis = next((d for d, p in _patch_starts() if p == cur), None)
     after = [p for d, p in _patch_starts() if tl and cur and _patch_key(tl) < _patch_key(p) <= _patch_key(cur)]
-    return {"patch_actuel": cur, "depuis": depuis, "patch_tier_list": tl, "patchs_depuis_tier_list": after}
+    return {"patchs_connus": [p for _, p in _patch_starts()],
+            "patch_actuel": cur, "depuis": depuis, "patch_tier_list": tl, "patchs_depuis_tier_list": after}
 
 
 def _patch_key(p: str) -> tuple[int, ...]:
@@ -374,6 +377,92 @@ def tier_list(tier: str | None = None, unite: str | None = None, nom: str | None
     }
 
 
+# --- évolution de la méta entre deux patchs ---------------------------------
+MATCH_MIN_JACCARD = 0.4  # deux archétypes de patchs différents sont « la même compo » : même unité phare, noyaux proches
+
+
+def _archive(patch: str) -> dict | None:
+    path = ARCHIVE_DIR / f"{patch}.json"
+    return json.loads(path.read_text()) if path.exists() else None
+
+
+def _archived_patches() -> list[str]:
+    return sorted((p.stem for p in ARCHIVE_DIR.glob("*.json")), key=lambda p: tuple(int(x) for x in p.split(".")))
+
+
+def match_archetypes(old: list[dict], new: list[dict]) -> list[tuple[dict | None, dict | None]]:
+    """Paires (ancien, nouveau) : même unité phare et noyaux les plus proches (Jaccard >= 0,4).
+    Une compo sans partenaire est apparue (None, a) ou a disparu (a, None)."""
+    pairs, used = [], set()
+    for a in sorted(new, key=lambda x: -x["n"]):
+        best, score = None, MATCH_MIN_JACCARD
+        for i, b in enumerate(old):
+            if i in used or b["carry"] != a["carry"]:
+                continue
+            ua, ub = set(a["core_units"]), set(b["core_units"])
+            j = len(ua & ub) / len(ua | ub) if ua | ub else 0
+            if j >= score:
+                best, score = i, j
+        if best is None:
+            pairs.append((None, a))
+        else:
+            used.add(best)
+            pairs.append((old[best], a))
+    pairs += [(b, None) for i, b in enumerate(old) if i not in used]
+    return pairs
+
+
+def _evo_stats(a: dict) -> dict:
+    return {"tier": a["tier"], "placement_moyen": a["avg_placement"], "top4": f"{round(a['top4_rate'] * 100)} %",
+            "nb_compos": a["n"]}
+
+
+def evolution_meta(unite: str | None = None, nom: str | None = None, avant: str | None = None,
+                   apres: str | None = None, k: int = 8) -> dict:
+    """Ce qui a changé dans la tier list entre deux patchs (par défaut les deux derniers archivés)."""
+    patches = _archived_patches()
+    if len(patches) < 2 and not (avant and apres):
+        return {"erreur": "une seule tier list archivée : pas de comparaison possible", "patchs": patches}
+    avant, apres = avant or patches[-2], apres or patches[-1]
+    old, new = _archive(avant), _archive(apres)
+    if not old or not new:
+        return {"erreur": f"tier list introuvable pour {avant if not old else apres}", "patchs": patches}
+    pairs = match_archetypes(old["archetypes"], new["archetypes"])
+    if unite:
+        api, sugg = resolve_unit(unite)
+        if api is None:
+            return {"erreur": f"unité inconnue : {unite}", "suggestions": sugg}
+        pairs = [(o, n) for o, n in pairs if any(x and (x["carry"] == api or api in x["core_units"]) for x in (o, n))]
+    if nom:
+        q = _tokens(nom)
+        pairs = [(o, n) for o, n in pairs
+                 if q and any(x and len(q & _tokens(x["name"])) / len(q) >= 0.5 for x in (o, n))]
+    rows = []
+    for o, n in pairs:
+        row = {"compo": (n or o)["name"], "noyau": [unit_name(u) for u in (n or o)["core_units"][:5]]}
+        if o:
+            row[avant] = _evo_stats(o)
+        if n:
+            row[apres] = _evo_stats(n)
+        if o and n:
+            row["evolution_placement"] = round(n["avg_placement"] - o["avg_placement"], 2)
+            row["evolution_top4_points"] = round((n["top4_rate"] - o["top4_rate"]) * 100)
+            row["statut"] = "monte" if row["evolution_placement"] <= -0.2 else (
+                "baisse" if row["evolution_placement"] >= 0.2 else "stable")
+        else:
+            row["statut"] = "nouvelle" if n else "disparue"
+        rows.append(row)
+    rows.sort(key=lambda r: -abs(r.get("evolution_placement", 0)) if r["statut"] in ("monte", "baisse", "stable")
+              else -((r.get(apres) or r.get(avant))["nb_compos"]) / 1000)
+    return {
+        "patchs": [avant, apres],
+        "sources": {avant: f"{old['n_boards']} compos ({old['period']})", apres: f"{new['n_boards']} compos ({new['period']})"},
+        "note": "placement moyen : plus bas = mieux ; une compo « nouvelle » n'a pas d'équivalent au patch précédent",
+        "nb_compos_par_statut": dict(Counter(r["statut"] for r in rows)),
+        "compos": rows[: max(1, int(k))],
+    }
+
+
 # --- style d'un joueur (API Riot) -------------------------------------------
 def style_from_participant(p: dict) -> tuple[Any, list[str]]:
     """Style d'un participant tel que renvoyé par tft-match-v1."""
@@ -516,6 +605,16 @@ def chercher_patch_notes(question: str = "", unites: list[str] | None = None,
 # --- description pour Ollama ------------------------------------------------
 TOOL_SPECS = [
     {"type": "function", "function": {
+        "name": "evolution_meta",
+        "description": "Ce qui a changé dans la tier list entre deux patchs, mesuré sur les parties : compos qui "
+                       "montent, baissent, apparaissent ou disparaissent. Par défaut, les deux derniers patchs.",
+        "parameters": {"type": "object", "properties": {
+            "unite": {"type": "string", "description": "seulement les compos avec cette unité"},
+            "nom": {"type": "string", "description": "seulement la compo de ce nom"},
+            "avant": {"type": "string", "description": "patch de départ, ex. 19.1"},
+            "apres": {"type": "string", "description": "patch d'arrivée, ex. 19.2"},
+            "k": {"type": "integer", "description": "nombre de compos (défaut 8)"}}}}},
+    {"type": "function", "function": {
         "name": "tier_list",
         "description": "Compos de la tier list maison avec leurs stats (tier, placement moyen, top 4, victoire, "
                        "nombre de compos), et le nombre de compos par tier. Pour une question sur une compo "
@@ -577,7 +676,7 @@ TOOL_SPECS = [
 
 TOOLS = {"infos_unite": infos_unite, "style_compo": style_compo, "style_joueur": style_joueur,
          "compos_meta_proches": compos_meta_proches, "chercher_patch_notes": chercher_patch_notes,
-         "tier_list": tier_list}
+         "tier_list": tier_list, "evolution_meta": evolution_meta}
 
 
 def call_tool(name: str, arguments: dict | str | None) -> dict:

@@ -1,6 +1,6 @@
 # Validation de la tier list : comparaison avec une tier list publique
 
-Tier list maison : méthode `kmeans_top4_merged`, 23991 compos (Set 19, 06/12 au 14/12/2026).
+Tier list maison : méthode `kmeans_top4_merged`, 23995 compos (Set 19, patch 19.2, 16/12 au 19/12/2026).
 
 **À remplir à la main** (pas de scraping) : ouvre une tier list publique (Blitz, MetaTFT,
 tactics.tools, tftanalytics…) du même patch et, pour chacune de nos 15 meilleures compos, note son tier
@@ -8,23 +8,23 @@ chez eux (S / A / B / C, ou « absente »).
 
 Source consultée : _______  — date : _______  — patch : _______
 
-| # | notre tier | archétype (carry — traits) | noyau | top 4 | tier public | remarque |
+| # | notre tier | archétype (unité phare — traits) | noyau | top 4 | tier public | remarque |
 |---|---|---|---|---|---|---|
-| 1 | S | Rakan — Swiftstriker / Jazz | Rakan, Kayle, Swain, Yorick, Galio | 92% |  |  |
-| 2 | S | Vladimir — Classical / Jazz | Smeech, Thresh, Jhin, Vladimir, Lucian | 81% |  |  |
-| 3 | S | Vi — Juggernaut / Trickshot | Vayne, Twisted Fate, Vi, Yorick, Draven | 73% |  |  |
-| 4 | S | Rell — Swiftstriker / R&B | Kayle, Rell, Galio, Swain, Yorick | 70% |  |  |
-| 5 | S | Annie — Juggernaut / Beach Pop | Ashe, Lulu, Zac, Annie, Ziggs | 72% |  |  |
-| 6 | S | Pyke — Juggernaut / Trickshot | Zac, Graves, Yorick, Pyke, Olaf | 63% |  |  |
-| 7 | A | Nidalee — Choreographer / Heartsteel | Leona, Garen, Alune, Ahri, KSante | 60% |  |  |
-| 8 | A | Jax — Bodyguard / EDM | Jax, Nasus, KSante, Seraphine, Lillia | 56% |  |  |
-| 9 | A | Janna — Gu Feng / Prodigy | Janna, Wukong, Xayah, Lee Sin, Rell | 51% |  |  |
-| 10 | A | Lee Sin — Gu Feng / Manager | Wukong, Xayah, Janna, Leona, Lee Sin | 54% |  |  |
-| 11 | A | Zeri — EDM / Swiftstriker | Rell, Zeri, Vi, Galio, Jax | 55% |  |  |
-| 12 | A | Mordekaiser — Pentakill / Swiftstriker | Yorick, Olaf, Kayle, Mordekaiser, Karthus | 53% |  |  |
-| 13 | B | Smeech — Jazz / R&B | Rell, Galio, Vladimir, Smeech, Swain | 51% |  |  |
-| 14 | B | Alistar — Renegade / R&B | Aurora, Swain, Locke, Bard, Galio | 54% |  |  |
-| 15 | B | Kayle — Swiftstriker / Jazz | Kayle, Yorick, Swain, Galio, Olaf | 52% |  |  |
+| 1 | S | Rakan — Juggernaut / Trickshot | Rakan, Zac, Vayne, Graves, Yorick | 93% |  |  |
+| 2 | S | Rakan — Swiftstriker / Jazz | Olaf, Rakan, Yorick, Kayle, Swain | 91% |  |  |
+| 3 | S | Smeech — Jazz / Choreographer | Ahri, Garen, Leona, Smeech, Yuumi | 81% |  |  |
+| 4 | S | Pyke — R&B / Renegade | Aurora, Pyke, Rell, Swain, Alistar | 81% |  |  |
+| 5 | S | Pyke — Juggernaut / Trickshot | Graves, Zac, Yorick, Olaf, Taric | 75% |  |  |
+| 6 | S | Zeri — Swiftstriker / Jazz | Kayle, Zeri, Swain, Yorick, Olaf | 69% |  |  |
+| 7 | S | Twisted Fate — Trickshot / Juggernaut | Twisted Fate, Draven, Vayne, Yorick, Olaf | 66% |  |  |
+| 8 | S | Sona — Manager / Jazz | Dr Mundo, Leona, Nunu, KSante | 58% |  |  |
+| 9 | S | Nidalee — Choreographer / Jazz | Garen, Leona, Ahri, KSante, Nidalee | 61% |  |  |
+| 10 | A | Dr Mundo — Manager / Choreographer | Dr Mundo, Leona, Ahri, Garen, KSante | 58% |  |  |
+| 11 | A | Lee Sin — Gu Feng / Manager | Xayah, Wukong, Lee Sin, Janna, Miss Fortune | 55% |  |  |
+| 12 | A | Alune — Manager / Choreographer | Leona, Alune, Garen, KSante, Ahri | 54% |  |  |
+| 13 | A | Jax — Bodyguard / EDM | Jax, Nasus, KSante, Lillia, Seraphine | 54% |  |  |
+| 14 | B | Taliyah — Beach Pop / Juggernaut | Zac, Taliyah, Taric | 55% |  |  |
+| 15 | B | Evelynn — Renegade / K/DA | Qiyana, Evelynn, Ekko, Gragas, Kennen | 55% |  |  |
 
 ## Résultat
 
