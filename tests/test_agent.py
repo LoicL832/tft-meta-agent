@@ -169,3 +169,12 @@ def test_refusal_wordings():
     from src.eval_agent import REFUSAL_RE
     assert REFUSAL_RE.search("Aucun changement n'a été trouvé pour le patch 19.3.")
     assert REFUSAL_RE.search("Le patch 19.3 n'a pas encore été publié.")
+
+
+def test_no_change_claim_needs_patch_notes_and_evolution_counts_as_compos():
+    *_, hint = agent.review("Aucune modification sur Annie en 19.2.", [], set(), [])
+    assert hint and "patch notes" in hint
+    calls = [{"name": "evolution_meta", "result": {"compos": [
+        {"compo": "Annie — Juggernaut / Beach Pop", "noyau": ["Ashe", "Lulu", "Zac"]}]}}]
+    *_, hint = agent.review("Annie a baissé de S à B.", ["S B"], set(), calls)
+    assert hint and '"Ashe", "Lulu", "Zac", "Juggernaut", "Beach Pop"' in hint

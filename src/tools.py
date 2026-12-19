@@ -438,7 +438,7 @@ def evolution_meta(unite: str | None = None, nom: str | None = None, avant: str 
                  if q and any(x and len(q & _tokens(x["name"])) / len(q) >= 0.5 for x in (o, n))]
     rows = []
     for o, n in pairs:
-        row = {"compo": (n or o)["name"]}
+        row = {"compo": (n or o)["name"], "noyau": [unit_name(u) for u in (n or o)["core_units"][:5]]}
         if o:
             row[avant] = _evo_stats(o)
         if n:
