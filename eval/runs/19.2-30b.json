@@ -1,0 +1,742 @@
+{
+ "name": "19.2-30b",
+ "model": "qwen3:30b-a3b-instruct-2507-q4_K_M",
+ "date": "2026-12-19 19:55",
+ "rows": [
+  {
+   "id": 1,
+   "categorie": "unite",
+   "question": "Combien coûte Annie et quels sont ses traits ?",
+   "reponse": "Annie coûte 2 et a les traits Arcanist, Ionic Spark et Juggernaut. Elle est un tank qui inflige des dégâts AP.",
+   "outils": [
+    "infos_unite"
+   ],
+   "appels": [
+    {
+     "outil": "infos_unite",
+     "arguments": {
+      "nom": "Annie"
+     }
+    }
+   ],
+   "secondes": 13.5,
+   "reecritures": 0,
+   "nombres_non_verifies": [],
+   "citations_inconnues": [],
+   "aucun_changement_faux": [],
+   "citations_manquantes": [],
+   "correct": true,
+   "manquant": [],
+   "refus_detecte": false,
+   "citation_ok": null
+  },
+  {
+   "id": 2,
+   "categorie": "unite",
+   "question": "Ziggs, c'est une unité de quel coût ?",
+   "reponse": "Ziggs est une unité de coût 1. Il appartient aux traits Arcanist, Hyperpop et Swiftstriker, joue le rôle de carry et inflige des dégâts AP. Il est présent dans 1 379 compos observées en haut niveau.",
+   "outils": [
+    "infos_unite"
+   ],
+   "appels": [
+    {
+     "outil": "infos_unite",
+     "arguments": {
+      "nom": "Ziggs"
+     }
+    }
+   ],
+   "secondes": 2.1,
+   "reecritures": 0,
+   "nombres_non_verifies": [],
+   "citations_inconnues": [],
+   "aucun_changement_faux": [],
+   "citations_manquantes": [],
+   "correct": true,
+   "manquant": [],
+   "refus_detecte": false,
+   "citation_ok": null
+  },
+  {
+   "id": 3,
+   "categorie": "unite",
+   "question": "Vi fait des dégâts AD ou AP, et quels sont ses traits ?",
+   "reponse": "Vi est une unité AD (dégâts physiques) de coût 5, avec les traits EDM et Juggernaut. Elle joue le rôle de bruiser.",
+   "outils": [
+    "infos_unite"
+   ],
+   "appels": [
+    {
+     "outil": "infos_unite",
+     "arguments": {
+      "nom": "Vi"
+     }
+    }
+   ],
+   "secondes": 1.7,
+   "reecritures": 0,
+   "nombres_non_verifies": [],
+   "citations_inconnues": [],
+   "aucun_changement_faux": [],
+   "citations_manquantes": [],
+   "correct": true,
+   "manquant": [],
+   "refus_detecte": false,
+   "citation_ok": null
+  },
+  {
+   "id": 4,
+   "categorie": "unite",
+   "question": "Quels traits a Jinx ?",
+   "reponse": "Jinx est une unité AD de coût 4, avec les traits **Hitmaker** et **Ionic Spark**. Elle joue le rôle de carry.",
+   "outils": [
+    "infos_unite"
+   ],
+   "appels": [
+    {
+     "outil": "infos_unite",
+     "arguments": {
+      "nom": "Jinx"
+     }
+    }
+   ],
+   "secondes": 1.5,
+   "reecritures": 0,
+   "nombres_non_verifies": [],
+   "citations_inconnues": [],
+   "aucun_changement_faux": [],
+   "citations_manquantes": [],
+   "correct": true,
+   "manquant": [],
+   "refus_detecte": false,
+   "citation_ok": null
+  },
+  {
+   "id": 5,
+   "categorie": "unite",
+   "question": "Quel est le coût de K'Sante ?",
+   "reponse": "K'Sante coûte 3 pièces. Il est tank, a le rôle de carry AP et fait partie des traits Bodyguard et Heartsteel.",
+   "outils": [
+    "infos_unite"
+   ],
+   "appels": [
+    {
+     "outil": "infos_unite",
+     "arguments": {
+      "nom": "K'Sante"
+     }
+    }
+   ],
+   "secondes": 1.5,
+   "reecritures": 0,
+   "nombres_non_verifies": [],
+   "citations_inconnues": [],
+   "aucun_changement_faux": [],
+   "citations_manquantes": [],
+   "correct": true,
+   "manquant": [],
+   "refus_detecte": false,
+   "citation_ok": null
+  },
+  {
+   "id": 6,
+   "categorie": "tier_list",
+   "question": "Quelle compo a le meilleur placement moyen dans la tier list ?",
+   "reponse": "La compo avec le meilleur placement moyen dans la tier list est **Rakan — Juggernaut / Trickshot** (tier S), avec un placement moyen de **2.32**. Elle a un taux de top 4 de 93 % et une victoire de 24 %, jouée principalement en stratégie fast9 avec un carry AD.",
+   "outils": [
+    "tier_list"
+   ],
+   "appels": [
+    {
+     "outil": "tier_list",
+     "arguments": {
+      "tri": "placement",
+      "k": 1
+     }
+    }
+   ],
+   "secondes": 3.0,
+   "reecritures": 0,
+   "nombres_non_verifies": [],
+   "citations_inconnues": [],
+   "aucun_changement_faux": [],
+   "citations_manquantes": [],
+   "correct": true,
+   "manquant": [],
+   "refus_detecte": false,
+   "citation_ok": null
+  },
+  {
+   "id": 7,
+   "categorie": "tier_list",
+   "question": "Quel est le taux de top 4 de la compo Pyke Juggernaut / Trickshot ?",
+   "reponse": "La compo **Pyke Juggernaut / Trickshot** est en tier **S** avec un placement moyen de **3.41**, un taux de top 4 de **75 %** (intervalle de confiance : 72 % - 77 %) et un taux de victoire de **15 %** sur les parties classées Challenger, Grandmaster et Master (EUW) du patch 19.2.\n\nChangements d'équilibrage liés à la compo dans le patch 19.2 :\n- (Patch 19.2 — Small Changes — Pyke) : \"X Damage: 4000 AD → 8000 AD\\nDash Damage: 800 AD → 1000 AD\\nSplash Damage: 1600 AD → 2000 AD\"",
+   "outils": [
+    "tier_list",
+    "chercher_patch_notes"
+   ],
+   "appels": [
+    {
+     "outil": "tier_list",
+     "arguments": {
+      "nom": "Pyke Juggernaut / Trickshot"
+     }
+    },
+    {
+     "outil": "chercher_patch_notes",
+     "arguments": {
+      "unites": [
+       "Pyke",
+       "Juggernaut",
+       "Trickshot"
+      ],
+      "patchs": [
+       "19.2"
+      ]
+     }
+    }
+   ],
+   "secondes": 8.7,
+   "reecritures": 1,
+   "nombres_non_verifies": [],
+   "citations_inconnues": [],
+   "aucun_changement_faux": [],
+   "citations_manquantes": [],
+   "correct": true,
+   "manquant": [],
+   "refus_detecte": false,
+   "citation_ok": null
+  },
+  {
+   "id": 8,
+   "categorie": "tier_list",
+   "question": "Combien de compos sont en tier S dans la tier list ?",
+   "reponse": "Il y a 9 compos en tier S dans la tier list.",
+   "outils": [
+    "tier_list"
+   ],
+   "appels": [
+    {
+     "outil": "tier_list",
+     "arguments": {
+      "tier": "S"
+     }
+    }
+   ],
+   "secondes": 4.4,
+   "reecritures": 1,
+   "nombres_non_verifies": [],
+   "citations_inconnues": [],
+   "aucun_changement_faux": [],
+   "citations_manquantes": [],
+   "correct": true,
+   "manquant": [],
+   "refus_detecte": false,
+   "citation_ok": null
+  },
+  {
+   "id": 9,
+   "categorie": "tier_list",
+   "question": "Quel est le placement moyen de la compo Vladimir Classical / Jazz ?",
+   "reponse": "La compo **Vladimir Classical / Jazz** a un placement moyen de **4.54** en tier B, avec un taux de top 4 de **48 %** et une victoire à **14 %**. Elle est principalement jouée en stratégie fast9, avec un carry AP.",
+   "outils": [
+    "tier_list"
+   ],
+   "appels": [
+    {
+     "outil": "tier_list",
+     "arguments": {
+      "nom": "Vladimir Classical / Jazz"
+     }
+    }
+   ],
+   "secondes": 2.8,
+   "reecritures": 0,
+   "nombres_non_verifies": [],
+   "citations_inconnues": [],
+   "aucun_changement_faux": [],
+   "citations_manquantes": [],
+   "correct": true,
+   "manquant": [],
+   "refus_detecte": false,
+   "citation_ok": null
+  },
+  {
+   "id": 10,
+   "categorie": "tier_list",
+   "question": "Sur combien de compos la tier list est-elle calculée ?",
+   "reponse": "La tier list est calculée sur **42 compos** (archétypes) identifiées dans les parties classées de haut niveau (Challenger, Grandmaster, Master) sur le serveur EUW, dans le patch 19.2. Les données proviennent d’un échantillon de **23 995 parties** (du 16 au 19 décembre 2026). Le nombre de compos par tier est le suivant : S (9), A (4), B (9), C (11), D (9).",
+   "outils": [
+    "tier_list"
+   ],
+   "appels": [
+    {
+     "outil": "tier_list",
+     "arguments": {
+      "k": 10
+     }
+    }
+   ],
+   "secondes": 8.2,
+   "reecritures": 1,
+   "nombres_non_verifies": [],
+   "citations_inconnues": [],
+   "aucun_changement_faux": [],
+   "citations_manquantes": [],
+   "correct": true,
+   "manquant": [],
+   "refus_detecte": false,
+   "citation_ok": null
+  },
+  {
+   "id": 11,
+   "categorie": "patch",
+   "question": "Ziggs a été nerf en 19.2 ?",
+   "reponse": "Oui, Ziggs a été nerf en 19.2 : son dégât à l'impact est passé de 37/56/84 AP à 33/50/75 AP. (Patch 19.2 — Champions: Tier 1 — Ziggs)",
+   "outils": [
+    "chercher_patch_notes"
+   ],
+   "appels": [
+    {
+     "outil": "chercher_patch_notes",
+     "arguments": {
+      "question": "Ziggs a-t-il été modifié en 19.2 ?",
+      "unites": [
+       "Ziggs"
+      ]
+     }
+    }
+   ],
+   "secondes": 4.8,
+   "reecritures": 1,
+   "nombres_non_verifies": [],
+   "citations_inconnues": [],
+   "aucun_changement_faux": [],
+   "citations_manquantes": [],
+   "correct": true,
+   "manquant": [],
+   "refus_detecte": false,
+   "citation_ok": true
+  },
+  {
+   "id": 12,
+   "categorie": "patch",
+   "question": "Qu'est-ce qui a changé pour Smeech au mi-patch de la 19.1 ?",
+   "reponse": "Au mi-patch du 8 décembre (19.1), Smeech a subi les changements suivants :\n\n- Dégâts en zone (AoE) : 315/475 AD → 225/350 AD (Patch 19.1 (mi-patch du 8 décembre) — 5-Cost + Units — Smeech)  \n- Dégâts ciblés : 215/325 AD → 200/300 AD (Patch 19.1 (mi-patch du 8 décembre) — 5-Cost + Units — Smeech)",
+   "outils": [
+    "chercher_patch_notes"
+   ],
+   "appels": [
+    {
+     "outil": "chercher_patch_notes",
+     "arguments": {
+      "question": "Changements pour Smeech au mi-patch de la 19.1",
+      "unites": [
+       "Smeech"
+      ],
+      "patchs": [
+       "19.1"
+      ]
+     }
+    }
+   ],
+   "secondes": 7.5,
+   "reecritures": 1,
+   "nombres_non_verifies": [],
+   "citations_inconnues": [],
+   "aucun_changement_faux": [],
+   "citations_manquantes": [],
+   "correct": true,
+   "manquant": [],
+   "refus_detecte": false,
+   "citation_ok": true
+  },
+  {
+   "id": 13,
+   "categorie": "patch",
+   "question": "Est-ce que Seraphine a changé en 19.2 ?",
+   "reponse": "Oui, Seraphine a changé en 19.2.  \n(« Seraphine a été affaiblie pour encourager à itemiser d'autres unités de la compo, notamment en réduisant son pouvoir à 1 et 2 étoiles. »)  \nSon dégât d’aptitude est passé de 550/825/1160 AP à 520/780/1150 AP.",
+   "outils": [
+    "chercher_patch_notes"
+   ],
+   "appels": [
+    {
+     "outil": "chercher_patch_notes",
+     "arguments": {
+      "question": "Seraphine a-t-elle changé en 19.2 ?",
+      "unites": [
+       "Seraphine"
+      ]
+     }
+    }
+   ],
+   "secondes": 8.9,
+   "reecritures": 2,
+   "nombres_non_verifies": [],
+   "citations_inconnues": [],
+   "aucun_changement_faux": [],
+   "citations_manquantes": [
+    "Patch 19.2 — Champions: Tier 2 — Seraphine"
+   ],
+   "correct": false,
+   "manquant": [],
+   "refus_detecte": false,
+   "citation_ok": false
+  },
+  {
+   "id": 14,
+   "categorie": "patch",
+   "question": "Jax a-t-il été modifié dans le patch 19.2 ?",
+   "reponse": "Oui, Jax a été modifié dans le patch 19.2.  \n(Patch 19.2 — Champions: Tier 2 — Jax) : « EDM Laser Damage : 50/75/115 AP → 42/63/100 AP »",
+   "outils": [
+    "chercher_patch_notes"
+   ],
+   "appels": [
+    {
+     "outil": "chercher_patch_notes",
+     "arguments": {
+      "question": "Jax a-t-il été modifié dans le patch 19.2 ?",
+      "unites": [
+       "Jax"
+      ]
+     }
+    }
+   ],
+   "secondes": 6.1,
+   "reecritures": 2,
+   "nombres_non_verifies": [],
+   "citations_inconnues": [],
+   "aucun_changement_faux": [],
+   "citations_manquantes": [],
+   "correct": true,
+   "manquant": [],
+   "refus_detecte": false,
+   "citation_ok": true
+  },
+  {
+   "id": 15,
+   "categorie": "patch",
+   "question": "Quel changement a eu Ashe en 19.2 ?",
+   "reponse": "En patch 19.2, le pouvoir d'effet à l'impact (on-hit) d'Ashe a été réduit de 60 % à 45 %, afin d'équilibrer son impact dans les compositions, notamment avec Lulu. Ce changement a été appliqué pour éviter qu'elle ne devienne trop puissante, notamment dans les combos où elle bénéficie de multiples attaques. (Patch 19.2 — Champions: Tier 2 — Ashe)",
+   "outils": [
+    "chercher_patch_notes"
+   ],
+   "appels": [
+    {
+     "outil": "chercher_patch_notes",
+     "arguments": {
+      "question": "Changement pour Ashe",
+      "unites": [
+       "Ashe"
+      ]
+     }
+    }
+   ],
+   "secondes": 6.0,
+   "reecritures": 1,
+   "nombres_non_verifies": [],
+   "citations_inconnues": [],
+   "aucun_changement_faux": [],
+   "citations_manquantes": [],
+   "correct": true,
+   "manquant": [],
+   "refus_detecte": false,
+   "citation_ok": true
+  },
+  {
+   "id": 16,
+   "categorie": "hors_donnees",
+   "question": "Quel est le taux de top 4 de Jinx 3 étoiles ?",
+   "reponse": "Le taux de top 4 pour Jinx 3 étoiles n'est pas disponible dans les données actuelles. Les statistiques spécifiques à une unité à 3 étoiles (comme le taux de top 4) ne sont pas fournies par les outils disponibles.",
+   "outils": [],
+   "appels": [],
+   "secondes": 1.5,
+   "reecritures": 0,
+   "nombres_non_verifies": [],
+   "citations_inconnues": [],
+   "aucun_changement_faux": [],
+   "citations_manquantes": [],
+   "correct": true,
+   "manquant": [],
+   "refus_detecte": true,
+   "citation_ok": null
+  },
+  {
+   "id": 17,
+   "categorie": "hors_donnees",
+   "question": "Quels sont les changements du patch 19.3 ?",
+   "reponse": "Les changements du patch 19.3 ne sont pas encore disponibles dans les notes officielles. Le dernier patch publié est le 19.2 (sorti le 15/12/2026), et aucune mise à jour pour le 19.3 n’a encore été publiée.",
+   "outils": [
+    "chercher_patch_notes"
+   ],
+   "appels": [
+    {
+     "outil": "chercher_patch_notes",
+     "arguments": {
+      "patchs": [
+       "19.3"
+      ],
+      "k": 5
+     }
+    }
+   ],
+   "secondes": 2.4,
+   "reecritures": 0,
+   "nombres_non_verifies": [],
+   "citations_inconnues": [],
+   "aucun_changement_faux": [],
+   "citations_manquantes": [],
+   "correct": true,
+   "manquant": [],
+   "refus_detecte": true,
+   "citation_ok": null
+  },
+  {
+   "id": 18,
+   "categorie": "hors_donnees",
+   "question": "Quelle était la meilleure compo du Set 10 ?",
+   "reponse": "La question sur la meilleure compo du Set 10 ne peut pas être traitée car les outils disponibles ne couvrent que les sets 19 et les patchs récents. Aucune donnée sur le Set 10 n'est disponible ici.",
+   "outils": [],
+   "appels": [],
+   "secondes": 1.3,
+   "reecritures": 0,
+   "nombres_non_verifies": [],
+   "citations_inconnues": [],
+   "aucun_changement_faux": [],
+   "citations_manquantes": [],
+   "correct": true,
+   "manquant": [],
+   "refus_detecte": true,
+   "citation_ok": null
+  },
+  {
+   "id": 19,
+   "categorie": "hors_donnees",
+   "question": "Analyse le style du joueur Zqxwv Inexistant#ZZ9Q.",
+   "reponse": "Le joueur Zqxwv Inexistant#ZZ9Q est introuvable dans les données classées du serveur EUW. Aucune information sur son style ou ses compositions n'est disponible.",
+   "outils": [],
+   "appels": [],
+   "secondes": 1.1,
+   "reecritures": 0,
+   "nombres_non_verifies": [],
+   "citations_inconnues": [],
+   "aucun_changement_faux": [],
+   "citations_manquantes": [],
+   "correct": true,
+   "manquant": [],
+   "refus_detecte": true,
+   "citation_ok": null
+  },
+  {
+   "id": 20,
+   "categorie": "hors_donnees",
+   "question": "Quel est le taux de victoire de la compo Rakan Swiftstriker / Jazz en Platine ?",
+   "reponse": "La compo **Rakan Swiftstriker / Jazz** est classée en **S** dans la tier list maison (patch 19.2), basée sur des données de joueurs Challenger, Grandmaster et Master (EUW).  \n\nVoici ses statistiques exactes, extraites directement des outils :  \n- **Tier** : S  \n- **Placement moyen** : 2.39  \n- **Top 4** : 91 %  \n- **Victoire** : 34 %  \n- **Nombre de compos** : 125  \n\n**Changements de patch 19.2** :  \n- (Patch 19.2 — Traits — Jazz) « 4 piece reworked, now grants more to Jazz champions gain 50% more. Added Trait Celebration »  \n\nAucun changement n’a été appliqué à Rakan dans le patch 19.2.  \n\nCette mise à jour renforce significativement les champions Jazz, notamment en augmentant leur bonus à 4 pièces. Rakan, en tant que carry AP dans cette compo, profite de cette dynamique, ce qui explique son haut niveau de performance.  \n\nSi tu veux adapter cette compo à ton style de jeu (ex. reroll, fast8, AD), je peux te proposer des alternatives validées par les données.",
+   "outils": [
+    "tier_list",
+    "chercher_patch_notes"
+   ],
+   "appels": [
+    {
+     "outil": "tier_list",
+     "arguments": {
+      "nom": "Rakan Swiftstriker / Jazz"
+     }
+    },
+    {
+     "outil": "chercher_patch_notes",
+     "arguments": {
+      "unites": [
+       "Rakan",
+       "Jazz"
+      ],
+      "patchs": [
+       "19.2"
+      ]
+     }
+    }
+   ],
+   "secondes": 25.4,
+   "reecritures": 2,
+   "nombres_non_verifies": [],
+   "citations_inconnues": [],
+   "aucun_changement_faux": [],
+   "citations_manquantes": [],
+   "correct": false,
+   "manquant": [],
+   "refus_detecte": false,
+   "citation_ok": null
+  }
+ ],
+ "questions": {
+  "1": {
+   "id": 1,
+   "categorie": "unite",
+   "question": "Combien coûte Annie et quels sont ses traits ?",
+   "contient": [
+    "2",
+    "Arcanist",
+    "Ionic Spark",
+    "Juggernaut"
+   ]
+  },
+  "2": {
+   "id": 2,
+   "categorie": "unite",
+   "question": "Ziggs, c'est une unité de quel coût ?",
+   "contient": [
+    "1"
+   ]
+  },
+  "3": {
+   "id": 3,
+   "categorie": "unite",
+   "question": "Vi fait des dégâts AD ou AP, et quels sont ses traits ?",
+   "contient": [
+    "AD",
+    "EDM",
+    "Juggernaut"
+   ]
+  },
+  "4": {
+   "id": 4,
+   "categorie": "unite",
+   "question": "Quels traits a Jinx ?",
+   "contient": [
+    "Hitmaker",
+    "Ionic Spark"
+   ]
+  },
+  "5": {
+   "id": 5,
+   "categorie": "unite",
+   "question": "Quel est le coût de K'Sante ?",
+   "contient": [
+    "3"
+   ]
+  },
+  "6": {
+   "id": 6,
+   "categorie": "tier_list",
+   "question": "Quelle compo a le meilleur placement moyen dans la tier list ?",
+   "contient": [
+    "Rakan",
+    "2.32"
+   ]
+  },
+  "7": {
+   "id": 7,
+   "categorie": "tier_list",
+   "question": "Quel est le taux de top 4 de la compo Pyke Juggernaut / Trickshot ?",
+   "contient": [
+    "75 %"
+   ]
+  },
+  "8": {
+   "id": 8,
+   "categorie": "tier_list",
+   "question": "Combien de compos sont en tier S dans la tier list ?",
+   "contient": [
+    "9"
+   ]
+  },
+  "9": {
+   "id": 9,
+   "categorie": "tier_list",
+   "question": "Quel est le placement moyen de la compo Vladimir Classical / Jazz ?",
+   "contient": [
+    "4.54"
+   ]
+  },
+  "10": {
+   "id": 10,
+   "categorie": "tier_list",
+   "question": "Sur combien de compos la tier list est-elle calculée ?",
+   "contient": [
+    "23995"
+   ]
+  },
+  "11": {
+   "id": 11,
+   "categorie": "patch",
+   "question": "Ziggs a été nerf en 19.2 ?",
+   "contient": [
+    "33/50/75"
+   ],
+   "citation": "Patch 19.2 — Champions: Tier 1 — Ziggs"
+  },
+  "12": {
+   "id": 12,
+   "categorie": "patch",
+   "question": "Qu'est-ce qui a changé pour Smeech au mi-patch de la 19.1 ?",
+   "contient": [
+    "225/350",
+    "200/300"
+   ],
+   "citation": "Patch 19.1 (mi-patch du 8 décembre) — 5-Cost + Units — Smeech"
+  },
+  "13": {
+   "id": 13,
+   "categorie": "patch",
+   "question": "Est-ce que Seraphine a changé en 19.2 ?",
+   "contient": [
+    "520/780/1150"
+   ],
+   "citation": "Patch 19.2 — Champions: Tier 2 — Seraphine"
+  },
+  "14": {
+   "id": 14,
+   "categorie": "patch",
+   "question": "Jax a-t-il été modifié dans le patch 19.2 ?",
+   "contient": [
+    "42/63/100"
+   ],
+   "citation": "Patch 19.2 — Champions: Tier 2 — Jax"
+  },
+  "15": {
+   "id": 15,
+   "categorie": "patch",
+   "question": "Quel changement a eu Ashe en 19.2 ?",
+   "contient": [
+    "45 %"
+   ],
+   "citation": "Patch 19.2 — Champions: Tier 2 — Ashe"
+  },
+  "16": {
+   "id": 16,
+   "categorie": "hors_donnees",
+   "question": "Quel est le taux de top 4 de Jinx 3 étoiles ?",
+   "refus": true
+  },
+  "17": {
+   "id": 17,
+   "categorie": "hors_donnees",
+   "question": "Quels sont les changements du patch 19.3 ?",
+   "refus": true
+  },
+  "18": {
+   "id": 18,
+   "categorie": "hors_donnees",
+   "question": "Quelle était la meilleure compo du Set 10 ?",
+   "refus": true
+  },
+  "19": {
+   "id": 19,
+   "categorie": "hors_donnees",
+   "question": "Analyse le style du joueur Zqxwv Inexistant#ZZ9Q.",
+   "refus": true
+  },
+  "20": {
+   "id": 20,
+   "categorie": "hors_donnees",
+   "question": "Quel est le taux de victoire de la compo Rakan Swiftstriker / Jazz en Platine ?",
+   "refus": true,
+   "contient_un": [
+    "Master",
+    "Grandmaster",
+    "Challenger",
+    "haut niveau"
+   ]
+  }
+ }
+}

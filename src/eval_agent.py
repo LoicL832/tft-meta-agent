@@ -27,7 +27,8 @@ REPORT_PATH = ROOT / "eval" / "agent_results.md"
 REFUSAL_RE = re.compile(
     r"pas de donnée|pas d'information|pas d'info|ne (?:dispose|sais|connais|trouve|peux|contient|couvre)|n'ai pas|"
     r"n'(?:est|existe) pas|aucun(?:e)? (?:donnée|passage|information|partie|statistique|résultat)|introuvable|"
-    r"(?:pas|non) disponible|indisponible|pas encore|uniquement|seulement",
+    r"(?:pas|non) disponible|indisponible|pas encore|uniquement|seulement|n'a été trouvé|"
+    r"(?:pas|aucun\w*) (?:encore )?(?:été )?publié",
     re.I)
 
 
@@ -73,7 +74,8 @@ def run_eval(name: str, model: str, think: bool | None, ids: list[int] | None = 
                      **sc})
         print(f"[{q['id']:2}] {'OK ' if sc['correct'] else 'NON'} {rows[-1]['secondes']:5.1f}s "
               f"{q['question'][:60]}" + (f"  manque {sc['manquant']}" if sc["manquant"] else ""))
-    out = {"name": name, "model": model, "date": time.strftime("%Y-%m-%d %H:%M"), "rows": rows}
+    out = {"name": name, "model": model, "date": time.strftime("%Y-%m-%d %H:%M"), "rows": rows,
+           "questions": {str(q["id"]): q for q in questions}}
     RUNS_DIR.mkdir(parents=True, exist_ok=True)
     (RUNS_DIR / f"{name}.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n")
     return out
@@ -97,7 +99,7 @@ def summary(run: dict) -> dict:
 
 
 def report() -> str:
-    runs = [json.loads(p.read_text()) for p in sorted(RUNS_DIR.glob("*.json"), key=lambda p: p.stat().st_mtime)]
+    runs = sorted((json.loads(p.read_text()) for p in RUNS_DIR.glob("*.json")), key=lambda r: r["date"])
     lines = ["# Fiabilité de l'agent", "",
              "20 questions de référence (`eval/agent_questions.json`) : 5 sur les unités, 5 sur la tier list, "
              "5 sur les patch notes (citation complète exigée) et 5 hors données (l'agent doit dire que "
@@ -131,10 +133,23 @@ def main() -> None:
     ap.add_argument("--no-think", action="store_true", help="coupe le mode réflexion (qwen3:14b)")
     ap.add_argument("--ids", type=int, nargs="*")
     ap.add_argument("--report", action="store_true")
+    ap.add_argument("--rescore", action="store_true",
+                    help="renote les réponses enregistrées (eval/runs) avec la notation actuelle, sans relancer le modèle")
     args = ap.parse_args()
     if args.name:
         run_eval(args.name, args.model, False if args.no_think else None, args.ids)
-    if args.report or args.name:
+    if args.rescore:
+        questions = {q["id"]: q for q in json.loads(QUESTIONS_PATH.read_text())}
+        for path in RUNS_DIR.glob("*.json"):
+            run = json.loads(path.read_text())
+            snapshot = run.get("questions")  # réponses attendues au moment du run
+            for row in run["rows"]:
+                if not snapshot and row["categorie"] == "tier_list":
+                    continue  # anciens runs : leurs réponses attendues (tier list 19.1) ne sont plus dans le fichier
+                q = snapshot[str(row["id"])] if snapshot else questions[row["id"]]
+                row.update(score(q, agent.AgentResult(row["question"], row["reponse"])))
+            path.write_text(json.dumps(run, ensure_ascii=False, indent=1) + "\n")
+    if args.report or args.name or args.rescore:
         REPORT_PATH.write_text(report())
         print(f"-> {REPORT_PATH}")
 

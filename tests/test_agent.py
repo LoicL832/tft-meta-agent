@@ -157,3 +157,15 @@ def test_prompt_when_tier_list_is_on_the_current_patch():
     ctx = {"patch_actuel": "19.2", "depuis": "2026-12-15", "patch_tier_list": "19.2", "patchs_depuis_tier_list": []}
     rule = agent.patch_rule(ctx)
     assert "déjà compte des changements du patch 19.2" in rule and "evolution_meta" in rule
+
+
+def test_prompt_rule_numbers_do_not_whitelist_counts():
+    calls = []
+    res = agent.run("Combien de compos en tier S ?", lambda m: {"content": "Il y a 3 compos en tier S.", "tool_calls": calls})
+    assert res.unverified == [3]
+
+
+def test_refusal_wordings():
+    from src.eval_agent import REFUSAL_RE
+    assert REFUSAL_RE.search("Aucun changement n'a été trouvé pour le patch 19.3.")
+    assert REFUSAL_RE.search("Le patch 19.3 n'a pas encore été publié.")

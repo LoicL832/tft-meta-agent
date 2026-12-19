@@ -292,7 +292,8 @@ def run(question: str, chat: ChatFn | None = None, max_steps: int = MAX_STEPS, v
         messages += [{"role": "user", "content": turn.question}, {"role": "assistant", "content": turn.answer}]
     messages.append({"role": "user", "content": question})
     res = AgentResult(question, "")
-    sources = [prompt, question]  # « patch 19.1 », « Set 19 » viennent du prompt
+    # « patch 19.1 », « Set 19 » viennent du prompt ; ses numéros de règles (« 3. ») n'autorisent rien
+    sources = [re.sub(r"(?m)^\d+\. ", "", prompt), question]
     citations: set[str] = set()
     for turn in history:
         sources += turn.sources
