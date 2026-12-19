@@ -14,14 +14,18 @@ statiques, la tier list et le texte des patch notes, pas dans les réponses des 
 | **Qwen3 30B-A3B, après** | **19/20** | **0** | 4,4 s |
 | Qwen3 14B, avant | 7/20 | 0 | 7,2 s |
 | Qwen3 14B, après | 18/20 | 0 | 7,5 s |
-| Qwen3 30B-A3B, tier list 19.2 | 18/20 | 0 | 4,4 s |
-| Qwen3 14B, tier list 19.2 | 18/20 | 0 | 6,2 s |
+| Qwen3 30B-A3B, tier list 19.2 | **20/20** | 0 | 6,7 s |
+| Qwen3 14B, tier list 19.2 | 18/20 | 0 | non mesurée* |
 
 Les deux dernières lignes reprennent les mêmes questions après le passage de la tier list au patch 19.2
-(réponses attendues des 5 questions de tier list recalculées). D'un run à l'autre, le score varie d'environ
-une question : les réponses fausses restantes sont des citations incomplètes (signalées dans la démo) et
-des questions hors données où le modèle donne les chiffres du haut niveau sans dire que le rang demandé
-n'est pas couvert.
+(réponses attendues des 5 questions de tier list recalculées), avec un mécanisme de plus : quand le modèle
+cite un changement de patch sans sa citation complète malgré deux corrections, le code ajoute en fin de
+réponse les citations des passages réellement renvoyés (« Sources : … »). C'est arrivé 2 fois sur 20 pour le
+30B, 0 pour le 14B ; c'était la principale cause d'erreur restante. Sans ce mécanisme, d'un run à l'autre le
+30B faisait entre 16 et 19/20 sur les mêmes questions : un seul run ne suffit pas à départager deux réglages.
+
+\* Latence du 14B non représentative sur ce run (63 s de médiane) : les deux modèles étaient chargés en
+mémoire en même temps. Sur les runs précédents elle était de 6 à 7,5 s.
 
 Ce que l'évaluation a fait corriger : un outil `tier_list` (aucun moyen de chercher une compo par son nom),
 un contrôle des citations manquantes, un contrôle des décomptes inventés (« 3 compos en tier S » au lieu de 6),

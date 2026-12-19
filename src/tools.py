@@ -86,7 +86,8 @@ def patch_context(today: str | None = None) -> dict:
         tl = patch_at(f"{m[3]}-{m[2]}-{m[1]}") if m else None
     depuis = next((d for d, p in _patch_starts() if p == cur), None)
     after = [p for d, p in _patch_starts() if tl and cur and _patch_key(tl) < _patch_key(p) <= _patch_key(cur)]
-    return {"patch_actuel": cur, "depuis": depuis, "patch_tier_list": tl, "patchs_depuis_tier_list": after}
+    return {"patchs_connus": [p for _, p in _patch_starts()],
+            "patch_actuel": cur, "depuis": depuis, "patch_tier_list": tl, "patchs_depuis_tier_list": after}
 
 
 def _patch_key(p: str) -> tuple[int, ...]:

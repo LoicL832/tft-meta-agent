@@ -178,3 +178,26 @@ def test_no_change_claim_needs_patch_notes_and_evolution_counts_as_compos():
         {"compo": "Annie — Juggernaut / Beach Pop", "noyau": ["Ashe", "Lulu", "Zac"]}]}}]
     *_, hint = agent.review("Annie a baissé de S à B.", ["S B"], set(), calls)
     assert hint and '"Ashe", "Lulu", "Zac", "Juggernaut", "Beach Pop"' in hint
+
+
+def test_missing_citation_is_added_by_code_after_corrections(monkeypatch):
+    cit = "Patch 19.2 — Champions: Tier 2 — Jax"
+    fake = {"passages": [{"sujet": "Jax", "citation": cit, "lignes": ["Laser: 50 → 42"]}]}
+    monkeypatch.setattr(agent, "call_tool", lambda name, args: fake)
+    replies = iter([{"content": "", "tool_calls": [{"name": "chercher_patch_notes", "arguments": {"unites": ["Jax"]}}]}]
+                   + [{"content": "Oui, Jax a été modifié : 50 → 42.", "tool_calls": []}] * 5)
+    res = agent.run("Jax a-t-il changé ?", lambda m: next(replies))
+    assert res.rewrites == agent.MAX_CORRECTIONS
+    assert res.answer.endswith(f"Sources : ({cit})")
+    assert res.added_citations == [cit] and res.ok
+
+
+def test_refusal_not_found_wording():
+    from src.eval_agent import REFUSAL_RE
+    assert REFUSAL_RE.search("Le joueur Zqxwv#ZZ9Q n'a pas été trouvé dans les données.")
+
+
+def test_prompt_lists_known_patches():
+    ctx = {"patch_actuel": "19.2", "depuis": "2026-12-15", "patch_tier_list": "19.2",
+           "patchs_depuis_tier_list": [], "patchs_connus": ["19.1", "19.2"]}
+    assert "couverts par les données : 19.1, 19.2" in agent.patch_rule(ctx)

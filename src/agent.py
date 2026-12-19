@@ -74,7 +74,10 @@ def patch_rule(ctx: dict) -> str:
         return ("4. La tier list peut dater d'un patch précédent : quand tu recommandes une compo, vérifie "
                 "avec chercher_patch_notes si elle a été modifiée depuis, et dis-le.")
     since = "/".join(reversed(ctx["depuis"].split("-"))) if ctx.get("depuis") else "?"
-    rule = f"4. Le patch actuel est le {cur} (sorti le {since}). La tier list a été calculée sur des parties du patch {tl}"
+    known = ctx.get("patchs_connus") or []
+    rule = (f"4. Le patch actuel est le {cur} (sorti le {since})"
+            + (f" ; patchs du set couverts par les données : {', '.join(known)}" if known else "")
+            + f". La tier list a été calculée sur des parties du patch {tl}")
     if not after:
         return (rule + f" : ses chiffres tiennent déjà compte des changements du patch {cur}. Vérifie quand même avec "
                 "chercher_patch_notes les changements des compos que tu recommandes, en précisant qu'ils sont déjà "
@@ -265,6 +268,7 @@ class AgentResult:
     bad_citations: list[str] = field(default_factory=list)
     false_no_change: list[str] = field(default_factory=list)  # « aucun changement » démentis par les passages
     missing_citations: list[str] = field(default_factory=list)  # sujets cités sans leur citation
+    added_citations: list[str] = field(default_factory=list)    # citations ajoutées par le code (le modèle les a oubliées)
     rewrites: int = 0
     seconds: float = 0.0
     sources: list[str] = field(default_factory=list)      # textes qui justifient les chiffres
@@ -329,7 +333,11 @@ def run(question: str, chat: ChatFn | None = None, max_steps: int = MAX_STEPS, v
             messages += [{"role": "assistant", "content": answer}, {"role": "user", "content": hint}]
             continue
         res.unverified, res.bad_citations, res.false_no_change = bad_nums, bad_cits, bad_claims
-        res.missing_citations = no_cits
+        if no_cits:
+            # Le modèle a parlé de ces sujets sans leur citation malgré les corrections : on ajoute les citations
+            # des passages réellement renvoyés plutôt que de laisser la réponse sans source. Signalé dans le résultat.
+            answer = answer.rstrip() + "\n\nSources : " + " ; ".join(f"({c})" for c in no_cits)
+            res.added_citations = no_cits
         break
     else:
         answer = answer or "Je n'ai pas pu terminer l'analyse (trop d'étapes)."
