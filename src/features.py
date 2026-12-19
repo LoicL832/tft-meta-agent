@@ -22,7 +22,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from src.db import DEFAULT_DB, ROOT, connect
+from src.db import DEFAULT_DB, ROOT, connect, patch_of, patch_starts
 from src.static_data import FRONTLINE_ROLES, load_traits, load_units
 
 FEATURES_PATH = ROOT / "data" / "features.parquet"
@@ -149,6 +149,7 @@ def compute_style(units: list[Unit], level: int, active_traits: list[tuple[str, 
 def build_features(conn: sqlite3.Connection, set_number: int | None = None) -> pd.DataFrame:
     units_static = load_units()
     traits_static = load_traits()
+    starts = patch_starts()
     where = "WHERE m.queue_id=1100" + (f" AND m.set_number={int(set_number)}" if set_number else "")
 
     boards: dict[tuple, list[Unit]] = defaultdict(list)
@@ -187,7 +188,7 @@ def build_features(conn: sqlite3.Connection, set_number: int | None = None) -> p
                 "placement": placement,
                 "top4": placement <= 4,
                 "win": placement == 1,
-                "patch": patch,
+                "patch": patch or patch_of(dt, starts),  # déduit de la date (data/patches.json)
                 "set_number": set_n,
                 "game_datetime": dt,
                 **asdict(s),

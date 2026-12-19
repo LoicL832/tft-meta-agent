@@ -38,7 +38,9 @@ from src.db import ROOT
 from src.features import VECTOR_NAMES, load_features
 from src.static_data import load_traits, load_units, pretty, trait_name
 
-TIERLIST_PATH = ROOT / "data" / "tierlist.json"
+TIERLIST_PATH = ROOT / "data" / "tierlist.json"          # tier list du patch courant (celle de l'agent)
+ARCHIVE_DIR = ROOT / "data" / "tierlists"                 # une tier list par patch : 19.1.json, 19.2.json…
+MIN_BOARDS_PER_PATCH = 8000  # ~1 000 parties : en dessous, un patch est trop jeune pour une tier list
 REPORT_PATH = ROOT / "eval" / "tierlist_methods.md"
 MIN_SHARE = 0.005          # un archétype doit représenter ≥ 0,5 % des compos
 TIERS = [("S", 4.0), ("A", 4.3), ("B", 4.6), ("C", 4.9)]  # placement moyen max ; au-delà : D
@@ -323,15 +325,42 @@ def write_report(results: dict, k_scores: dict, extra: dict) -> None:
     REPORT_PATH.write_text("\n".join(lines))
 
 
+def _patch_key(p: str) -> tuple[int, ...]:
+    return tuple(int(x) for x in p.split("."))
+
+
+def select_patch(df: pd.DataFrame, wanted: str) -> str | None:
+    """Patch à analyser : celui demandé, ou le plus récent qui a au moins MIN_BOARDS_PER_PATCH compos."""
+    if wanted == "all" or "patch" not in df or df["patch"].isna().all():
+        return None
+    counts = df["patch"].value_counts()
+    if wanted != "latest":
+        if wanted not in counts:
+            raise SystemExit(f"aucune compo pour le patch {wanted} (patchs : {dict(counts)})")
+        return wanted
+    ok = [p for p, n in counts.items() if n >= MIN_BOARDS_PER_PATCH]
+    if not ok:
+        raise SystemExit(f"aucun patch n'a {MIN_BOARDS_PER_PATCH} compos : {dict(counts)}")
+    return max(ok, key=_patch_key)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--ks", default="20,30,40,50,60,80")
+    ap.add_argument("--patch", default="latest",
+                    help="patch à analyser ; 'latest' = le plus récent avec assez de compos ; 'all' = tout le set")
+    ap.add_argument("--no-current", action="store_true",
+                    help="archiver seulement (data/tierlists/<patch>.json), sans remplacer la tier list de l'agent")
     args = ap.parse_args()
     ks = [int(x) for x in args.ks.split(",")]
 
     df = load_features()
     set_n = int(df["set_number"].max())
     df = df[df["set_number"] == set_n].reset_index(drop=True)
+    patch = select_patch(df, args.patch)
+    if patch:
+        df = df[df["patch"] == patch].reset_index(drop=True)
+    print(f"Set {set_n}, patch {patch or 'tous'} : {len(df)} compos")
     unique = {t for t, v in load_traits().items() if v.get("unique")}
 
     X = board_matrix(df)
@@ -374,10 +403,16 @@ def main() -> None:
     write_report(results, k_scores["kmeans_top4"], extra)
 
     chosen = results["kmeans_top4_merged"]
-    TIERLIST_PATH.write_text(json.dumps(
-        {"method": "kmeans_top4_merged", "k": chosen["k"], "set": set_n, "n_boards": len(df),
+    payload = json.dumps(
+        {"method": "kmeans_top4_merged", "k": chosen["k"], "set": set_n, "patch": patch, "n_boards": len(df),
          "period": extra["period"], "metrics": chosen["metrics"], "archetypes": chosen["archetypes"]},
-        indent=1, ensure_ascii=False) + "\n")
+        indent=1, ensure_ascii=False) + "\n"
+    if patch:
+        ARCHIVE_DIR.mkdir(parents=True, exist_ok=True)
+        (ARCHIVE_DIR / f"{patch}.json").write_text(payload)
+        (REPORT_PATH.parent / f"tierlist_methods_{patch}.md").write_text(REPORT_PATH.read_text())
+    if not args.no_current:
+        TIERLIST_PATH.write_text(payload)
     for name in METHODS:
         print(f"{name:<12}", results[name]["metrics"], "k =", results[name].get("k"))
     print("k_scores top4:", k_scores["kmeans_top4"])

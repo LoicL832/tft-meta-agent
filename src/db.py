@@ -201,6 +201,29 @@ def assign_patches(conn: sqlite3.Connection, patches_file: Path | str = ROOT / "
     return n
 
 
+PATCHES_FILE = ROOT / "data" / "patches.json"
+
+
+def patch_starts(patches_file: Path | str = PATCHES_FILE) -> list[tuple[int, str]]:
+    """[(début en ms UTC, patch), ...] triés, d'après data/patches.json (vide s'il manque)."""
+    from datetime import datetime, timezone
+
+    patches_file = Path(patches_file)
+    if not patches_file.exists():
+        return []
+    return sorted((int(datetime.fromisoformat(d).replace(tzinfo=timezone.utc).timestamp() * 1000), p)
+                  for p, d in json.loads(patches_file.read_text()).items())
+
+
+def patch_of(ts_ms: int | None, starts: list[tuple[int, str]]) -> str | None:
+    """Patch en ligne à un instant (ms UTC)."""
+    cur = None
+    for start, patch in starts:
+        if ts_ms is not None and ts_ms >= start:
+            cur = patch
+    return cur
+
+
 def load_raw(conn: sqlite3.Connection, match_id: str) -> dict | None:
     row = conn.execute("SELECT raw_json FROM matches WHERE match_id=?", (match_id,)).fetchone()
     return json.loads(zlib.decompress(row[0])) if row else None

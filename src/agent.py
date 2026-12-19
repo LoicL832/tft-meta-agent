@@ -60,7 +60,9 @@ placement moyen, son top 4 et sa victoire sur une ligne, puis seulement les chan
 unités et traits (pas les sujets inchangés). Ne recopie pas les champs techniques des outils (distance, \
 intervalle de confiance, part du noyau) : l'interface les affiche à part.
 7. C'est une conversation : appuie-toi sur les échanges précédents. Pour une question de suivi, ne rappelle \
-un outil que si l'information n'a pas déjà été obtenue."""
+un outil que si l'information n'a pas déjà été obtenue.
+8. Pour savoir si une compo a monté ou baissé d'un patch à l'autre dans les parties (pas seulement dans \
+les patch notes), ou ce qui a changé dans la méta, appelle evolution_meta."""
 
 
 def patch_rule(ctx: dict) -> str:

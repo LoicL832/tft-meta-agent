@@ -162,3 +162,34 @@ def test_tier_list_by_name_unit_and_tier():
 def test_tier_list_rejects_ranks_as_tiers():
     out = tools.tier_list(tier="Platine")
     assert "erreur" in out and "Master" in out["niveau_des_joueurs"]
+
+
+def _arch(name, carry, core, n, place, top4, tier="B"):
+    return {"name": name, "carry": carry, "core_units": core, "n": n, "avg_placement": place,
+            "top4_rate": top4, "tier": tier}
+
+
+def test_evolution_meta_matches_comps_across_patches(tmp_path, monkeypatch):
+    old = [_arch("Annie — A", "DA_Annie19", ["DA_Annie19", "DA_Zac19", "DA_Ashe19"], 300, 3.5, 0.72, "S"),
+           _arch("Jinx — B", "DA_Jinx19", ["DA_Jinx19", "DA_Braum19"], 200, 4.5, 0.49)]
+    new = [_arch("Annie — A", "DA_Annie19", ["DA_Annie19", "DA_Zac19", "DA_Lulu19"], 250, 4.3, 0.55, "B"),
+           _arch("Vi — C", "DA_Vi19", ["DA_Vi19", "DA_Jax19"], 100, 3.0, 0.75, "S")]
+    for patch, archs in (("19.1", old), ("19.2", new)):
+        (tmp_path / f"{patch}.json").write_text(json.dumps(
+            {"n_boards": 1000, "period": "x", "archetypes": archs}))
+    monkeypatch.setattr(tools, "ARCHIVE_DIR", tmp_path)
+    out = tools.evolution_meta()
+    rows = {r["compo"]: r for r in out["compos"]}
+    assert out["patchs"] == ["19.1", "19.2"]
+    assert rows["Annie — A"]["statut"] == "baisse" and rows["Annie — A"]["evolution_placement"] == 0.8
+    assert rows["Annie — A"]["evolution_top4_points"] == -17
+    assert rows["Vi — C"]["statut"] == "nouvelle" and rows["Jinx — B"]["statut"] == "disparue"
+    assert [r["compo"] for r in tools.evolution_meta(unite="Annie")["compos"]] == ["Annie — A"]
+
+
+def test_select_patch_takes_latest_with_enough_boards():
+    import pandas as pd
+    from src.tierlist import MIN_BOARDS_PER_PATCH, select_patch
+    df = pd.DataFrame({"patch": ["19.1"] * MIN_BOARDS_PER_PATCH + ["19.2"] * 10})
+    assert select_patch(df, "latest") == "19.1"     # 19.2 trop jeune
+    assert select_patch(df, "19.2") == "19.2" and select_patch(df, "all") is None

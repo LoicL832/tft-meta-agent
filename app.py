@@ -23,6 +23,7 @@ TOOL_LABELS = {
     "chercher_patch_notes": "Lecture des patch notes",
     "infos_unite": "Fiche d'une unité",
     "tier_list": "Lecture de la tier list",
+    "evolution_meta": "Comparaison de la méta entre deux patchs",
 }
 EXAMPLES = [
     "Je joue souvent Annie*3, Zac, Taric, Leona. Quelle compo me conseilles-tu ?",
