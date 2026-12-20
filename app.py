@@ -100,7 +100,7 @@ def show_details(res: agent.AgentResult) -> None:
                          "Top 4": c["top4"], "IC 95 % du top 4": f"{c['top4_ic95'][0]} – {c['top4_ic95'][1]}",
                          "Victoire": c["victoire"], "Compos": c["nb_compos"]} for c in out.get("compos", [])]
                 if rows:
-                    st.dataframe(rows, hide_index=True, use_container_width=True)
+                    st.dataframe(rows, hide_index=True, width="stretch")
                     st.caption(f"{out.get('source', '')}. L'intervalle de confiance dit à quel point le top 4 "
                                "est fiable : plus il est large, moins la compo a été jouée.")
             elif call["name"] == "chercher_patch_notes":
@@ -155,7 +155,7 @@ if "turns" not in st.session_state:
 info = tierlist_info()
 with st.sidebar:
     st.header("♟️ TFT Meta Agent")
-    if st.button("Nouvelle conversation", use_container_width=True):
+    if st.button("Nouvelle conversation", width="stretch"):
         st.session_state.turns = []
         st.rerun()
     st.write(f"Tier list maison : **{info['n_archetypes']} compos** tirées de **{info['n_boards']:,} plateaux** "
@@ -175,7 +175,7 @@ if not st.session_state.turns:
              "cherches. Marque les unités 3 étoiles avec `*3` (ex. `Annie*3`). Tu peux aussi poser une question "
              "sur le dernier patch.")
     for ex in EXAMPLES:
-        if st.button(ex, use_container_width=True):
+        if st.button(ex, width="stretch"):
             pending = ex
 
 for turn in st.session_state.turns:
