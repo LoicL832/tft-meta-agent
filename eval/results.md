@@ -78,7 +78,10 @@ Une tier list par patch (`data/tierlists/`), sur les parties Challenger à Maste
 
 Le choix de compo explique environ 6 % de la variance du placement sur des parties non vues : le reste
 dépend du joueur et du lobby. Les parties du jour de sortie d'un patch sont exclues (l'heure de mise à jour
-n'est pas connue). La comparaison avec une tier list publique est à remplir à la main (pas de scraping).
+n'est pas connue). **Comparaison avec Blitz (19.2, consultée à la main) : 7 de nos 10 meilleures compos y sont en tier S ou
+A**, 12 de nos 15 meilleures y existent. Désaccord principal : trois compos reroll très jouées (Jax EDM,
+Evelynn K/DA, Draven) sont en S chez Blitz mais en A ou B chez nous, où le haut du classement est surtout
+fast9 ; détail dans la [grille](tierlist_public_comparison.md).
 
 **Biais corrigé grâce à la comparaison avec une tier list publique.** Une compo prend le nom de son unité
 phare (celle qui porte le plus d'objets). Quand un joueur mettait ses objets sur une unité 7 coûts (Baron
