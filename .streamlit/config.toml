@@ -3,6 +3,7 @@ gatherUsageStats = false
 
 [server]
 headless = true
+address = "localhost"
 
 [client]
 toolbarMode = "minimal"
