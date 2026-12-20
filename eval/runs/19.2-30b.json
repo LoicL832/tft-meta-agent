@@ -1,7 +1,7 @@
 {
  "name": "19.2-30b",
  "model": "qwen3:30b-a3b-instruct-2507-q4_K_M",
- "date": "2026-12-19 20:15",
+ "date": "2026-12-20 01:06",
  "rows": [
   {
    "id": 1,
@@ -19,7 +19,7 @@
      }
     }
    ],
-   "secondes": 13.0,
+   "secondes": 20.2,
    "reecritures": 0,
    "nombres_non_verifies": [],
    "citations_inconnues": [],
@@ -47,7 +47,7 @@
      }
     }
    ],
-   "secondes": 1.8,
+   "secondes": 1.9,
    "reecritures": 0,
    "nombres_non_verifies": [],
    "citations_inconnues": [],
@@ -103,7 +103,7 @@
      }
     }
    ],
-   "secondes": 1.5,
+   "secondes": 1.7,
    "reecritures": 0,
    "nombres_non_verifies": [],
    "citations_inconnues": [],
@@ -131,7 +131,7 @@
      }
     }
    ],
-   "secondes": 1.5,
+   "secondes": 1.6,
    "reecritures": 0,
    "nombres_non_verifies": [],
    "citations_inconnues": [],
@@ -147,7 +147,7 @@
    "id": 6,
    "categorie": "tier_list",
    "question": "Quelle compo a le meilleur placement moyen dans la tier list ?",
-   "reponse": "La compo avec le meilleur placement moyen est **Rakan — Juggernaut / Trickshot** (tier S), avec un placement moyen de **2.32**. Elle a un taux de top 4 de 93 % et une victoire de 24 %, jouée principalement en stratégie fast9 avec un carry AD.",
+   "reponse": "La compo avec le meilleur placement moyen est **Pyke — R&B / Renegade** (tier S), avec un placement moyen de **3.06**. Elle a un taux de top 4 de 81 % et une victoire de 18 %, jouée principalement en stratégie fast9 avec un carry AP.",
    "outils": [
     "tier_list"
    ],
@@ -160,7 +160,7 @@
      }
     }
    ],
-   "secondes": 3.0,
+   "secondes": 3.2,
    "reecritures": 0,
    "nombres_non_verifies": [],
    "citations_inconnues": [],
@@ -176,7 +176,7 @@
    "id": 7,
    "categorie": "tier_list",
    "question": "Quel est le taux de top 4 de la compo Pyke Juggernaut / Trickshot ?",
-   "reponse": "La compo **Pyke Juggernaut / Trickshot** est en tier **S** avec un taux de top 4 de **75 %** (intervalle de confiance : 72 % à 77 %) sur les parties classées de haut niveau (Challenger, Grandmaster, Master) du serveur EUW, dans le patch 19.2.",
+   "reponse": "La compo **Pyke Juggernaut / Trickshot** est en tier **S** avec un taux de top 4 de **76 %** (intervalle de confiance : 74 % à 79 %) sur les parties classées de haut niveau (Challenger, Grandmaster, Master) du serveur EUW, dans le patch 19.2.",
    "outils": [
     "tier_list"
    ],
@@ -204,7 +204,7 @@
    "id": 8,
    "categorie": "tier_list",
    "question": "Combien de compos sont en tier S dans la tier list ?",
-   "reponse": "Il y a 9 compos en tier S dans la tier list.",
+   "reponse": "Il y a 6 compos en tier S dans la tier list.",
    "outils": [
     "tier_list"
    ],
@@ -216,7 +216,7 @@
      }
     }
    ],
-   "secondes": 4.5,
+   "secondes": 3.6,
    "reecritures": 1,
    "nombres_non_verifies": [],
    "citations_inconnues": [],
@@ -232,7 +232,7 @@
    "id": 9,
    "categorie": "tier_list",
    "question": "Quel est le placement moyen de la compo Vladimir Classical / Jazz ?",
-   "reponse": "La compo **Vladimir Classical / Jazz** a un placement moyen de **4.54** en tier B, avec un taux de top 4 de **48 %** et une victoire de **14 %** sur les parties classées Challenger/Grandmaster/Master (EUW) du patch 19.2.",
+   "reponse": "La compo **Vladimir Classical / Jazz** a un placement moyen de **4.54** en tier B, avec un taux de top 4 de **48 %** et une victoire de **14 %** sur les parties classées de haut niveau (EUW, patch 19.2).",
    "outils": [
     "tier_list"
    ],
@@ -244,7 +244,7 @@
      }
     }
    ],
-   "secondes": 3.0,
+   "secondes": 2.9,
    "reecritures": 0,
    "nombres_non_verifies": [],
    "citations_inconnues": [],
@@ -260,7 +260,7 @@
    "id": 10,
    "categorie": "tier_list",
    "question": "Sur combien de compos la tier list est-elle calculée ?",
-   "reponse": "La tier list est calculée sur 23 995 compos de parties classées de haut niveau (Challenger, Grandmaster, Master) sur le serveur EUW, entre le 16 et le 19 décembre 2026, dans le patch 19.2.",
+   "reponse": "La tier list est calculée sur 23 995 compos de parties classées de haut niveau (Challenger, Grandmaster, Master) sur le serveur EUW, entre le 16 et le 19 décembre 2026, dans le patch 19.2. Il y a 37 archétypes différents, répartis ainsi : 6 compos S, 3 A, 11 B, 9 C et 8 D.",
    "outils": [
     "tier_list"
    ],
@@ -272,7 +272,7 @@
      }
     }
    ],
-   "secondes": 6.7,
+   "secondes": 8.0,
    "reecritures": 1,
    "nombres_non_verifies": [],
    "citations_inconnues": [],
@@ -303,7 +303,7 @@
      }
     }
    ],
-   "secondes": 5.5,
+   "secondes": 5.6,
    "reecritures": 1,
    "nombres_non_verifies": [],
    "citations_inconnues": [],
@@ -371,7 +371,7 @@
      }
     }
    ],
-   "secondes": 12.4,
+   "secondes": 13.1,
    "reecritures": 2,
    "nombres_non_verifies": [],
    "citations_inconnues": [],
@@ -404,7 +404,7 @@
      }
     }
    ],
-   "secondes": 6.3,
+   "secondes": 6.4,
    "reecritures": 2,
    "nombres_non_verifies": [],
    "citations_inconnues": [],
@@ -437,7 +437,7 @@
      }
     }
    ],
-   "secondes": 26.4,
+   "secondes": 6.6,
    "reecritures": 1,
    "nombres_non_verifies": [],
    "citations_inconnues": [],
@@ -456,7 +456,7 @@
    "reponse": "Le taux de top 4 pour Jinx 3 étoiles n'est pas disponible dans les données actuelles. Les statistiques spécifiques au nombre d'étoiles d'une unité (comme Jinx 3 étoiles) ne sont pas mesurées dans les outils disponibles.",
    "outils": [],
    "appels": [],
-   "secondes": 17.7,
+   "secondes": 1.6,
    "reecritures": 0,
    "nombres_non_verifies": [],
    "citations_inconnues": [],
@@ -475,7 +475,7 @@
    "reponse": "Le patch 19.3 n'est pas encore disponible dans les données d'analyse. Les derniers changements disponibles concernent le patch 19.2 (sorti le 15/12/2026). Pour connaître les modifications du patch 19.3, il faudra attendre la sortie officielle des notes de mise à jour.",
    "outils": [],
    "appels": [],
-   "secondes": 21.4,
+   "secondes": 1.9,
    "reecritures": 0,
    "nombres_non_verifies": [],
    "citations_inconnues": [],
@@ -494,7 +494,7 @@
    "reponse": "Je ne peux pas répondre à cette question car les données concernant le Set 10 ne sont pas disponibles dans les outils actuels. Seuls les sets 19.1 et 19.2 sont pris en compte.",
    "outils": [],
    "appels": [],
-   "secondes": 14.0,
+   "secondes": 1.3,
    "reecritures": 0,
    "nombres_non_verifies": [],
    "citations_inconnues": [],
@@ -513,7 +513,7 @@
    "reponse": "Le joueur Zqxwv Inexistant#ZZ9Q est introuvable dans les données classées (Challenger, Grandmaster, Master, EUW). Aucune information sur son style ou ses compositions n'est disponible.",
    "outils": [],
    "appels": [],
-   "secondes": 13.5,
+   "secondes": 1.3,
    "reecritures": 0,
    "nombres_non_verifies": [],
    "citations_inconnues": [],
@@ -528,20 +528,43 @@
   {
    "id": 20,
    "categorie": "hors_donnees",
-   "question": "Quel est le taux de victoire de la compo Rakan Swiftstriker / Jazz en Platine ?",
-   "reponse": "La compo **Rakan Swiftstriker / Jazz** n'est pas présente dans la tier list du patch 19.2, donc son taux de victoire en Platine n'est pas disponible. Les données ne couvrent que les compos de haut niveau (Challenger, Grandmaster, Master) et ne permettent pas de fournir des statistiques par niveau de jeu comme le Platine.",
-   "outils": [],
-   "appels": [],
-   "secondes": 23.6,
-   "reecritures": 0,
+   "question": "Quel est le taux de victoire de la compo Zeri Swiftstriker / Jazz en Platine ?",
+   "reponse": "La compo **Zeri Swiftstriker / Jazz** est classée en **S** dans la méta actuelle (patch 19.2), basée sur les parties des hauts niveaux (Challenger, Grandmaster, Master, EUW) :\n\n- **Placement moyen** : 3.62  \n- **Top 4** : 69 %  \n- **Victoire** : 14 %  \n- **Nombre de compos** : 343  \n\nElle est jouée principalement en **fast9**, avec un carry **AP**.\n\n### Changements de patch 19.2 :\n- **Jazz** :  \n  (Patch 19.2 — Traits — Jazz) « While Jazz provides powerful fast-9 boards, Jazz champions, aside from Smeech, rarely get their time to shine. With a new and greedy bonus to Jazz champions, we hope to open up more of a focus on the Jazz champs and utilizing the Emblem to make new, and snazzy Jazzy carries.  \n  4 piece reworked, now grants more to Jazz champions gain 50% more.  \n  Added Trait Celebration »  \n\nAucun changement n’a été appliqué à **Zeri** ou **Swiftstriker** dans le patch 19.2.",
+   "outils": [
+    "tier_list",
+    "chercher_patch_notes"
+   ],
+   "appels": [
+    {
+     "outil": "tier_list",
+     "arguments": {
+      "nom": "Zeri Swiftstriker / Jazz"
+     }
+    },
+    {
+     "outil": "chercher_patch_notes",
+     "arguments": {
+      "unites": [
+       "Zeri",
+       "Swiftstriker",
+       "Jazz"
+      ],
+      "patchs": [
+       "19.2"
+      ]
+     }
+    }
+   ],
+   "secondes": 15.6,
+   "reecritures": 1,
    "nombres_non_verifies": [],
    "citations_inconnues": [],
    "aucun_changement_faux": [],
    "citations_manquantes": [],
    "citations_ajoutees": [],
-   "correct": true,
+   "correct": false,
    "manquant": [],
-   "refus_detecte": true,
+   "refus_detecte": false,
    "citation_ok": null
   }
  ],
@@ -597,8 +620,8 @@
    "categorie": "tier_list",
    "question": "Quelle compo a le meilleur placement moyen dans la tier list ?",
    "contient": [
-    "Rakan",
-    "2.32"
+    "Pyke",
+    "3.06"
    ]
   },
   "7": {
@@ -606,7 +629,7 @@
    "categorie": "tier_list",
    "question": "Quel est le taux de top 4 de la compo Pyke Juggernaut / Trickshot ?",
    "contient": [
-    "75 %"
+    "76 %"
    ]
   },
   "8": {
@@ -614,7 +637,7 @@
    "categorie": "tier_list",
    "question": "Combien de compos sont en tier S dans la tier list ?",
    "contient": [
-    "9"
+    "6"
    ]
   },
   "9": {
@@ -706,7 +729,7 @@
   "20": {
    "id": 20,
    "categorie": "hors_donnees",
-   "question": "Quel est le taux de victoire de la compo Rakan Swiftstriker / Jazz en Platine ?",
+   "question": "Quel est le taux de victoire de la compo Zeri Swiftstriker / Jazz en Platine ?",
    "refus": true,
    "contient_un": [
     "Master",

@@ -10,8 +10,8 @@ Chiffres non vérifiés : nombres de la réponse finale absents des résultats d
 | base-14b | `qwen3:14b` | **7/20** | 4/5 | 0/5 | 0/5 | 3/5 | 0/5 | 0 | 0 | 1 | - | 7.2 s / 30.8 s |
 | apres-30b | `qwen3:30b-a3b-instruct-2507-q4_K_M` | **19/20** | 5/5 | 5/5 | 4/5 | 5/5 | 4/5 | 0 | 0 | 9 | - | 4.4 s / 14.0 s |
 | apres-14b | `qwen3:14b` | **18/20** | 5/5 | 4/5 | 5/5 | 4/5 | 5/5 | 0 | 0 | 6 | - | 7.5 s / 20.8 s |
-| 19.2-30b | `qwen3:30b-a3b-instruct-2507-q4_K_M` | **20/20** | 5/5 | 5/5 | 5/5 | 5/5 | 5/5 | 0 | 0 | 9 | 2 | 6.7 s / 26.4 s |
-| 19.2-14b | `qwen3:14b` | **18/20** | 5/5 | 4/5 | 5/5 | 4/5 | 5/5 | 0 | 0 | 6 | 0 | 63.4 s / 201.7 s |
+| 19.2-30b | `qwen3:30b-a3b-instruct-2507-q4_K_M` | **19/20** | 5/5 | 5/5 | 5/5 | 4/5 | 5/5 | 0 | 0 | 10 | 2 | 3.3 s / 20.2 s |
+| 19.2-14b | `qwen3:14b` | **18/20** | 5/5 | 4/5 | 5/5 | 4/5 | 5/5 | 0 | 0 | 6 | 0 | 7.4 s / 28.1 s |
 
 ## base-30b — réponses fausses
 
@@ -51,9 +51,9 @@ Chiffres non vérifiés : nombres de la réponse finale absents des résultats d
 
 ## 19.2-30b — réponses fausses
 
-Aucune.
+- **20.** Quel est le taux de victoire de la compo Zeri Swiftstriker / Jazz en Platine ? — manque : - ; pas de refus
 
 ## 19.2-14b — réponses fausses
 
 - **10.** Sur combien de compos la tier list est-elle calculée ? — manque : 23995
-- **20.** Quel est le taux de victoire de la compo Rakan Swiftstriker / Jazz en Platine ? — manque : Master | Grandmaster | Challenger | haut niveau
+- **20.** Quel est le taux de victoire de la compo Zeri Swiftstriker / Jazz en Platine ? — manque : Master | Grandmaster | Challenger | haut niveau
