@@ -25,3 +25,11 @@ def test_carry_is_the_offensive_item_holder_and_anchor_names_the_comp():
     bare = [Unit("DA_Annie19", 3, [], 2, "tank", "AP"), Unit("DA_Ziggs19", 1, [], 1, "carry", "AP")]
     assert pick_carry(bare).character_id == "DA_Annie19"  # sans objets : la plus étoilée
     assert compute_style([tank, jhin], 8, []).anchor == "DA_Thresh19"
+
+
+def test_anchor_skips_seven_cost_units():
+    from src.features import Unit, pick_anchor
+    rakan = Unit("DA_Rakan19", 1, ["TFT_Item_A", "TFT_Item_B", "TFT_Item_C"], 7, "carry", "AP")
+    pyke = Unit("DA_Pyke19", 2, ["TFT_Item_D"], 5, "bruiser", "AD")
+    assert pick_anchor([rakan, pyke]) is pyke
+    assert pick_anchor([rakan]) is rakan  # seule unité : on la garde

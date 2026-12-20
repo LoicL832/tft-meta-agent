@@ -72,27 +72,35 @@ Une tier list par patch (`data/tierlists/`), sur les parties Challenger à Maste
 
 | patch | parties | compos (plateaux) | archétypes | dont tier S | R² du placement hors échantillon |
 |---|---|---|---|---|---|
-| 19.1 | 3 000 (06 au 14/12) | 23 991 | 43 | 6 | 0,072 |
-| 19.2 | 3 000 (16 au 19/12) | 23 995 | 42 | 9 | 0,058 |
+| 19.1 | 3 218 (06 au 14/12) | 25 735 | 37 | 4 | 0,065 |
+| 19.2 | 3 000 (16 au 19/12) | 23 995 | 37 | 6 | 0,058 |
 
-Le choix de compo explique 6 à 7 % de la variance du placement sur des parties non vues : le reste dépend
-du joueur et du lobby. Les parties du jour de sortie d'un patch sont exclues (l'heure de mise à jour n'est
-pas connue). La comparaison avec une tier list publique est à remplir à la main (pas de scraping).
+Le choix de compo explique environ 6 % de la variance du placement sur des parties non vues : le reste
+dépend du joueur et du lobby. Les parties du jour de sortie d'un patch sont exclues (l'heure de mise à jour
+n'est pas connue). La comparaison avec une tier list publique est à remplir à la main (pas de scraping).
 
-**Effet du patch 19.2 mesuré sur les parties** (`evolution_meta`) : les compos visées par les nerfs
-baissent vraiment, celle du buff de Smeech monte.
+**Biais corrigé grâce à la comparaison avec une tier list publique.** Une compo prend le nom de son unité
+phare (celle qui porte le plus d'objets). Quand un joueur mettait ses objets sur une unité 7 coûts (Baron
+Nashor, Rakan, Smeech, Sona), elle donnait son nom à la compo : 4 des 9 compos en tier S de la 19.2 étaient
+nommées ainsi, dont « Rakan — Juggernaut / Trickshot » à 93 % de top 4. Aucune n'existe chez Blitz : une
+7 coûts est un bonus de fin de partie, pas une compo qu'on choisit, et ne l'obtenir que si l'on a survécu
+longtemps gonflait ses chiffres (biais du survivant). Les 7 coûts ne peuvent plus être unité phare ; leurs
+plateaux rejoignent la compo de leur vrai carry.
+
+**Effet du patch 19.2 mesuré sur les parties** (`evolution_meta`, après correction) :
 
 | compo | 19.1 | 19.2 | placement moyen |
 |---|---|---|---|
-| Annie — Juggernaut / Beach Pop (nerfs Ziggs, Ashe, Zac) | S, 72 % de top 4 | B, 50 % | 3,53 → 4,56 |
-| Seraphine — Hyperpop / Choreographer (nerf Seraphine) | B, 49 % | D, 39 % | 4,56 → 4,93 |
-| Smeech — Jazz / Choreographer (dégâts de Smeech rétablis) | B, 46 % | S, 81 % | 4,59 → 2,95 |
-| Pyke — Juggernaut / Trickshot | S, 63 % | S, 75 % | 3,93 → 3,41 |
-| Vladimir — Classical / Jazz | S, 81 % | B, 48 % | 2,90 → 4,54 |
+| Vladimir — Classical / Jazz | S, 71 % de top 4 | B, 48 % | 3,44 → 4,54 |
+| Seraphine — Hyperpop / Choreographer (nerf Seraphine) | B, 49 % | D, 39 % | 4,55 → 4,93 |
+| Zeri — EDM / Swiftstriker (nerf du laser EDM de Jax) | B, 50 % | D, 41 % | 4,43 → 4,91 |
+| Pyke — Juggernaut / Trickshot | S, 64 % | S, 76 % | 3,91 → 3,31 |
+| Twisted Fate — Trickshot / Juggernaut | B, 51 % | S, 66 % | 4,49 → 3,65 |
+| Annie — Juggernaut / Beach Pop (nerfs Ziggs, Ashe, Zac) | B, 54 % | B, 50 % | stable |
 
-Sur les 56 archétypes des deux patchs, 29 ont un équivalent d'un patch à l'autre (7 montent, 9 baissent,
-13 stables) ; 14 disparaissent et 13 apparaissent, souvent de petits archétypes de quelques centaines de
-plateaux dont le découpage varie d'un clustering à l'autre.
+Avant la correction, Annie semblait passer de S (72 % de top 4) à B : cette chute venait surtout du biais
+des 7 coûts, pas des nerfs. Sur les 46 archétypes des deux patchs, 28 ont un équivalent d'un patch à
+l'autre (6 montent, 7 baissent, 15 stables) ; 9 disparaissent et 9 apparaissent.
 
 ## Limites
 
@@ -101,5 +109,6 @@ plateaux dont le découpage varie d'un clustering à l'autre.
   carry aux dégâts mixtes) : ces plateaux comptent comme des erreurs de type de carry.
 - Les plateaux de contrôle ont été tirés en répartissant les styles selon le calcul de la v2.
 - Données du seul haut niveau (biais du survivant), sur 3 à 4 jours de jeu par patch.
-- Les évaluations du style (points 2 et 3) ont été calculées avec la tier list 19.1.
+- Les évaluations du style (points 2 et 3) ont été calculées avec la tier list 19.1 d'avant la
+  correction des unités 7 coûts.
 - 20 questions pour l'agent : un bon ordre de grandeur, pas une mesure fine.
