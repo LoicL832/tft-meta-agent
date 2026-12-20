@@ -112,11 +112,16 @@ def pick_carry(units: list[Unit]) -> Unit | None:
     return max(candidates, key=lambda u: (u.tier, u.cost))
 
 
+BONUS_UNIT_COST = 7  # unités 7 coûts (Baron Nashor, Rakan, Smeech, Sona) : jamais unité phare
+
+
 def pick_anchor(units: list[Unit]) -> Unit | None:
     """Unité phare : celle qui porte le plus d'objets, puis la plus étoilée, puis la plus chère.
     Elle donne son nom à la compo (Annie reroll reste « Annie » même si Annie porte des objets
-    de tank), alors que le carry offensif dit si la compo fait des dégâts AD ou AP."""
-    candidates = [u for u in units if u.cost > 0]
+    de tank), alors que le carry offensif dit si la compo fait des dégâts AD ou AP.
+    Les unités 7 coûts sont exclues : c'est un bonus de fin de partie qu'on ajoute à sa compo, pas ce
+    qui la définit, et ne les avoir que si l'on a survécu longtemps gonflerait les chiffres de la compo."""
+    candidates = [u for u in units if 0 < u.cost < BONUS_UNIT_COST] or [u for u in units if u.cost > 0]
     return max(candidates, key=lambda u: (len(u.items), u.tier, u.cost)) if candidates else None
 
 

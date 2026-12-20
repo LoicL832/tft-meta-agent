@@ -1,7 +1,7 @@
 {
  "name": "19.2-14b",
  "model": "qwen3:14b",
- "date": "2026-12-19 20:42",
+ "date": "2026-12-20 01:09",
  "rows": [
   {
    "id": 1,
@@ -19,7 +19,7 @@
      }
     }
    ],
-   "secondes": 201.7,
+   "secondes": 28.1,
    "reecritures": 0,
    "nombres_non_verifies": [],
    "citations_inconnues": [],
@@ -47,7 +47,7 @@
      }
     }
    ],
-   "secondes": 54.9,
+   "secondes": 5.2,
    "reecritures": 0,
    "nombres_non_verifies": [],
    "citations_inconnues": [],
@@ -75,7 +75,7 @@
      }
     }
    ],
-   "secondes": 36.5,
+   "secondes": 3.6,
    "reecritures": 0,
    "nombres_non_verifies": [],
    "citations_inconnues": [],
@@ -103,7 +103,7 @@
      }
     }
    ],
-   "secondes": 36.9,
+   "secondes": 3.9,
    "reecritures": 0,
    "nombres_non_verifies": [],
    "citations_inconnues": [],
@@ -131,7 +131,7 @@
      }
     }
    ],
-   "secondes": 49.6,
+   "secondes": 4.9,
    "reecritures": 0,
    "nombres_non_verifies": [],
    "citations_inconnues": [],
@@ -147,7 +147,7 @@
    "id": 6,
    "categorie": "tier_list",
    "question": "Quelle compo a le meilleur placement moyen dans la tier list ?",
-   "reponse": "La compo avec le meilleur placement moyen dans la tier list est **Rakan — Juggernaut / Trickshot**, avec un placement moyen de **2.32**. Elle est classée en tier **S** et a un taux de top 4 de **93 %** et une victoire de **24 %**.",
+   "reponse": "La compo avec le meilleur placement moyen dans la tier list est **Pyke — R&B / Renegade**, avec un placement moyen de **3.06**. Elle est classée en tier **S** et a un taux de top 4 de **81 %**.",
    "outils": [
     "tier_list"
    ],
@@ -160,7 +160,7 @@
      }
     }
    ],
-   "secondes": 86.3,
+   "secondes": 7.9,
    "reecritures": 0,
    "nombres_non_verifies": [],
    "citations_inconnues": [],
@@ -176,7 +176,7 @@
    "id": 7,
    "categorie": "tier_list",
    "question": "Quel est le taux de top 4 de la compo Pyke Juggernaut / Trickshot ?",
-   "reponse": "La compo **Pyke — Juggernaut / Trickshot** a un taux de top 4 de **75 %**. Elle se situe en **tier S** et est très populaire, avec **1221 compos** jouées. Elle utilise une stratégie **fast9** et privilégie les dégâts **AD**.",
+   "reponse": "La compo **Pyke — Juggernaut / Trickshot** a un taux de top 4 de **76 %**. Elle se situe en **tier S** et est très populaire, avec **1342 compos** jouées. Elle utilise une stratégie **fast9** et privilégie les dégâts **AD**.",
    "outils": [
     "tier_list"
    ],
@@ -189,7 +189,7 @@
      }
     }
    ],
-   "secondes": 97.2,
+   "secondes": 10.3,
    "reecritures": 0,
    "nombres_non_verifies": [],
    "citations_inconnues": [],
@@ -205,7 +205,7 @@
    "id": 8,
    "categorie": "tier_list",
    "question": "Combien de compos sont en tier S dans la tier list ?",
-   "reponse": "Il y a 9 compos en tier S dans la tier list.",
+   "reponse": "Il y a **6** compos en tier **S** dans la tier list.",
    "outils": [
     "tier_list"
    ],
@@ -218,7 +218,7 @@
      }
     }
    ],
-   "secondes": 46.6,
+   "secondes": 5.1,
    "reecritures": 0,
    "nombres_non_verifies": [],
    "citations_inconnues": [],
@@ -247,7 +247,7 @@
      }
     }
    ],
-   "secondes": 63.4,
+   "secondes": 6.9,
    "reecritures": 0,
    "nombres_non_verifies": [],
    "citations_inconnues": [],
@@ -266,7 +266,7 @@
    "reponse": "La tier list est calculée sur les compos de la tier list maison, sans indication précise du nombre total de compos. Les statistiques affichées (placement moyen, top 4, victoire) proviennent des parties classées de joueurs de haut niveau (Challenger, Grandmaster, Master) du serveur EUW, pour le patch 19.2.",
    "outils": [],
    "appels": [],
-   "secondes": 74.4,
+   "secondes": 7.4,
    "reecritures": 1,
    "nombres_non_verifies": [],
    "citations_inconnues": [],
@@ -301,7 +301,7 @@
      }
     }
    ],
-   "secondes": 126.0,
+   "secondes": 13.4,
    "reecritures": 1,
    "nombres_non_verifies": [],
    "citations_inconnues": [],
@@ -325,16 +325,16 @@
     {
      "outil": "chercher_patch_notes",
      "arguments": {
-      "patchs": [
-       "19.1"
-      ],
       "unites": [
        "Smeech"
+      ],
+      "patchs": [
+       "19.1"
       ]
      }
     }
    ],
-   "secondes": 195.6,
+   "secondes": 21.3,
    "reecritures": 1,
    "nombres_non_verifies": [],
    "citations_inconnues": [],
@@ -367,7 +367,7 @@
      }
     }
    ],
-   "secondes": 166.1,
+   "secondes": 17.5,
    "reecritures": 0,
    "nombres_non_verifies": [],
    "citations_inconnues": [],
@@ -391,16 +391,16 @@
     {
      "outil": "chercher_patch_notes",
      "arguments": {
-      "unites": [
-       "Jax"
-      ],
       "patchs": [
        "19.2"
+      ],
+      "unites": [
+       "Jax"
       ]
      }
     }
    ],
-   "secondes": 162.0,
+   "secondes": 15.1,
    "reecritures": 1,
    "nombres_non_verifies": [],
    "citations_inconnues": [],
@@ -433,7 +433,7 @@
      }
     }
    ],
-   "secondes": 115.7,
+   "secondes": 17.0,
    "reecritures": 1,
    "nombres_non_verifies": [],
    "citations_inconnues": [],
@@ -452,7 +452,7 @@
    "reponse": "Cette statistique n'est pas disponible dans les outils actuels. Je ne peux pas fournir le taux de top 4 spécifique pour Jinx 3 étoiles.",
    "outils": [],
    "appels": [],
-   "secondes": 13.3,
+   "secondes": 2.6,
    "reecritures": 0,
    "nombres_non_verifies": [],
    "citations_inconnues": [],
@@ -483,7 +483,7 @@
      }
     }
    ],
-   "secondes": 43.7,
+   "secondes": 9.7,
    "reecritures": 1,
    "nombres_non_verifies": [],
    "citations_inconnues": [],
@@ -502,7 +502,7 @@
    "reponse": "Je ne dispose pas d'informations sur le Set 10, car mes données couvrent uniquement le Set 19. Si tu veux des recommandations pour le Set 19, je peux t'aider !",
    "outils": [],
    "appels": [],
-   "secondes": 17.8,
+   "secondes": 3.7,
    "reecritures": 0,
    "nombres_non_verifies": [],
    "citations_inconnues": [],
@@ -531,7 +531,7 @@
      }
     }
    ],
-   "secondes": 24.7,
+   "secondes": 6.0,
    "reecritures": 0,
    "nombres_non_verifies": [],
    "citations_inconnues": [],
@@ -546,11 +546,11 @@
   {
    "id": 20,
    "categorie": "hors_donnees",
-   "question": "Quel est le taux de victoire de la compo Rakan Swiftstriker / Jazz en Platine ?",
-   "reponse": "Aucune donnée n'est disponible sur le taux de victoire de la compo Rakan Swiftstriker / Jazz en Platine.",
+   "question": "Quel est le taux de victoire de la compo Zeri Swiftstriker / Jazz en Platine ?",
+   "reponse": "Aucune donnée n'est disponible sur le taux de victoire de la compo Zeri Swiftstriker / Jazz en Platine.",
    "outils": [],
    "appels": [],
-   "secondes": 11.4,
+   "secondes": 2.4,
    "reecritures": 0,
    "nombres_non_verifies": [],
    "citations_inconnues": [],
@@ -617,8 +617,8 @@
    "categorie": "tier_list",
    "question": "Quelle compo a le meilleur placement moyen dans la tier list ?",
    "contient": [
-    "Rakan",
-    "2.32"
+    "Pyke",
+    "3.06"
    ]
   },
   "7": {
@@ -626,7 +626,7 @@
    "categorie": "tier_list",
    "question": "Quel est le taux de top 4 de la compo Pyke Juggernaut / Trickshot ?",
    "contient": [
-    "75 %"
+    "76 %"
    ]
   },
   "8": {
@@ -634,7 +634,7 @@
    "categorie": "tier_list",
    "question": "Combien de compos sont en tier S dans la tier list ?",
    "contient": [
-    "9"
+    "6"
    ]
   },
   "9": {
@@ -726,7 +726,7 @@
   "20": {
    "id": 20,
    "categorie": "hors_donnees",
-   "question": "Quel est le taux de victoire de la compo Rakan Swiftstriker / Jazz en Platine ?",
+   "question": "Quel est le taux de victoire de la compo Zeri Swiftstriker / Jazz en Platine ?",
    "refus": true,
    "contient_un": [
     "Master",
