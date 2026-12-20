@@ -1,5 +1,5 @@
 {
- "_aide": "apiName -> champs à forcer (cost, role, damage, traits). Voir UNITS_REVIEW.md.",
+ "_aide": "apiName -> champs à forcer (cost, role, damage, traits, name). Voir UNITS_REVIEW.md.",
  "_source": "Coûts et traits relevés une fois sur tftanalytics.com/en/champions (patch 19.2), à la demande de l'auteur. Aucun scraper dans le dépôt.",
  "DA_19_Ahri": {
   "cost": 4,
@@ -108,7 +108,8 @@
   "traits": [
    "DA_DrMundo19_UniqueTrait",
    "DA_Manager19"
-  ]
+  ],
+  "name": "Dr. Mundo"
  },
  "DA_Draven19": {
   "cost": 3,
@@ -230,14 +231,16 @@
   "traits": [
    "DA_Bodyguard19",
    "DA_Heartsteel19"
-  ]
+  ],
+  "name": "K'Sante"
  },
  "DA_Kaisa19": {
   "cost": 3,
   "traits": [
    "DA_KDA19",
    "DA_Trickshot19"
-  ]
+  ],
+  "name": "Kai'Sa"
  },
  "DA_Karthus19": {
   "cost": 2,

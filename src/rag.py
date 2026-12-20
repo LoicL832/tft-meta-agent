@@ -84,7 +84,7 @@ def known_names() -> dict[str, tuple[str, str]]:
         names[_norm(re.sub(r"^DA_|19", "", api))] = ("unite", u["name"])
     # graphies des patch notes : « Akali (K/DA) », « Akali (True Damage) », « Nunu & Willump »
     names.update({"akalikda": ("unite", "Akali KDA"), "akalitruedamage": ("unite", "Akali True Damage"),
-                  "nunuwillump": ("unite", "Nunu"), "drmundo": ("unite", "Dr Mundo")})
+                  "nunuwillump": ("unite", "Nunu"), "drmundo": ("unite", "Dr. Mundo")})
     return names
 
 

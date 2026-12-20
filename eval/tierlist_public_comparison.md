@@ -14,9 +14,9 @@ Source consultée : Blitz.gg (consultée à la main)  — date : 20/12/2026  —
 | 2 | S | Pyke — Juggernaut / Trickshot | Graves, Zac, Yorick, Olaf, Taric | 76% | S |  |
 | 3 | S | Zeri — Swiftstriker / Jazz | Kayle, Zeri, Swain, Yorick, Olaf | 69% | A |  |
 | 4 | S | Twisted Fate — Trickshot / Juggernaut | Twisted Fate, Draven, Vayne, Yorick, Olaf | 66% | A |  |
-| 5 | S | Dr Mundo — Manager / Jazz | Dr Mundo, Leona, Nunu, KSante | 58% | A |  |
+| 5 | S | Dr. Mundo — Manager / Jazz | Dr Mundo, Leona, Nunu, KSante | 58% | A |  |
 | 6 | S | Nidalee — Choreographer / Jazz | Garen, Leona, Ahri, KSante, Nidalee | 61% | absente | pas de résultat avec Nidalee |
-| 7 | A | Dr Mundo — Manager / Choreographer | Leona, Ahri, Garen, KSante, Dr Mundo | 57% | B |  |
+| 7 | A | Dr. Mundo — Manager / Choreographer | Leona, Ahri, Garen, KSante, Dr Mundo | 57% | B |  |
 | 8 | A | Lee Sin — Gu Feng / Manager | Xayah, Wukong, Lee Sin, Janna, Miss Fortune | 55% | A |  |
 | 9 | A | Jax — Bodyguard / EDM | Jax, Nasus, KSante, Lillia, Seraphine | 54% | S |  |
 | 10 | B | Taliyah — Beach Pop / Juggernaut | Zac, Taliyah, Taric | 55% | B |  |

@@ -8,7 +8,7 @@ from src.db import connect
 
 def test_infos_unite_tolerates_spelling():
     for name in ("kaisa", "Kai'Sa", "KAISA "):
-        assert tools.infos_unite(name)["unite"] == "Kaisa"
+        assert tools.infos_unite(name)["unite"] == "Kai'Sa"
     assert tools.infos_unite("dr mundo")["cout"] == 5
     assert tools.infos_unite("Baron Nashor")["cout"] == 7
     assert "erreur" in tools.infos_unite("zzzz")
