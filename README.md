@@ -2,6 +2,10 @@
 
 Agent LLM **local** qui identifie le style de jeu d'un joueur de Teamfight Tactics (reroll, fast 8 ou fast 9 ; carry AP, AD ou hybride) et lui recommande les compos de la méta actuelle qui se jouent de la même façon. Chaque recommandation s'appuie sur des statistiques calculées sur de vraies parties classées et sur le texte des patch notes, et le code vérifie que l'agent n'invente ni chiffre ni citation.
 
+![Démo : une question sur une compo reroll Annie, l'agent répond avec les compos proches, leurs chiffres et les changements du patch 19.2](docs/demo.gif)
+
+*Démo réelle, sans montage autre que l'attente accélérée 10 fois (la réponse a pris 62,6 s, dont 2 réécritures demandées par les contrôles).*
+
 Tout tourne sur un Mac M1 Max (32 Go) : Qwen3 30B-A3B via Ollama, embeddings bge-m3, SQLite, Streamlit. Aucune API payante.
 
 ## Résultats
